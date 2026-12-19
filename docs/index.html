@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>XCM Ink V2 — Scroll-Driven Ink Cinema</title>
-  <meta name="description" content="Scroll smoothly through all 13 procedural ink-wash scenes (86 exact frames) of XCM Ink V2." />
-  <meta property="og:title" content="XCM Ink V2 — Scroll-Driven Ink Cinema" />
-  <meta property="og:description" content="Scroll through 13 procedural ink-wash chapters rendered directly from XCM Ink V2." />
+  <title>XCM Ink V2 — Comic Scroll &amp; Live Ink Film</title>
+  <meta name="description" content="Continuous 30 fps XCM Ink V2 ink-wash film with synthesized orchestra and scroll-triggered comic cloud word-by-word storytelling." />
+  <meta property="og:title" content="XCM Ink V2 — Comic Scroll & Live Ink Film" />
+  <meta property="og:description" content="Watch continuously at 30 fps with synthesized music, or scroll through all 13 scenes with word-by-word comic cloud narration." />
   <meta property="og:image" content="xcm/frames/050_2121.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f0e11;
-      --paper: #fdfbfa;
-      --muted: rgba(253, 251, 250, 0.68);
-      --line: rgba(253, 251, 250, 0.16);
+      --bg: #0d0c10;
+      --paper: #fdf8ee;
+      --ink: #17141a;
+      --muted: rgba(253, 248, 238, 0.7);
+      --line: rgba(253, 248, 238, 0.16);
       --red: #c9332b;
-      --gold: #e6b85c;
-      --violet: #8c52c9;
+      --gold: #e8bc5c;
     }
 
     * { box-sizing: border-box; }
@@ -36,34 +36,36 @@
       -webkit-font-smoothing: antialiased;
     }
     .zh { font-family: 'Noto Serif SC', 'Kaiti SC', 'Songti SC', serif; }
+    .comic { font-family: 'Patrick Hand', 'Comic Sans MS', 'Marker Felt', cursive, sans-serif; }
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    /* Minimal fixed glass top bar */
+    /* Fixed minimal top bar */
     .topbar {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 40;
+      z-index: 50;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px;
-      background: linear-gradient(to bottom, rgba(12, 11, 14, 0.72), rgba(12, 11, 14, 0));
+      padding: 13px 20px;
+      background: linear-gradient(to bottom, rgba(12, 11, 16, 0.78), rgba(12, 11, 16, 0));
       pointer-events: none;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .topbar > * { pointer-events: auto; }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--paper);
     }
     .seal {
       width: 28px; height: 28px;
-      border-radius: 4px;
+      border-radius: 5px;
       background: var(--red);
-      border: 1px solid rgba(255, 245, 235, 0.55);
+      border: 1px solid rgba(255, 248, 238, 0.55);
       display: grid;
       place-items: center;
       font-size: 14px;
@@ -72,11 +74,11 @@
     .brand-copy strong {
       display: block;
       font-size: 13.5px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
     .brand-copy span {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--muted);
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -84,13 +86,13 @@
     .controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
     .pill {
       appearance: none;
-      background: rgba(18, 16, 22, 0.62);
+      background: rgba(18, 16, 22, 0.68);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--paper);
@@ -98,36 +100,32 @@
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 11.5px;
-      letter-spacing: 0.04em;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.18s, border-color 0.18s;
+      transition: background 0.16s, border-color 0.16s, transform 0.16s;
     }
     .pill:hover {
-      background: rgba(35, 31, 42, 0.85);
-      border-color: rgba(253, 251, 250, 0.42);
+      background: rgba(36, 32, 44, 0.9);
+      border-color: rgba(253, 248, 238, 0.45);
     }
-    .pill.active {
+    .pill.primary {
       background: var(--red);
       border-color: var(--red);
+      font-weight: 600;
     }
-    .frame-readout {
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(18, 16, 22, 0.54);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+    .pill.active {
+      background: rgba(232, 188, 92, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    /* Main scroll track */
-    .scroll-track {
+    /* Sticky continuous cinema stage behind scroll chapters */
+    .stage-wrap {
       position: relative;
-      height: 1500vh;
+      height: 1300vh; /* 13 chapters × 100vh */
     }
     .stage {
       position: sticky;
@@ -135,184 +133,283 @@
       width: 100%;
       height: 100vh;
       overflow: hidden;
-      background: #0d0c0f;
+      background: #0b0a0e;
       display: grid;
       place-items: center;
     }
-    #cinema {
-      position: absolute;
-      inset: 0;
+    #film {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      background: #0b0a0e;
       display: block;
+      transition: opacity 0.25s ease;
     }
-
-    /* Top & bottom vignette scrims so overlaid text always reads crisply */
-    .scrim-bottom {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 36vh;
-      background: linear-gradient(to top, rgba(10, 9, 13, 0.86), rgba(10, 9, 13, 0.28) 55%, rgba(10, 9, 13, 0));
-      pointer-events: none;
-      z-index: 5;
+    #film.contain {
+      object-fit: contain;
     }
-    .scrim-top {
-      position: absolute;
-      left: 0; right: 0; top: 0;
-      height: 20vh;
-      background: linear-gradient(to bottom, rgba(10, 9, 13, 0.42), rgba(10, 9, 13, 0));
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* Intro title overlay at scroll = 0 */
-    .hero-overlay {
+    .scrim {
       position: absolute;
       inset: 0;
-      z-index: 12;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      background:
+        linear-gradient(to bottom, rgba(10, 9, 13, 0.36), transparent 22%, transparent 70%, rgba(10, 9, 13, 0.72));
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(12, 11, 16, 0.56), rgba(12, 11, 16, 0.26) 62%, rgba(12, 11, 16, 0.48));
-      transition: opacity 0.25s linear;
+      z-index: 4;
     }
-    .hero-overlay .kicker {
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
+
+    /* Comic Thought Cloud */
+    .cloud-anchor {
+      position: absolute;
+      z-index: 18;
+      width: min(88vw, 430px);
+      pointer-events: auto;
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  right 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease,
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center;
     }
-    .hero-overlay h1 {
-      margin: 0;
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    .cloud-anchor.hidden {
+      opacity: 0;
+      transform: scale(0.88) translateY(10px);
+      pointer-events: none;
     }
-    .hero-overlay p {
-      margin: 10px 0 0;
-      max-width: 560px;
-      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-      color: rgba(253, 251, 250, 0.88);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    .cloud-anchor.pos-tl { top: 82px; left: 28px; }
+    .cloud-anchor.pos-tr { top: 82px; right: 54px; }
+    .cloud-anchor.pos-bl { bottom: 88px; left: 28px; }
+    .cloud-anchor.pos-br { bottom: 88px; right: 54px; }
+
+    .cloud {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 36px 42px 34px 40px / 32px 30px 34px 30px;
+      padding: 18px 22px 16px;
+      box-shadow:
+        6px 8px 0 rgba(16, 12, 18, 0.85),
+        0 18px 46px rgba(0, 0, 0, 0.48);
     }
-    .scroll-cue {
-      margin-top: 30px;
+    /* Subtle hand-drawn scalloped cloud bumps along top */
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .cloud::before {
+      width: 68px; height: 68px;
+      top: -22px; left: 32px;
+    }
+    .cloud::after {
+      width: 54px; height: 54px;
+      top: -16px; right: 44px;
+    }
+    /* Thought trail puff dots */
+    .puff {
+      position: absolute;
+      background: var(--paper);
+      border: 2.6px solid var(--ink);
+      border-radius: 50%;
+      box-shadow: 3px 4px 0 rgba(16, 12, 18, 0.78);
+    }
+    .puff-1 { width: 18px; height: 18px; bottom: -20px; left: 52px; }
+    .puff-2 { width: 11px; height: 11px; bottom: -34px; left: 38px; }
+
+    .cloud-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      border-bottom: 1.5px dashed rgba(23, 20, 26, 0.22);
+      padding-bottom: 5px;
+    }
+    .cloud-badge {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      letter-spacing: 0.22em;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--paper);
-      opacity: 0.9;
+      color: var(--ink);
     }
-    .scroll-cue .bar {
-      width: 1px;
-      height: 36px;
-      background: linear-gradient(to bottom, var(--gold), rgba(230, 184, 92, 0));
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scaleY(0.65); opacity: 0.55; }
-      50% { transform: scaleY(1.1); opacity: 1; }
-    }
-
-    /* Live scroll-synced chapter & bilingual subtitle overlay */
-    .caption-box {
-      position: absolute;
-      left: 50%;
-      bottom: 42px;
-      transform: translateX(-50%);
-      width: min(92vw, 900px);
-      text-align: center;
-      z-index: 15;
-      pointer-events: none;
-    }
-    .unit-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-    .unit-tag .dot {
-      width: 7px; height: 7px;
+    .cloud-badge i {
+      width: 9px; height: 9px;
       border-radius: 50%;
       background: var(--accent, var(--red));
+      border: 1.5px solid var(--ink);
+      display: inline-block;
     }
-    .cue-zh {
-      font-size: clamp(1.35rem, 3.1vw, 2.25rem);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      line-height: 1.3;
-      color: #fffdf9;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 4px rgba(0, 0, 0, 0.85);
-      min-height: 1.3em;
-      transition: opacity 0.22s ease;
+    .cloud-replay {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(23, 20, 26, 0.25);
+      border-radius: 999px;
+      font-size: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+      color: var(--ink);
+      opacity: 0.72;
     }
-    .cue-en {
-      margin-top: 6px;
-      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
-      font-style: italic;
-      color: rgba(252, 244, 230, 0.92);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
-      min-height: 1.3em;
-      transition: opacity 0.22s ease;
+    .cloud-replay:hover { opacity: 1; background: rgba(23, 20, 26, 0.08); }
+
+    .cloud-text {
+      font-size: clamp(1.08rem, 2.0vw, 1.32rem);
+      line-height: 1.38;
+      color: var(--ink);
+      min-height: 2.75em;
+    }
+    .cloud-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--red);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blink 0.7s steps(2, start) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cloud-sub {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(23, 20, 26, 0.12);
+      font-size: 12px;
+      color: #5c4b43;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Bottom scroll progress hairline */
-    .progress-track {
+    /* Subtle bottom live video scrubber & chapter bar */
+    .bottom-hud {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.14);
-      z-index: 25;
+      z-index: 22;
+      padding: 12px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .progress-fill {
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(253, 248, 238, 0.88);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hud-cue {
+      font-size: 13px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .hud-time {
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+    }
+    .scrub-bar {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .scrub-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #c9332b, #e6b85c, #8c52c9, #f5e2ba);
+      background: linear-gradient(90deg, #c9332b, #e8bc5c, #8c52c9, #6ad0da);
     }
 
-    /* Right-side chapter scrubber rail */
+    /* Intro splash over live looping U01 video */
+    .intro-banner {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 24;
+      text-align: center;
+      background: rgba(13, 12, 16, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 248, 238, 0.22);
+      border-radius: 18px;
+      padding: 26px 32px;
+      width: min(90vw, 520px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .intro-banner.gone {
+      opacity: 0;
+      transform: translate(-50%, -58%) scale(0.96);
+      pointer-events: none;
+    }
+    .intro-banner h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      letter-spacing: 0.08em;
+    }
+    .intro-banner p {
+      margin: 8px 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .intro-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Invisible scroll triggers overlay */
+    .chapter-triggers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .chapter-triggers section {
+      height: 100vh;
+    }
+
+    /* Right-side chapter rail */
     .rail {
       position: fixed;
-      right: 16px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 35;
+      z-index: 45;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
     .rail button {
       appearance: none;
-      width: 11px;
-      height: 11px;
+      width: 11px; height: 11px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       background: rgba(15, 14, 18, 0.55);
       cursor: pointer;
       padding: 0;
       position: relative;
-      transition: transform 0.16s, background 0.16s, border-color 0.16s;
+      transition: transform 0.16s, background 0.16s;
     }
     .rail button:hover,
     .rail button.active {
       background: var(--gold);
       border-color: var(--gold);
-      transform: scale(1.32);
+      transform: scale(1.3);
     }
     .rail button::before {
       content: attr(data-label);
@@ -324,477 +421,516 @@
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(14, 13, 18, 0.88);
+      background: rgba(14, 13, 18, 0.9);
       border: 1px solid var(--line);
       color: var(--paper);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.15s;
     }
     .rail button:hover::before { opacity: 1; }
 
-    /* Loading badge while frames prefetch */
-    .loader {
-      position: fixed;
-      left: 20px;
-      bottom: 16px;
-      z-index: 36;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      background: rgba(16, 14, 20, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 11px;
-      backdrop-filter: blur(8px);
-      transition: opacity 0.4s;
-    }
-    .loader.done { opacity: 0; pointer-events: none; }
-
-    /* Credits & chapter index section after scroll ends */
+    /* Bottom chapter index & credits */
     .afterword {
       position: relative;
-      z-index: 20;
-      background: #111014;
+      z-index: 30;
+      background: #100f14;
       border-top: 1px solid var(--line);
-      padding: 72px 24px 96px;
+      padding: 64px 24px 86px;
     }
-    .afterword-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .afterword h2 {
-      margin: 0 0 8px;
-      font-size: 30px;
-      font-weight: 500;
-    }
-    .afterword p.lead {
-      margin: 0 0 32px;
-      color: var(--muted);
-      max-width: 720px;
-      font-size: 15px;
-      line-height: 1.65;
-    }
-    .chapter-grid {
+    .afterword-inner { max-width: 1120px; margin: 0 auto; }
+    .afterword h2 { margin: 0 0 8px; font-size: 28px; font-weight: 500; }
+    .afterword p.lead { margin: 0 0 28px; color: var(--muted); font-size: 14.5px; max-width: 720px; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 14px;
     }
-    .chap-card {
+    .card {
       background: #19171e;
       border: 1px solid var(--line);
       border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.18s, border-color 0.18s;
+      transition: transform 0.16s, border-color 0.16s;
     }
-    .chap-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-    .chap-card img {
-      width: 100%;
-      aspect-ratio: 1280 / 540;
-      object-fit: cover;
-      display: block;
-    }
-    .chap-card-body {
-      padding: 10px 12px 12px;
-    }
-    .chap-card-body small {
-      color: var(--gold);
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-    .chap-card-body strong {
-      display: block;
-      font-size: 14px;
-      margin-top: 2px;
-    }
-    .chap-card-body span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .links-row {
-      margin-top: 40px;
-      padding-top: 24px;
+    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .card img { width: 100%; aspect-ratio: 1280/540; object-fit: cover; display: block; }
+    .card-body { padding: 10px 12px 12px; }
+    .card-body small { color: var(--gold); font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase; }
+    .card-body strong { display: block; font-size: 13.5px; margin-top: 2px; }
+    .card-body span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .credits {
+      margin-top: 38px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 13px;
+      gap: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
-    .links-row a { color: var(--gold); text-decoration: none; }
-    .links-row a:hover { text-decoration: underline; }
+    .credits a { color: var(--gold); text-decoration: none; }
+    .credits a:hover { text-decoration: underline; }
 
     @media (max-width: 700px) {
-      .rail { right: 8px; gap: 5px; }
-      .rail button { width: 9px; height: 9px; }
-      .frame-readout { display: none; }
-      .caption-box { bottom: 26px; }
+      .cloud-anchor.pos-tl, .cloud-anchor.pos-tr { top: 76px; left: 12px; right: 12px; width: auto; }
+      .cloud-anchor.pos-bl, .cloud-anchor.pos-br { bottom: 72px; left: 12px; right: 12px; width: auto; }
+      .rail { right: 6px; gap: 5px; }
+      .rail button { width: 8px; height: 8px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Scroll to top">
+    <a class="brand" href="#top">
       <div class="seal zh" aria-hidden="true">墨</div>
       <div class="brand-copy">
         <strong>XCM Ink · V2</strong>
-        <span>Scroll-Driven Cinema · 13 Chapters</span>
+        <span>Live 30fps Video + Comic Clouds</span>
       </div>
     </a>
     <div class="controls">
-      <span class="frame-readout" id="readout">f 105 / 3442 · U01</span>
-      <button class="pill" id="fitBtn" title="Toggle cinema fit vs full bleed">Fit: Fill</button>
-      <button class="pill" id="playBtn" title="Auto-scroll through the film (Space)">▶ Auto-Play</button>
+      <button class="pill primary" id="watchBtn">▶ Watch Full Film</button>
+      <button class="pill active" id="modeBtn" title="Switch between Scroll Story clips and full continuous playback">Mode: Scroll Story</button>
+      <button class="pill active" id="cloudBtn">☁ Cloud: ON</button>
+      <button class="pill" id="soundBtn">🔇 Sound: OFF</button>
+      <button class="pill" id="fitBtn">Fit: Fill</button>
       <a class="pill" href="aintinai.html">Aintinai v1 →</a>
     </div>
   </header>
 
-  <nav class="rail" id="chapterRail" aria-label="Jump to chapter"></nav>
-  <div class="loader" id="loader">Loading ink frames 0 / 86…</div>
+  <nav class="rail" id="rail" aria-label="Jump to chapter"></nav>
 
-  <main id="top" class="scroll-track">
+  <main id="top" class="stage-wrap">
     <div class="stage">
-      <canvas id="cinema"></canvas>
-      <div class="scrim-top"></div>
-      <div class="scrim-bottom"></div>
+      <video id="film" autoplay loop muted playsinline preload="auto" poster="xcm/frames/003_220.webp">
+        <source src="xcm/XCM-Ink-V2-Flow.mp4" type="video/mp4" />
+      </video>
+      <div class="scrim"></div>
 
-      <div class="hero-overlay" id="heroOverlay">
-        <div class="kicker">Procedural Ink-Wash Sequence · Exact V2 Frames</div>
+      <!-- Intro choice card (auto-hides on scroll or Play click) -->
+      <div class="intro-banner" id="introBanner">
         <h1 class="zh">年年有熊</h1>
-        <p class="serif">Scroll down to scrub straight through all 13 chapters of XCM Ink V2 — from primordial swirling ink to Nian’s healing close-up, scarlet festival spirals, and daybreak.</p>
-        <div class="scroll-cue">
-          <span>Scroll to Play</span>
-          <span class="bar"></span>
+        <p>Smooth continuous <strong>30 fps video</strong> with synthesized orchestral music — watch straight through like a real film, or scroll through all 13 scenes while comic clouds type out the story word by word.</p>
+        <div class="intro-actions">
+          <button class="pill primary" id="introPlay">▶ Play Full Film (with Music)</button>
+          <button class="pill" id="introScroll">↓ Scroll Comic Story</button>
         </div>
       </div>
 
-      <div class="caption-box" id="captionBox">
-        <div class="unit-tag" id="unitTag"><span class="dot" id="unitDot"></span><span id="unitLabel">U01 · PRIMORDIAL INK</span></div>
-        <div class="cue-zh zh" id="cueZh"></div>
-        <div class="cue-en serif" id="cueEn"></div>
-      </div>
+      <!-- Hand-drawn comic thought cloud with word-by-word typewriter -->
+      <aside class="cloud-anchor pos-tl hidden" id="cloudAnchor" aria-live="polite">
+        <div class="cloud">
+          <div class="cloud-head">
+            <span class="cloud-badge"><i id="cloudDot"></i><span id="cloudUnit">U01 · PRIMORDIAL INK</span></span>
+            <button class="cloud-replay" id="replayCloud" title="Replay typing effect">↺ Replay</button>
+          </div>
+          <div class="cloud-text comic" id="cloudText"></div>
+          <div class="cloud-sub">
+            <span class="zh" id="cloudZh"></span>
+            <span id="cloudTech"></span>
+          </div>
+        </div>
+        <div class="puff puff-1"></div>
+        <div class="puff puff-2"></div>
+      </aside>
 
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="bottom-hud">
+        <div class="hud-row">
+          <span class="hud-cue serif" id="hudCue">Scroll down to explore each living scene, or click Watch Full Film.</span>
+          <span class="hud-time" id="hudTime">0:00 / 1:51 · U01</span>
+        </div>
+        <div class="scrub-bar" id="scrubBar" title="Click to jump anywhere in the film">
+          <div class="scrub-fill" id="scrubFill"></div>
+        </div>
+      </div>
     </div>
+
+    <div class="chapter-triggers" id="triggers"></div>
   </main>
 
-  <section class="afterword" id="chapters">
+  <section class="afterword">
     <div class="afterword-inner">
-      <h2>Jump to Any Chapter</h2>
+      <h2>All 13 Chapters</h2>
       <p class="lead">
-        All 86 widescreen plates above (<code>1280×540</code> WebP, 2.59 MiB total) were rendered directly from <code>xcm-ink</code>’s headless PySide6 CPU <code>Stage</code> engine. Click any chapter card to scroll back directly to that scene.
+        Rendered as a true continuous 30 fps BT.709 H.264 film (<code>1280×540</code>, 3,342 frames, fast-seek keyframes every 0.5 s) paired with XCM Ink’s synthesized 48 kHz orchestral score. Click any chapter to jump right into its living loop and comic cloud.
       </p>
-      <div class="chapter-grid" id="chapterGrid"></div>
-
-      <div class="links-row">
+      <div class="grid" id="grid"></div>
+      <div class="credits">
         <div>
-          Unofficial study visualization of <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">XCM Ink</a> (MIT software license). Original film &amp; characters © Fantawild Animation — no affiliation or endorsement.
+          Unofficial study visualization of <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">XCM Ink</a> (MIT license). Original film &amp; characters © Fantawild Animation — no affiliation or endorsement.
         </div>
         <div>
           <a href="aintinai.html">Watch Tink v1: Aintinai (Tamil Sangam film) →</a>
           &nbsp;·&nbsp;
-          <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </div>
   </section>
 
   <script>
-    const CHAPTERS = {
-      U01: { title: "Primordial Ink", start: 100, end: 340, color: "#707078", poster: "xcm/frames/003_220.webp" },
-      U02: { title: "Destruction & New Life", start: 340, end: 510, color: "#8d6e63", poster: "xcm/frames/009_420.webp" },
-      U03: { title: "Rival Clans", start: 510, end: 789, color: "#a84438", poster: "xcm/frames/015_655.webp" },
-      U04: { title: "The Rise of Sha", start: 789, end: 1124, color: "#7d4bc4", poster: "xcm/frames/021_910.webp" },
-      U05: { title: "Nian Falls", start: 1124, end: 1280, color: "#5e6a82", poster: "xcm/frames/028_1210.webp" },
-      U06: { title: "The Lotus Pond", start: 1280, end: 1598, color: "#5a8e7a", poster: "xcm/frames/035_1501.webp" },
-      U07: { title: "Gifts from Strangers", start: 1598, end: 2010, color: "#d67b87", poster: "xcm/frames/041_1746.webp" },
-      U08: { title: "The Healing Light", start: 2010, end: 2315, color: "#e6b85c", poster: "xcm/frames/050_2121.webp" },
-      U09: { title: "The Ruse & Beast", start: 2315, end: 2581, color: "#c9332b", poster: "xcm/frames/057_2322.webp" },
-      U10: { title: "A Whispered Secret", start: 2581, end: 2747, color: "#d45c3f", poster: "xcm/frames/065_2665.webp" },
-      U11: { title: "Scarlet & Gold", start: 2747, end: 3066, color: "#d83828", poster: "xcm/frames/068_2765.webp" },
-      U12: { title: "Daybreak", start: 3066, end: 3340, color: "#6ac8d6", poster: "xcm/frames/078_3205.webp" },
-      U13: { title: "End Title", start: 3340, end: 3442, color: "#f6ecda", poster: "xcm/frames/084_3415.webp" },
-    };
-
-    // Exact bilingual cues from xcm/v2/lettering/dialogue.py
-    const CUES = [
-      [100, 137, "在混沌之初", "At the dawn of time,"],
-      [150, 219, "诞生出了年和煞", "chaos gave birth to Nian and Sha."],
-      [306, 372, "煞主导天灾和毁灭", "Sha brought disaster and ruin,"],
-      [390, 482, "而年带来希望和新生", "Nian, hope and new life."],
-      [560, 606, "早期的人类部族间", "The first human tribes"],
-      [606, 668, "不停地征战杀戮", "waged endless wars."],
-      [734, 799, "催生出大量的负面能量", "The anguish they unleashed"],
-      [807, 864, "让煞变得无比强大", "made Sha invincible,"],
-      [941, 1032, "也给人类带来了灭顶之灾", "bringing humanity to the brink of ruin."],
-      [1081, 1139, "年兽赶来想要阻止它", "Nian rushed to stop Sha,"],
-      [1182, 1242, "却已经不是煞的对手", "but she was no match."],
-      [1629, 1658, "被救之后", "Once safe,"],
-      [1660, 1690, "年兽发现", "Nian saw"],
-      [1712, 1766, "这些战争中的幸存者们", "the survivors of war,"],
-      [1788, 1836, "他们虽然非亲非故", "strangers by blood,"],
-      [1845, 1893, "却可以互相关爱", "care for each other"],
-      [1893, 1929, "互相扶持", "and lend a hand."],
-      [2018, 2117, "这些人聚集时产生出的奇异能量", "Together they created a mysterious force."],
-      [2117, 2162, "竟然治愈了她", "It healed her!"],
-      [2176, 2252, "这也让她想到了打败煞的方法", "Now she knew how to defeat Sha."],
-      [2315, 2369, "她显化出巨大的兽形", "She took the form of a giant beast"],
-      [2369, 2394, "惊扰人类", "to scare them."],
-      [2409, 2454, "年兽要吃人", "Nian will eat us!"],
-      [2487, 2583, "同时又在人群中散播自己弱点的谣言", "Then she spread a rumor about her weakness."],
-      [2597, 2669, "她害怕红色的物品和爆竹", "She fears red and firecrackers!"],
-      [2697, 2736, "人们聚集在一起", "People gathered,"],
-      [2747, 2787, "他们放下了矛盾", "made peace,"],
-      [2787, 2821, "团结协作", "joined forces"],
-      [2821, 2881, "最终赶跑了年兽", "and drove Nian away."],
-      [2918, 2957, "所有的勇气", "All their courage,"],
-      [2957, 3009, "欢笑 友爱", "laughter and love,"],
-      [3009, 3060, "等等这些正面情绪", "all that joy,"],
-      [3066, 3109, "都化作一股能量", "became a force"],
-      [3109, 3156, "汇入到年兽体内", "that filled Nian,"],
-      [3192, 3258, "足以助她冲破煞的黑暗", "strong enough to pierce Sha's darkness"],
-      [3278, 3332, "还人间以光明", "and bring light back to the world."],
+    const CHAPTERS = [
+      {
+        id: "U01", title: "Primordial Ink", start: 0.0, end: 8.0, color: "#7a7b84", pos: "pos-tl",
+        poster: "xcm/frames/003_220.webp",
+        zh: "在混沌之初，诞生出了年和煞",
+        story: "Before sky or earth existed, swirling ink gave birth to two opposites — Sha, storm of ruin, and Nian, spark of new life.",
+        tech: "Normals + seeded pigment ribbons",
+      },
+      {
+        id: "U02", title: "Destruction & New Life", start: 8.0, end: 13.67, color: "#9c725e", pos: "pos-tr",
+        poster: "xcm/frames/009_420.webp",
+        zh: "煞主导天灾和毁灭，而年带来希望和新生",
+        story: "Where Sha cracked the earth dry, Nian reached down through the riverbed and woke green blades and tiny blossoms.",
+        tech: "Reaching skeletons + grass wash",
+      },
+      {
+        id: "U03", title: "Rival Clans", start: 13.67, end: 22.97, color: "#b34436", pos: "pos-tl",
+        poster: "xcm/frames/015_655.webp",
+        zh: "早期的人类部族间不停地征战杀戮",
+        story: "Human tribes marched through ash and crimson banners, trapped in endless battles that echoed across the plains.",
+        tech: "Layered army silhouettes",
+      },
+      {
+        id: "U04", title: "The Rise of Sha", start: 22.97, end: 34.13, color: "#8048c9", pos: "pos-tr",
+        poster: "xcm/frames/021_910.webp",
+        zh: "催生出大量的负面能量，让煞变得无比强大",
+        story: "All that fear and anger spiraled into violet smoke. Sha drank the darkness and towered over the crumbling cities.",
+        tech: "Spiral vortex + violet washes",
+      },
+      {
+        id: "U05", title: "Nian Falls", start: 34.13, end: 39.33, color: "#5e6a82", pos: "pos-bl",
+        poster: "xcm/frames/028_1210.webp",
+        zh: "年兽赶来想要阻止它，却已经不是煞的对手",
+        story: "Nian raced straight into the storm to shield humanity — but alone, even her courage could not hold Sha back.",
+        tech: "Falling flight arc + trailing cloth",
+      },
+      {
+        id: "U06", title: "The Lotus Pond", start: 39.33, end: 49.93, color: "#4e8a74", pos: "pos-tl",
+        poster: "xcm/frames/035_1501.webp",
+        zh: "一笔白墨，化作静谧的荷塘",
+        story: "A single stroke of white ink washed everything quiet. Beside a calm lotus pond, a farmer and child found Nian waking up.",
+        tech: "Cubic ink river + soft blinks",
+      },
+      {
+        id: "U07", title: "Gifts from Strangers", start: 49.93, end: 63.67, color: "#d67b87", pos: "pos-tr",
+        poster: "xcm/frames/041_1746.webp",
+        zh: "他们虽然非亲非故，却可以互相关爱",
+        story: "Under drifting plum blossoms, strangers handed Nian a sweet hawthorn skewer. Kindness quietly mended her heart.",
+        tech: "3D tangent head turn + prop handoff",
+      },
+      {
+        id: "U08", title: "The Healing Light", start: 63.67, end: 73.83, color: "#e8bc5c", pos: "pos-tl",
+        poster: "xcm/frames/050_2121.webp",
+        zh: "这些人聚集时产生出的奇异能量，竟然治愈了她",
+        story: "The camera dives right through her glowing pupil! Warm human light heals Nian — and sparks a brilliant plan to save them.",
+        tech: "Pupil-anchored camera pullback",
+      },
+      {
+        id: "U09", title: "The Ruse & Beast", start: 73.83, end: 82.7, color: "#c9332b", pos: "pos-tr",
+        poster: "xcm/frames/057_2322.webp",
+        zh: "她显化出巨大的兽形惊扰人类",
+        story: "Watch her hair shatter into bold sweeps of wet calligraphy! Nian takes a giant roaring beast form to unite the village.",
+        tech: "3-drawing ink-sweep transition",
+      },
+      {
+        id: "U10", title: "A Whispered Secret", start: 82.7, end: 88.23, color: "#d45c3f", pos: "pos-bl",
+        poster: "xcm/frames/065_2665.webp",
+        zh: "她害怕红色的物品和爆竹",
+        story: "Clever trick! She whispers a playful rumor into the glowing lantern streets: hang red scrolls and light up loud firecrackers!",
+        tech: "Lantern glow + scroll lettering",
+      },
+      {
+        id: "U11", title: "Scarlet & Gold", start: 88.23, end: 98.87, color: "#dc3c2a", pos: "pos-tl",
+        poster: "xcm/frames/068_2765.webp",
+        zh: "所有的勇气、欢笑、友爱，都化作一股能量",
+        story: "Two blazing spirals of red firecrackers roar through the air! Laughter, courage, and unity burst into golden sparks.",
+        tech: "Dual spiral cylinders + fireworks",
+      },
+      {
+        id: "U12", title: "Daybreak", start: 98.87, end: 108.0, color: "#58c4d4", pos: "pos-tr",
+        poster: "xcm/frames/078_3205.webp",
+        zh: "足以助她冲破煞的黑暗，还人间以光明",
+        story: "Every drop of joy flows back into Nian. Her hair blazes with rainbow dawn as she charges forward to split the darkness!",
+        tech: "Radiant multi-hue wash + charge",
+      },
+      {
+        id: "U13", title: "End Title", start: 108.0, end: 111.4, color: "#f6ecda", pos: "pos-bl",
+        poster: "xcm/frames/084_3415.webp",
+        zh: "熊出没 · 年年有熊",
+        story: "Dry split-hair calligraphy stamps the closing mark — an entire animated film built from math, brush curves, and synthesized sound.",
+        tech: "Hand-authored brush title card",
+      },
     ];
 
-    const track = document.querySelector('.scroll-track');
-    const canvas = document.getElementById('cinema');
-    const ctx = canvas.getContext('2d');
-    const heroOverlay = document.getElementById('heroOverlay');
-    const readout = document.getElementById('readout');
-    const unitLabel = document.getElementById('unitLabel');
-    const unitDot = document.getElementById('unitDot');
-    const cueZh = document.getElementById('cueZh');
-    const cueEn = document.getElementById('cueEn');
-    const progressFill = document.getElementById('progressFill');
-    const loader = document.getElementById('loader');
+    const film = document.getElementById('film');
+    const watchBtn = document.getElementById('watchBtn');
+    const modeBtn = document.getElementById('modeBtn');
+    const cloudBtn = document.getElementById('cloudBtn');
+    const soundBtn = document.getElementById('soundBtn');
     const fitBtn = document.getElementById('fitBtn');
-    const playBtn = document.getElementById('playBtn');
-    const rail = document.getElementById('chapterRail');
-    const chapterGrid = document.getElementById('chapterGrid');
+    const introBanner = document.getElementById('introBanner');
+    const introPlay = document.getElementById('introPlay');
+    const introScroll = document.getElementById('introScroll');
+    const cloudAnchor = document.getElementById('cloudAnchor');
+    const cloudDot = document.getElementById('cloudDot');
+    const cloudUnit = document.getElementById('cloudUnit');
+    const cloudText = document.getElementById('cloudText');
+    const cloudZh = document.getElementById('cloudZh');
+    const cloudTech = document.getElementById('cloudTech');
+    const replayCloud = document.getElementById('replayCloud');
+    const hudCue = document.getElementById('hudCue');
+    const hudTime = document.getElementById('hudTime');
+    const scrubBar = document.getElementById('scrubBar');
+    const scrubFill = document.getElementById('scrubFill');
+    const rail = document.getElementById('rail');
+    const grid = document.getElementById('grid');
+    const triggers = document.getElementById('triggers');
 
-    let manifest = [];
-    let images = [];
-    let loadedCount = 0;
-    let targetProgress = 0;
-    let smoothProgress = 0;
-    let fitMode = 'cover'; // 'cover' or 'contain'
-    let autoPlaying = false;
-    let lastUnit = '';
-    let lastCueText = '';
+    let watchMode = false; // false = Scroll Story (loops active chapter continuously), true = full linear film
+    let showClouds = true;
+    let activeChapterIdx = 0;
+    let typingTimer = null;
+    let userStarted = false;
 
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    function drawImageFitted(img, alpha = 1) {
-      if (!img || !img.complete || !img.naturalWidth) return;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
-      const scale = fitMode === 'cover' ? Math.max(vw / iw, vh / ih) : Math.min(vw / iw, vh / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
-      const dx = (vw - dw) * 0.5;
-      const dy = (vh - dh) * 0.5;
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(img, dx, dy, dw, dh);
-      ctx.globalAlpha = 1;
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     }
 
-    function updateProgressFromScroll() {
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      const raw = window.scrollY / maxScroll;
-      targetProgress = Math.max(0, Math.min(1, raw));
+    function typeWords(text) {
+      clearInterval(typingTimer);
+      const words = text.split(' ');
+      let i = 0;
+      cloudText.innerHTML = '<span class="cloud-cursor"></span>';
+      typingTimer = setInterval(() => {
+        if (i >= words.length) {
+          clearInterval(typingTimer);
+          cloudText.innerHTML = text;
+          return;
+        }
+        i++;
+        cloudText.innerHTML = words.slice(0, i).join(' ') + ' <span class="cloud-cursor"></span>';
+      }, 92);
     }
 
-    function scrollToProgress(p) {
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      window.scrollTo({ top: maxScroll * Math.max(0, Math.min(1, p)), behavior: 'smooth' });
-    }
+    function applyChapter(idx, forceSeek = false) {
+      const ch = CHAPTERS[idx];
+      if (!ch) return;
+      const changed = idx !== activeChapterIdx;
+      activeChapterIdx = idx;
 
-    function scrollToUnit(unitKey) {
-      if (!manifest.length) return;
-      const idx = manifest.findIndex(m => m.unit === unitKey);
-      if (idx >= 0) {
-        autoPlaying = false;
-        playBtn.classList.remove('active');
-        playBtn.textContent = '▶ Auto-Play';
-        scrollToProgress(idx / (manifest.length - 1));
+      // Update rail highlight
+      rail.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === idx));
+
+      // Update cloud position & word-by-word typewriter
+      cloudAnchor.classList.remove('pos-tl', 'pos-tr', 'pos-bl', 'pos-br');
+      cloudAnchor.classList.add(ch.pos);
+      cloudDot.style.background = ch.color;
+      cloudUnit.textContent = `${ch.id} · ${ch.title.toUpperCase()}`;
+      cloudZh.textContent = ch.zh;
+      cloudTech.textContent = ch.tech;
+      hudCue.textContent = `${ch.id} · ${ch.title} — ${ch.zh}`;
+
+      if (showClouds && (userStarted || watchMode)) {
+        cloudAnchor.classList.remove('hidden');
+      } else {
+        cloudAnchor.classList.add('hidden');
+      }
+
+      if (changed || forceSeek) {
+        typeWords(ch.story);
+      }
+
+      // Smooth continuous clip playback inside this chapter when in Scroll Story mode
+      if (!watchMode && (forceSeek || changed)) {
+        film.currentTime = ch.start;
+        film.play().catch(() => {});
       }
     }
 
-    function buildNavigation() {
-      Object.entries(CHAPTERS).forEach(([key, meta]) => {
-        const btn = document.createElement('button');
-        btn.dataset.unit = key;
-        btn.dataset.label = `${key} · ${meta.title}`;
-        btn.title = `${key} · ${meta.title}`;
-        btn.addEventListener('click', () => scrollToUnit(key));
-        rail.appendChild(btn);
-
-        const card = document.createElement('div');
-        card.className = 'chap-card';
-        card.innerHTML = `
-          <img src="${meta.poster}" alt="${meta.title}" loading="lazy" />
-          <div class="chap-card-body">
-            <small>${key}</small>
-            <strong>${meta.title}</strong>
-            <span>Source frames ${meta.start}–${meta.end - 1}</span>
-          </div>
-        `;
-        card.addEventListener('click', () => scrollToUnit(key));
-        chapterGrid.appendChild(card);
+    function enterWatchMode() {
+      watchMode = true;
+      userStarted = true;
+      introBanner.classList.add('gone');
+      modeBtn.textContent = 'Mode: Full Film';
+      modeBtn.classList.add('active');
+      watchBtn.textContent = '❚❚ Playing Film';
+      film.loop = true;
+      film.muted = false;
+      soundBtn.textContent = '🔊 Sound: ON';
+      soundBtn.classList.add('active');
+      film.play().catch(() => {
+        // Fallback if browser requires explicit click for audio
+        film.muted = true;
+        soundBtn.textContent = '🔇 Sound: OFF';
+        soundBtn.classList.remove('active');
+        film.play().catch(() => {});
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      applyChapter(Math.max(0, findChapterByTime(film.currentTime)), false);
+      if (showClouds) cloudAnchor.classList.remove('hidden');
     }
 
-    function findCue(frameNum) {
-      for (const cue of CUES) {
-        if (frameNum >= cue[0] && frameNum < cue[1]) return cue;
+    function enterScrollMode() {
+      watchMode = false;
+      modeBtn.textContent = 'Mode: Scroll Story';
+      watchBtn.textContent = '▶ Watch Full Film';
+      film.loop = true;
+      applyChapter(activeChapterIdx, true);
+    }
+
+    function findChapterByTime(t) {
+      for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+        if (t >= CHAPTERS[i].start - 0.1) return i;
       }
-      return null;
+      return 0;
     }
 
-    function findNearestLoaded(idx) {
-      for (let d = 0; d < images.length; d++) {
-        if (idx - d >= 0 && images[idx - d]?.complete && images[idx - d]?.naturalWidth) return images[idx - d];
-        if (idx + d < images.length && images[idx + d]?.complete && images[idx + d]?.naturalWidth) return images[idx + d];
-      }
-      return null;
-    }
-
-    function tick() {
-      if (autoPlaying) {
-        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-        if (window.scrollY >= maxScroll - 2) {
-          autoPlaying = false;
-          playBtn.classList.remove('active');
-          playBtn.textContent = '▶ Auto-Play';
+    // Build chapter rail, invisible 100vh triggers, and bottom card index
+    CHAPTERS.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.dataset.label = `${ch.id} · ${ch.title}`;
+      btn.addEventListener('click', () => {
+        userStarted = true;
+        introBanner.classList.add('gone');
+        if (watchMode) {
+          film.currentTime = ch.start;
+          applyChapter(idx, true);
         } else {
-          window.scrollBy(0, Math.max(2.2, window.innerHeight * 0.008));
+          window.scrollTo({ top: idx * window.innerHeight + 10, behavior: 'smooth' });
         }
-      }
-
-      smoothProgress += (targetProgress - smoothProgress) * 0.14;
-      if (Math.abs(targetProgress - smoothProgress) < 0.0001) smoothProgress = targetProgress;
-
-      // Clear background gently (warm ink paper for light scenes or dark matte)
-      ctx.fillStyle = '#0d0c0f';
-      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-
-      if (manifest.length) {
-        const fIdx = smoothProgress * (manifest.length - 1);
-        const i0 = Math.floor(fIdx);
-        const i1 = Math.min(manifest.length - 1, i0 + 1);
-        const frac = fIdx - i0;
-
-        const img0 = findNearestLoaded(i0);
-        const img1 = images[i1]?.complete && images[i1]?.naturalWidth ? images[i1] : img0;
-        drawImageFitted(img0, 1);
-        if (img1 && img1 !== img0 && frac > 0.02) {
-          drawImageFitted(img1, frac);
-        }
-
-        const item = manifest[Math.round(fIdx)];
-        const unitMeta = CHAPTERS[item.unit];
-        if (item.unit !== lastUnit) {
-          lastUnit = item.unit;
-          unitLabel.textContent = `${item.unit} · ${unitMeta.title.toUpperCase()}`;
-          unitDot.style.background = unitMeta.color;
-          rail.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.unit === item.unit));
-        }
-
-        readout.textContent = `f ${item.frame} / 3442 · ${item.unit}`;
-        progressFill.style.width = `${(smoothProgress * 100).toFixed(2)}%`;
-
-        // Hide hero intro gracefully right after the first scroll
-        const heroOpacity = Math.max(0, 1 - smoothProgress * 22);
-        heroOverlay.style.opacity = heroOpacity.toFixed(3);
-
-        // Update scroll-synced bilingual dialogue
-        const cue = findCue(item.frame);
-        const cueKey = cue ? cue[2] : '';
-        if (cueKey !== lastCueText) {
-          lastCueText = cueKey;
-          if (cue && item.unit !== 'U13') {
-            cueZh.textContent = cue[2];
-            cueEn.textContent = cue[3];
-            cueZh.style.opacity = '1';
-            cueEn.style.opacity = '1';
-          } else {
-            cueZh.style.opacity = '0';
-            cueEn.style.opacity = '0';
-          }
-        }
-        document.getElementById('captionBox').style.opacity = item.unit === 'U13' ? '0' : '1';
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    fitBtn.addEventListener('click', () => {
-      fitMode = fitMode === 'cover' ? 'contain' : 'cover';
-      fitBtn.textContent = fitMode === 'cover' ? 'Fit: Fill' : 'Fit: Cinema';
-    });
-
-    playBtn.addEventListener('click', () => {
-      autoPlaying = !autoPlaying;
-      playBtn.classList.toggle('active', autoPlaying);
-      playBtn.textContent = autoPlaying ? '❚❚ Pause' : '▶ Auto-Play';
-    });
-
-    window.addEventListener('keydown', e => {
-      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
-        e.preventDefault();
-        playBtn.click();
-      }
-    });
-
-    window.addEventListener('scroll', updateProgressFromScroll, { passive: true });
-    buildNavigation();
-
-    // Load manifest & stream-preload all 86 exact XCM Ink V2 WebP frames
-    fetch('xcm/manifest.json')
-      .then(r => r.json())
-      .then(data => {
-        manifest = data;
-        images = new Array(manifest.length);
-        // Load keyframe 0 & every 6th frame first for near-instant scrubbing, then fill gaps
-        const order = [];
-        for (let i = 0; i < manifest.length; i += 6) order.push(i);
-        for (let i = 0; i < manifest.length; i++) if (i % 6 !== 0) order.push(i);
-
-        order.forEach(idx => {
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = manifest[idx].file;
-          img.onload = img.onerror = () => {
-            loadedCount++;
-            loader.textContent = `Loading ink frames ${loadedCount} / ${manifest.length}…`;
-            if (loadedCount >= manifest.length) {
-              loader.textContent = 'All 86 frames ready';
-              setTimeout(() => loader.classList.add('done'), 900);
-            }
-          };
-          images[idx] = img;
-        });
-
-        updateProgressFromScroll();
-        requestAnimationFrame(tick);
       });
+      rail.appendChild(btn);
+
+      const sec = document.createElement('section');
+      triggers.appendChild(sec);
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${ch.poster}" alt="${ch.title}" loading="lazy" />
+        <div class="card-body">
+          <small>${ch.id} · ${fmt(ch.start)}</small>
+          <strong>${ch.title}</strong>
+          <span>${ch.zh}</span>
+        </div>`;
+      card.addEventListener('click', () => {
+        userStarted = true;
+        introBanner.classList.add('gone');
+        window.scrollTo({ top: idx * window.innerHeight + 10, behavior: 'smooth' });
+      });
+      grid.appendChild(card);
+    });
+
+    // Keep the video continuously alive & flowing!
+    film.addEventListener('timeupdate', () => {
+      const t = film.currentTime;
+      const dur = film.duration || 111.4;
+      scrubFill.style.width = `${(t / dur) * 100}%`;
+      const curIdx = findChapterByTime(t);
+      hudTime.textContent = `${fmt(t)} / ${fmt(dur)} · ${CHAPTERS[curIdx].id}`;
+
+      if (watchMode) {
+        if (curIdx !== activeChapterIdx) applyChapter(curIdx, false);
+      } else {
+        // In Scroll Story mode, keep the active chapter's real video smoothly looping!
+        const ch = CHAPTERS[activeChapterIdx];
+        if (t >= ch.end - 0.08 || t < ch.start - 0.25) {
+          film.currentTime = ch.start;
+          film.play().catch(() => {});
+        }
+      }
+    });
+
+    // Scroll listener switches living video chapters & fires comic typewriter
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        const y = window.scrollY;
+        if (y > 40 && !userStarted) {
+          userStarted = true;
+          introBanner.classList.add('gone');
+          if (showClouds) cloudAnchor.classList.remove('hidden');
+          typeWords(CHAPTERS[0].story);
+        }
+        if (watchMode) return;
+        const idx = Math.max(0, Math.min(CHAPTERS.length - 1, Math.floor((y + window.innerHeight * 0.35) / window.innerHeight)));
+        if (idx !== activeChapterIdx) {
+          applyChapter(idx, true);
+        }
+      });
+    }, { passive: true });
+
+    // UI Buttons
+    watchBtn.addEventListener('click', () => {
+      if (watchMode && !film.paused) {
+        film.pause();
+        watchBtn.textContent = '▶ Resume Film';
+      } else {
+        enterWatchMode();
+      }
+    });
+    modeBtn.addEventListener('click', () => (watchMode ? enterScrollMode() : enterWatchMode()));
+    introPlay.addEventListener('click', enterWatchMode);
+    introScroll.addEventListener('click', () => {
+      userStarted = true;
+      introBanner.classList.add('gone');
+      if (showClouds) cloudAnchor.classList.remove('hidden');
+      window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' });
+      applyChapter(0, true);
+    });
+
+    cloudBtn.addEventListener('click', () => {
+      showClouds = !showClouds;
+      cloudBtn.textContent = showClouds ? '☁ Cloud: ON' : '☁ Cloud: OFF';
+      cloudBtn.classList.toggle('active', showClouds);
+      cloudAnchor.classList.toggle('hidden', !showClouds || (!userStarted && !watchMode));
+    });
+    soundBtn.addEventListener('click', () => {
+      film.muted = !film.muted;
+      soundBtn.textContent = film.muted ? '🔇 Sound: OFF' : '🔊 Sound: ON';
+      soundBtn.classList.toggle('active', !film.muted);
+      if (!film.muted) film.play().catch(() => {});
+    });
+    fitBtn.addEventListener('click', () => {
+      const isContain = film.classList.toggle('contain');
+      fitBtn.textContent = isContain ? 'Fit: Cinema' : 'Fit: Fill';
+    });
+    replayCloud.addEventListener('click', () => typeWords(CHAPTERS[activeChapterIdx].story));
+    scrubBar.addEventListener('click', e => {
+      const rect = scrubBar.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const target = frac * (film.duration || 111.4);
+      film.currentTime = target;
+      userStarted = true;
+      introBanner.classList.add('gone');
+      const idx = findChapterByTime(target);
+      if (!watchMode) {
+        window.scrollTo({ top: idx * window.innerHeight + 10, behavior: 'smooth' });
+      }
+      applyChapter(idx, false);
+      film.play().catch(() => {});
+    });
+
+    // Keyboard shortcut: Space plays/pauses video
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+        e.preventDefault();
+        if (film.paused) film.play().catch(() => {});
+        else film.pause();
+      }
+    });
+
+    // Initial state
+    rail.querySelector('button').classList.add('active');
+    film.play().catch(() => {});
   </script>
 </body>
 </html>
