@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xcm-ink"
+version = "0.2.0"
+description = "CPU vector animation and ink wash laboratory"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "av>=16",
+  "numpy>=2.2",
+  "scipy>=1.15",
+  "skia-python>=138",
+  "opencv-python-headless>=4.11",
+  "pillow>=11",
+  "psutil>=7",
+  "fonttools>=4.57",
+  "pyside6-essentials==6.8.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+xcm = "xcm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xcm", "xcm.*"]

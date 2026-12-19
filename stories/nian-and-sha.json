@@ -1,0 +1,75 @@
+{
+  "slug": "nian-and-sha",
+  "title": "Nian & Sha",
+  "nativeTitle": "年与煞",
+  "subtitle": "3D Ink Scroll Cinema",
+  "shortName": "Nian & Sha",
+  "sealChar": "年",
+  "description": "A 3D scroll-driven ink-wash retelling of Nian & Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2.",
+  "ogSubtitle": "A 3D Scroll-Driven Ink Cinema  ·  Based on XCM Ink V2",
+  "heroFrame": "docs/xcm/frames/050_2121.webp",
+  "posterFrame": "xcm/frames/003_220.webp",
+  "videoFile": "xcm/XCM-Ink-V2-Flow.mp4",
+  "videoDuration": 111.4,
+  "branch": "story/nian-and-sha",
+  "repoUrl": "https://github.com/kaushalboii/tink",
+  "pacing": {
+    "scrollTrackVh": 4200,
+    "lerp": 0.048,
+    "maxStep": 0.0018,
+    "wordRevealFraction": 0.78,
+    "tiltWaveX": 1.5,
+    "tiltWaveY": 2.2,
+    "mouseTiltX": 4.2,
+    "mouseTiltY": 5.2
+  },
+  "references": [
+    {
+      "eyebrow": "01 · Source Engine & Reference",
+      "title": "XCM Ink V2 by earthwalker17",
+      "body": "Headless PySide6 CPU canvas, oblique nib brush model, procedural calligraphy, shot choreography, and NumPy/SciPy orchestral synthesis (MIT software license).",
+      "links": [
+        { "label": "github.com/earthwalker17/xcm-ink →", "href": "https://github.com/earthwalker17/xcm-ink" },
+        { "label": "Watch V2 on YouTube →", "href": "https://youtu.be/H33EuMPOm30" }
+      ]
+    },
+    {
+      "eyebrow": "02 · Underlying Story & IP",
+      "title": "Boonie Bears: The Hidden Protector",
+      "body": "《熊出没·年年有熊》— Original film, characters, and story belong to Fantawild Animation. This site is an unofficial study visualization with no affiliation, sponsorship, or endorsement.",
+      "links": [
+        { "label": "Official Short Clip →", "href": "https://www.bilibili.com/video/BV1Y3PXz8EB2/" }
+      ]
+    }
+  ],
+  "chapters": [
+    { "id": "U01", "title": "Primordial Ink", "start": 0.0, "end": 8.0, "pos": "pos-tl", "glow": "rgba(130, 128, 148, 0.28)", "zh": "在混沌之初，诞生出了年和煞", "text": "From swirling chaos, ink splits into two — Sha of ruin, and Nian of hope." },
+    { "id": "U02", "title": "Destruction & New Life", "start": 8.0, "end": 13.67, "pos": "pos-tr", "glow": "rgba(168, 122, 92, 0.28)", "zh": "煞主导天灾和毁灭，而年带来希望和新生", "text": "Where Sha cracked the riverbed dry, Nian reaches down to wake new blossoms." },
+    { "id": "U03", "title": "Rival Clans", "start": 13.67, "end": 22.97, "pos": "pos-bl", "glow": "rgba(190, 68, 52, 0.3)", "zh": "早期的人类部族间不停地征战杀戮", "text": "Human tribes clash in endless wars, filling the plains with sorrow and ash." },
+    { "id": "U04", "title": "The Rise of Sha", "start": 22.97, "end": 34.13, "pos": "pos-tr", "glow": "rgba(132, 68, 212, 0.34)", "zh": "催生出大量的负面能量，让煞变得无比强大", "text": "Every cry feeds a swirling violet storm — Sha rises above crumbling towers." },
+    { "id": "U05", "title": "Nian Falls", "start": 34.13, "end": 39.33, "pos": "pos-tl", "glow": "rgba(92, 114, 152, 0.28)", "zh": "年兽赶来想要阻止它，却已经不是煞的对手", "text": "Nian dives in to stop the darkness, yet alone she falls out of the sky." },
+    { "id": "U06", "title": "The Lotus Pond", "start": 39.33, "end": 49.93, "pos": "pos-br", "glow": "rgba(78, 156, 130, 0.26)", "zh": "一笔白墨，化作静谧的荷塘", "text": "One stroke of white ink turns the storm into a quiet pond of drifting lotuses." },
+    { "id": "U07", "title": "Gifts from Strangers", "start": 49.93, "end": 63.67, "pos": "pos-tr", "glow": "rgba(220, 124, 138, 0.3)", "zh": "他们虽然非亲非故，却可以互相关爱", "text": "Beneath falling plum petals, a child shares a red hawthorn sweet with Nian." },
+    { "id": "U08", "title": "The Healing Light", "start": 63.67, "end": 73.83, "pos": "pos-tl", "glow": "rgba(232, 188, 92, 0.32)", "zh": "这些人聚集时产生出的奇异能量，竟然治愈了她", "text": "The camera slips right into her pupil — warm human kindness heals her completely." },
+    { "id": "U09", "title": "The Ruse & Beast", "start": 73.83, "end": 82.7, "pos": "pos-tr", "glow": "rgba(204, 52, 44, 0.32)", "zh": "她显化出巨大的兽形惊扰人类", "text": "Her hair explodes into calligraphic ink sweeps as she takes beast form to unite them." },
+    { "id": "U10", "title": "A Whispered Secret", "start": 82.7, "end": 88.23, "pos": "pos-bl", "glow": "rgba(218, 92, 58, 0.32)", "zh": "她害怕红色的物品和爆竹", "text": "She whispers a playful rumor beneath glowing lanterns: red scrolls and firecrackers!" },
+    { "id": "U11", "title": "Scarlet & Gold", "start": 88.23, "end": 98.87, "pos": "pos-tl", "glow": "rgba(224, 58, 42, 0.36)", "zh": "所有的勇气、欢笑、友爱，都化作一股能量", "text": "Two blazing scarlet spirals spin fireworks into the sky — joy, courage, and unity!" },
+    { "id": "U12", "title": "Daybreak", "start": 98.87, "end": 108.0, "pos": "pos-tr", "glow": "rgba(92, 204, 224, 0.34)", "zh": "足以助她冲破煞的黑暗，还人间以光明", "text": "All that light floods back into Nian as she charges straight through the dark." },
+    { "id": "U13", "title": "End Title", "start": 108.0, "end": 111.4, "pos": "pos-bl", "glow": "rgba(246, 236, 218, 0.24)", "zh": "熊出没 · 年年有熊", "text": "Hand-brushed calligraphy closes the scroll — every pixel and note drawn by code." }
+  ],
+  "previewFrames": [
+    105, 145, 185, 220, 260, 305, 330,
+    350, 385, 420, 455, 490,
+    530, 575, 615, 655, 700, 745, 775,
+    805, 855, 910, 965, 1020, 1070, 1110,
+    1140, 1175, 1210, 1245, 1272,
+    1295, 1340, 1405, 1465, 1501, 1540, 1580,
+    1620, 1644, 1680, 1746, 1785, 1853, 1920, 1980,
+    2024, 2065, 2109, 2116, 2121, 2155, 2184, 2219, 2254, 2295,
+    2315, 2322, 2350, 2395, 2445, 2500, 2555,
+    2595, 2630, 2665, 2700, 2735,
+    2765, 2815, 2865, 2915, 2965, 3015, 3050,
+    3085, 3125, 3165, 3205, 3230, 3270, 3315,
+    3355, 3385, 3415, 3435
+  ]
+}

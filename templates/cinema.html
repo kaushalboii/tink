@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>__TITLE__ (__NATIVE_TITLE__) — __SUBTITLE__</title>
+  <meta name="description" content="__DESCRIPTION__" />
+  <meta property="og:title" content="__TITLE__ (__NATIVE_TITLE__) — __SUBTITLE__" />
+  <meta property="og:description" content="__DESCRIPTION__" />
+  <meta property="og:image" content="og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og-preview.jpg" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070609;
+      --paper: #fdf8ee;
+      --ink: #161318;
+      --gold: #e6b85c;
+      --red: #c9332b;
+      --muted: rgba(253, 248, 238, 0.56);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--paper);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .zh { font-family: 'Noto Serif SC', 'Kaiti SC', 'Songti SC', serif; }
+    .comic { font-family: 'Patrick Hand', 'Comic Sans MS', 'Marker Felt', cursive, sans-serif; }
+
+    /* Ultra-minimal floating mark — zero clutter */
+    .mark {
+      position: fixed;
+      top: 20px; left: 24px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--paper);
+      pointer-events: auto;
+      opacity: 0.9;
+    }
+    .mark .seal {
+      width: 26px; height: 26px;
+      border-radius: 5px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(201, 51, 43, 0.45);
+    }
+    .mark span {
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(253, 248, 238, 0.85);
+    }
+
+    /* Minimal corner floating icon buttons (sound + quiet back-to-top) */
+    .corner-actions {
+      position: fixed;
+      right: 22px; bottom: 22px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(253, 248, 238, 0.22);
+      background: rgba(14, 12, 18, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--paper);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.25s ease;
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-btn:hover {
+      transform: scale(1.08);
+      border-color: rgba(230, 184, 92, 0.7);
+      background: rgba(28, 24, 36, 0.85);
+    }
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .icon-btn.is-on {
+      border-color: rgba(230, 184, 92, 0.65);
+      color: var(--gold);
+    }
+    .icon-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+    }
+
+    /* Scroll track (~2.72s of film per 100vh for calm cinematic pacing) */
+    .scroll-track {
+      position: relative;
+      height: __SCROLL_TRACK_VH__vh;
+    }
+
+    /* True 3D sticky perspective stage */
+    .stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 45%, #1d1824 0%, #0d0b10 52%, #050406 100%);
+    }
+
+    /* Deep ambient parallax canvas (3D floating ink dust & depth fog) */
+    #depthParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Ambient blurred color glow echoing behind the 3D floating video plane */
+    .halo {
+      position: absolute;
+      width: min(88vw, 1180px);
+      aspect-ratio: 1280 / 540;
+      border-radius: 36px;
+      background: radial-gradient(circle, rgba(201, 51, 43, 0.28), rgba(140, 82, 201, 0.18) 52%, transparent 74%);
+      filter: blur(58px);
+      transform: translate3d(0, 0, -180px) scale(1.16);
+      pointer-events: none;
+      z-index: 3;
+      transition: background 0.9s ease;
+    }
+
+    /* Main 3D transform rig */
+    .rig3d {
+      position: relative;
+      width: min(92vw, 1260px);
+      aspect-ratio: 1280 / 540;
+      transform-style: preserve-3d;
+      will-change: transform;
+      z-index: 10;
+    }
+
+    /* Floating glass/ink video screen */
+    .screen {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0b0a0e;
+      box-shadow:
+        0 40px 120px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(253, 248, 238, 0.14);
+      transform: translateZ(0px);
+    }
+    #film {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0b0a0e;
+    }
+
+    /* Specular glass reflection sweeping subtly with mouse & scroll */
+    .glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 30%, transparent 55%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.65;
+    }
+
+    /* Thin glowing ink rim hovering slightly behind the screen for 3D thickness */
+    .screen-depth-back {
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      border: 1px solid rgba(253, 248, 238, 0.09);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(20, 16, 26, 0.55));
+      transform: translateZ(-28px) scale(0.99);
+      pointer-events: none;
+    }
+
+    /* 3D Comic Thought Cloud floating IN FRONT of the video plane (translateZ) */
+    .cloud-3d {
+      position: absolute;
+      width: min(76vw, 370px);
+      transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 25;
+      transition:
+        opacity 0.35s ease,
+        left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        right 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateZ(85px);
+    }
+    .cloud-3d.hidden { opacity: 0; }
+    .cloud-3d.pos-tl { top: -38px; left: -24px; }
+    .cloud-3d.pos-tr { top: -38px; right: -24px; }
+    .cloud-3d.pos-bl { bottom: -44px; left: -24px; }
+    .cloud-3d.pos-br { bottom: -44px; right: -24px; }
+
+    .cloud {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 34px 40px 32px 38px / 30px 28px 34px 28px;
+      padding: 15px 20px 14px;
+      box-shadow:
+        6px 8px 0 rgba(12, 10, 14, 0.9),
+        0 26px 60px rgba(0, 0, 0, 0.55);
+    }
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .cloud::before { width: 58px; height: 58px; top: -18px; left: 26px; }
+    .cloud::after { width: 46px; height: 46px; top: -14px; right: 34px; }
+
+    .puff {
+      position: absolute;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 50%;
+      box-shadow: 3px 4px 0 rgba(12, 10, 14, 0.85);
+    }
+    .puff-1 { width: 15px; height: 15px; bottom: -17px; left: 46px; }
+    .puff-2 { width: 9px; height: 9px; bottom: -29px; left: 34px; }
+
+    .cloud-chapter {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .cloud-words {
+      font-size: clamp(1.02rem, 1.8vw, 1.24rem);
+      line-height: 1.32;
+      color: var(--ink);
+      min-height: 2.5em;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.95em;
+      background: var(--red);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blink 0.65s steps(2, start) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cloud-zh {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: #6b564b;
+    }
+
+    /* Subtle floating scroll prompt (auto-fades on first scroll) */
+    .scroll-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 32;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(253, 248, 238, 0.72);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .scroll-hint.gone { opacity: 0; }
+    .scroll-hint .stem {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: breath 1.7s ease-in-out infinite;
+    }
+    @keyframes breath {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.45; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    /* Delicate bottom-left chapter readout (tiny, non-intrusive) */
+    .chapter-tag {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 32;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Razor-thin bottom scroll progress hairline */
+    .progress {
+      position: fixed;
+      left: 0; bottom: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 45;
+      background: linear-gradient(90deg, #c9332b, #e6b85c, #8c52c9, #6ad0da);
+    }
+
+    /* Premium editorial Reference & Credits Colophon below scroll track */
+    footer {
+      position: relative;
+      z-index: 30;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 51, 43, 0.08), transparent 55%),
+        #060508;
+      border-top: 1px solid rgba(253, 248, 238, 0.12);
+      padding: 72px 24px 68px;
+      color: var(--muted);
+    }
+    .colophon {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .colophon-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+    .colophon-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .colophon-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-weight: 500;
+      color: var(--paper);
+      letter-spacing: 0.04em;
+    }
+    .colophon-sub {
+      margin: 8px auto 0;
+      max-width: 600px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(253, 248, 238, 0.65);
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .ref-card {
+      background: rgba(253, 248, 238, 0.03);
+      border: 1px solid rgba(253, 248, 238, 0.11);
+      border-radius: 14px;
+      padding: 20px 22px;
+      line-height: 1.65;
+    }
+    .ref-card small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .ref-card strong {
+      display: block;
+      color: var(--paper);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .ref-card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: rgba(253, 248, 238, 0.66);
+    }
+    .ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+    .colophon-base {
+      padding-top: 22px;
+      border-top: 1px solid rgba(253, 248, 238, 0.09);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(253, 248, 238, 0.48);
+    }
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* True edge-to-edge fullscreen: ZERO blank black bars, still 100% scrollable */
+    html.is-fs .stage,
+    :fullscreen .stage {
+      perspective: none;
+      background: #000;
+    }
+    html.is-fs .halo,
+    :fullscreen .halo,
+    html.is-fs .screen-depth-back,
+    :fullscreen .screen-depth-back {
+      display: none;
+    }
+    html.is-fs .rig3d,
+    :fullscreen .rig3d {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+    html.is-fs .screen,
+    :fullscreen .screen {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    html.is-fs .cloud-3d.pos-tl,
+    :fullscreen .cloud-3d.pos-tl { top: 76px; left: 36px; }
+    html.is-fs .cloud-3d.pos-tr,
+    :fullscreen .cloud-3d.pos-tr { top: 76px; right: 36px; }
+    html.is-fs .cloud-3d.pos-bl,
+    :fullscreen .cloud-3d.pos-bl { bottom: 68px; left: 36px; }
+    html.is-fs .cloud-3d.pos-br,
+    :fullscreen .cloud-3d.pos-br { bottom: 68px; right: 36px; }
+    html.is-fs #depthParticles,
+    :fullscreen #depthParticles {
+      opacity: 0.45;
+      z-index: 15;
+    }
+
+    @media (max-width: 720px) {
+      .rig3d {
+        width: 96vw;
+      }
+      .cloud-3d {
+        width: 86vw;
+        transform: translateZ(45px);
+      }
+      .cloud-3d.pos-tl, .cloud-3d.pos-tr { top: -120px; left: 50%; right: auto; transform: translateX(-50%) translateZ(45px); }
+      .cloud-3d.pos-bl, .cloud-3d.pos-br { bottom: -120px; left: 50%; right: auto; transform: translateX(-50%) translateZ(45px); }
+      .chapter-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="mark" href="#top" aria-label="Scroll to start">
+    <div class="seal zh" aria-hidden="true">__SEAL_CHAR__</div>
+    <span>__TITLE__</span>
+  </a>
+
+  <div class="corner-actions">
+    <button class="icon-btn is-hidden" id="topBtn" title="Back to top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+    </button>
+    <button class="icon-btn" id="fsBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen (F)" aria-pressed="false">
+      <svg id="fsIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" />
+      </svg>
+    </button>
+    <button class="icon-btn" id="soundBtn" title="Toggle music (M)" aria-label="Toggle music (M)" aria-pressed="false">
+      <svg id="soundIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+        <path d="m16 9 5 6" />
+        <path d="m21 9-5 6" />
+      </svg>
+    </button>
+  </div>
+  <div class="chapter-tag" id="chapterTag">__FIRST_CHAPTER__</div>
+  <div class="scroll-hint" id="scrollHint">
+    <span>Scroll</span>
+    <span class="stem"></span>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <main id="top" class="scroll-track">
+    <div class="stage" id="stage">
+      <canvas id="depthParticles"></canvas>
+      <div class="halo" id="halo"></div>
+
+      <div class="rig3d" id="rig3d">
+        <div class="screen-depth-back"></div>
+        <div class="screen">
+          <video id="film" muted playsinline preload="auto" poster="__POSTER_FRAME__">
+            <source src="__VIDEO_FILE__" type="video/mp4" />
+          </video>
+          <div class="glare" id="glare"></div>
+        </div>
+
+        <aside class="cloud-3d pos-tl hidden" id="cloud3d" aria-live="polite">
+          <div class="cloud">
+            <span class="cloud-chapter" id="cloudChapter">__FIRST_CHAPTER__</span>
+            <div class="cloud-words comic" id="cloudWords"></div>
+            <div class="cloud-zh zh" id="cloudZh"></div>
+          </div>
+          <div class="puff puff-1"></div>
+          <div class="puff puff-2"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="colophon">
+      <div class="colophon-head">
+        <div class="colophon-eyebrow">References &amp; Provenance</div>
+        <h2 class="colophon-title">__TITLE__ &nbsp;<span class="zh">__NATIVE_TITLE__</span></h2>
+        <p class="colophon-sub">
+          __DESCRIPTION__
+        </p>
+      </div>
+
+      <div class="ref-grid">
+__REF_CARDS__
+      </div>
+
+      <div class="colophon-base">
+        <span>Software &amp; web presentation: MIT License</span>
+        <span>Built with Python · PySide6 · OpenCV · NumPy · SciPy · FFmpeg</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PACING = __PACING_JSON__;
+    const CHAPTERS = __CHAPTERS_JSON__;
+
+    const track = document.querySelector('.scroll-track');
+    const rig3d = document.getElementById('rig3d');
+    const glare = document.getElementById('glare');
+    const halo = document.getElementById('halo');
+    const film = document.getElementById('film');
+    const cloud3d = document.getElementById('cloud3d');
+    const cloudChapter = document.getElementById('cloudChapter');
+    const cloudWords = document.getElementById('cloudWords');
+    const cloudZh = document.getElementById('cloudZh');
+    const chapterTag = document.getElementById('chapterTag');
+    const scrollHint = document.getElementById('scrollHint');
+    const progress = document.getElementById('progress');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const fsBtn = document.getElementById('fsBtn');
+    const fsIcon = document.getElementById('fsIcon');
+    const stage = document.getElementById('stage');
+    const topBtn = document.getElementById('topBtn');
+    const pCanvas = document.getElementById('depthParticles');
+    const pCtx = pCanvas.getContext('2d');
+
+    let duration = __DEFAULT_DURATION__;
+    let targetFrac = 0;
+    let smoothFrac = 0;
+    let targetMouseX = 0, targetMouseY = 0;
+    let mouseX = 0, mouseY = 0;
+    let activeIdx = -1;
+    let lastWordCount = -1;
+    let userScrollAt = 0;
+    let debugHud = null;
+
+    const DEBUG = new URLSearchParams(window.location.search).has('debug');
+    if (DEBUG) {
+      debugHud = document.createElement('div');
+      debugHud.style.cssText = 'position:fixed;top:20px;right:20px;z-index:60;font:11px/1.5 ui-monospace,monospace;background:rgba(0,0,0,0.72);color:#e6b85c;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;white-space:pre;';
+      document.body.appendChild(debugHud);
+    }
+
+    // 3D Parallax Ink Particles drifting behind & around the floating cinema slab
+    const particles = Array.from({ length: 64 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.25 + Math.random() * 1.4, // depth speed factor
+      r: 0.8 + Math.random() * 2.6,
+      alpha: 0.08 + Math.random() * 0.28,
+      drift: (Math.random() - 0.5) * 0.00025,
+    }));
+
+    function resizeParticles() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      pCanvas.width = Math.round(window.innerWidth * dpr);
+      pCanvas.height = Math.round(window.innerHeight * dpr);
+      pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeParticles();
+    window.addEventListener('resize', resizeParticles);
+
+    function drawParticles(frac, tiltX, tiltY) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      pCtx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        p.x = (p.x + p.drift + 1) % 1;
+        // Shift particles dramatically with scroll & subtly with mouse tilt for real 3D depth
+        const py = ((p.y - frac * 0.85 * p.z) % 1 + 1) % 1;
+        const px = p.x * w + tiltY * 26 * p.z;
+        const y = py * h + tiltX * 18 * p.z;
+        pCtx.fillStyle = p.z > 1.1 ? `rgba(230, 184, 92, ${p.alpha * 0.7})` : `rgba(253, 248, 238, ${p.alpha})`;
+        pCtx.beginPath();
+        pCtx.arc(px, y, p.r * p.z, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+    }
+
+    function renderCloudWords(ch, chProgress) {
+      const words = ch.text.split(' ');
+      // Reveal words smoothly across the first 78% of each chapter's scroll span
+      const revealFrac = Math.max(0, Math.min(1, chProgress / PACING.wordRevealFraction));
+      const count = Math.max(1, Math.min(words.length, Math.ceil(revealFrac * words.length)));
+      if (count === lastWordCount) return;
+      lastWordCount = count;
+      if (count >= words.length) {
+        cloudWords.textContent = ch.text;
+      } else {
+        cloudWords.innerHTML = words.slice(0, count).join(' ') + ' <span class="cursor"></span>';
+      }
+    }
+
+    function updateChapter(idx, chProgress, showCloud) {
+      const ch = CHAPTERS[idx];
+      if (idx !== activeIdx) {
+        activeIdx = idx;
+        lastWordCount = -1;
+        chapterTag.textContent = `${ch.id} · ${ch.title}`;
+        halo.style.background = `radial-gradient(circle, ${ch.glow}, rgba(20, 14, 26, 0.08) 60%, transparent 76%)`;
+        cloud3d.classList.remove('pos-tl', 'pos-tr', 'pos-bl', 'pos-br');
+        cloud3d.classList.add(ch.pos);
+        cloudChapter.textContent = `${ch.id} · ${ch.title}`;
+        cloudZh.textContent = ch.zh;
+      }
+      if (showCloud) {
+        cloud3d.classList.remove('hidden');
+        renderCloudWords(ch, chProgress);
+      } else {
+        cloud3d.classList.add('hidden');
+      }
+    }
+
+    function findChapter(sec) {
+      for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+        if (sec >= CHAPTERS[i].start) return i;
+      }
+      return 0;
+    }
+
+    film.addEventListener('loadedmetadata', () => {
+      duration = film.duration || __DEFAULT_DURATION__;
+    });
+
+    const ICON_MUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="m16 9 5 6" /><path d="m21 9-5 6" />';
+    const ICON_UNMUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />';
+    const ICON_FS_ENTER = '<path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" />';
+    const ICON_FS_EXIT = '<path d="M9 4v5H4" /><path d="M15 4v5h5" /><path d="M9 20v-5H4" /><path d="M15 20v-5h5" />';
+
+    // Sound toggle cleanly switches between silent scroll-scrub and live unmuted playback
+    soundBtn.addEventListener('click', () => {
+      film.muted = !film.muted;
+      const unmuted = !film.muted;
+      soundBtn.classList.toggle('is-on', unmuted);
+      soundBtn.setAttribute('aria-pressed', String(unmuted));
+      soundIcon.innerHTML = unmuted ? ICON_UNMUTED : ICON_MUTED;
+      if (unmuted) {
+        film.play().catch(() => {});
+      } else {
+        film.pause();
+      }
+    });
+
+    // Fullscreen on the ENTIRE document keeps scrolling, clouds & video edge-to-edge (no black bars!)
+    function syncFullscreenUI() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      document.documentElement.classList.toggle('is-fs', isFs);
+      fsBtn.classList.toggle('is-on', isFs);
+      fsBtn.setAttribute('aria-pressed', String(isFs));
+      fsIcon.innerHTML = isFs ? ICON_FS_EXIT : ICON_FS_ENTER;
+    }
+
+    function toggleFullscreen() {
+      const doc = document;
+      const el = doc.documentElement;
+      if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) req.call(el).catch(() => {});
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+        if (exit) exit.call(doc).catch(() => {});
+      }
+    }
+
+    fsBtn.addEventListener('click', toggleFullscreen);
+    stage.addEventListener('dblclick', toggleFullscreen);
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
+    window.addEventListener('keydown', e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (k === 'm') {
+        e.preventDefault();
+        soundBtn.click();
+      }
+    });
+
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('mousemove', e => {
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const y = window.scrollY;
+      targetFrac = Math.max(0, Math.min(1, y / maxScroll));
+      userScrollAt = performance.now();
+
+      if (y > 40) {
+        scrollHint.classList.add('gone');
+      } else {
+        scrollHint.classList.remove('gone');
+      }
+      topBtn.classList.toggle('is-hidden', y < window.innerHeight * 0.8);
+    }, { passive: true });
+
+    function frameLoop(now) {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const audioDriving = !film.muted && !film.paused && (now - userScrollAt > 320);
+
+      if (audioDriving) {
+        // When sound is playing & user isn't actively scrolling, let audio lead smoothly with zero tug-of-war
+        smoothFrac = Math.max(0, Math.min(1, film.currentTime / Math.max(0.1, duration - 0.05)));
+        targetFrac = smoothFrac;
+      } else {
+        // Slow, weighty spring damping + hard max step per frame so trackpad flicks glide like silk
+        const rawStep = (targetFrac - smoothFrac) * PACING.lerp;
+        const maxStep = PACING.maxStep;
+        smoothFrac += Math.max(-maxStep, Math.min(maxStep, rawStep));
+        if (Math.abs(targetFrac - smoothFrac) < 0.00005) smoothFrac = targetFrac;
+      }
+
+      mouseX += (targetMouseX - mouseX) * 0.06;
+      mouseY += (targetMouseY - mouseY) * 0.06;
+
+      const targetTime = smoothFrac * Math.max(0.1, duration - 0.05);
+
+      // Gated video scrub (only when scroll leads, or user actively drags scroll with audio on)
+      if (!audioDriving && film.readyState >= 2 && !film.seeking) {
+        const diff = targetTime - film.currentTime;
+        if (Math.abs(diff) > 0.035) {
+          film.currentTime = targetTime;
+        }
+      }
+
+      // Calm, weighty 3D choreography (in fullscreen keep full edge-to-edge coverage with zero black gaps)
+      const isFs = document.documentElement.classList.contains('is-fs');
+      const wave1 = Math.sin(smoothFrac * Math.PI * 4);
+      const wave2 = Math.cos(smoothFrac * Math.PI * 3);
+      if (isFs) {
+        const fx = -mouseY * 1.1 + wave2 * 0.45;
+        const fy = mouseX * 1.3 + wave1 * 0.55;
+        rig3d.style.transform = `scale(1.03) rotateX(${fx.toFixed(2)}deg) rotateY(${fy.toFixed(2)}deg)`;
+      } else {
+        const rx = -mouseY * PACING.mouseTiltX + wave2 * PACING.tiltWaveX;
+        const ry = mouseX * PACING.mouseTiltY + wave1 * PACING.tiltWaveY;
+        const tz = Math.sin(smoothFrac * Math.PI) * 28 - 10;
+        const sc = 0.96 + Math.sin(smoothFrac * Math.PI) * 0.055;
+        rig3d.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      }
+      glare.style.background = `linear-gradient(${(115 + mouseX * 22 + wave1 * 8).toFixed(1)}deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 32%, transparent 58%)`;
+      progress.style.width = `${(smoothFrac * 100).toFixed(2)}%`;
+
+      drawParticles(smoothFrac, mouseY, mouseX);
+
+      const chIdx = findChapter(targetTime);
+      const ch = CHAPTERS[chIdx];
+      const chProg = Math.max(0, Math.min(1, (targetTime - ch.start) / Math.max(0.1, ch.end - ch.start)));
+      const showCloud = smoothFrac > 0.008 && smoothFrac < 0.992;
+      updateChapter(chIdx, chProg, showCloud);
+
+      if (debugHud) {
+        const secPerScreen = duration / (maxScroll / Math.max(1, window.innerHeight));
+        debugHud.textContent =
+          `sec/screen : ${secPerScreen.toFixed(2)}s\n` +
+          `scroll     : ${(smoothFrac * 100).toFixed(1)}%\n` +
+          `targetTime : ${targetTime.toFixed(2)}s\n` +
+          `videoTime  : ${film.currentTime.toFixed(2)}s\n` +
+          `chapter    : ${ch.id} (${(chProg * 100).toFixed(0)}%)\n` +
+          `driver     : ${audioDriving ? 'audio' : 'scroll'}`;
+      }
+
+      requestAnimationFrame(frameLoop);
+    }
+
+    // Boot cleanly paused at frame 0 (scroll drives the live video forward & back!)
+    updateChapter(0, 0, false);
+    requestAnimationFrame(frameLoop);
+  </script>
+</body>
+</html>

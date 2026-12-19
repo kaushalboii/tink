@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nian &amp; Sha (年与煞) — 3D Ink Scroll Cinema</title>
-  <meta name="description" content="A 3D scroll-driven ink-wash retelling of Nian & Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2." />
-  <meta property="og:title" content="Nian & Sha (年与煞) — 3D Ink Scroll Cinema" />
-  <meta property="og:description" content="Scroll through the story of Nian & Sha across 13 procedural ink-wash scenes in a floating 3D cinema viewport." />
+  <meta name="description" content="A 3D scroll-driven ink-wash retelling of Nian &amp; Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2." />
+  <meta property="og:title" content="Nian &amp; Sha (年与煞) — 3D Ink Scroll Cinema" />
+  <meta property="og:description" content="A 3D scroll-driven ink-wash retelling of Nian &amp; Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2." />
   <meta property="og:image" content="og-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="og-preview.jpg" />
@@ -571,7 +571,7 @@
         <div class="colophon-eyebrow">References &amp; Provenance</div>
         <h2 class="colophon-title">Nian &amp; Sha &nbsp;<span class="zh">年与煞</span></h2>
         <p class="colophon-sub">
-          An interactive 3D scroll cinema experience presenting all 13 procedural ink-wash scenes (3,342 continuous frames + 1,114-note synthesized orchestra) with full attribution to the original open-source study and film.
+          A 3D scroll-driven ink-wash retelling of Nian &amp; Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2.
         </p>
       </div>
 
@@ -615,21 +615,139 @@
   </footer>
 
   <script>
+    const PACING = {"scrollTrackVh": 4200, "lerp": 0.048, "maxStep": 0.0018, "wordRevealFraction": 0.78, "tiltWaveX": 1.5, "tiltWaveY": 2.2, "mouseTiltX": 4.2, "mouseTiltY": 5.2};
     const CHAPTERS = [
-      { id: "U01", title: "Primordial Ink", start: 0.0, end: 8.0, pos: "pos-tl", glow: "rgba(130, 128, 148, 0.28)", zh: "在混沌之初，诞生出了年和煞", text: "From swirling chaos, ink splits into two — Sha of ruin, and Nian of hope." },
-      { id: "U02", title: "Destruction & New Life", start: 8.0, end: 13.67, pos: "pos-tr", glow: "rgba(168, 122, 92, 0.28)", zh: "煞主导天灾和毁灭，而年带来希望和新生", text: "Where Sha cracked the riverbed dry, Nian reaches down to wake new blossoms." },
-      { id: "U03", title: "Rival Clans", start: 13.67, end: 22.97, pos: "pos-bl", glow: "rgba(190, 68, 52, 0.3)", zh: "早期的人类部族间不停地征战杀戮", text: "Human tribes clash in endless wars, filling the plains with sorrow and ash." },
-      { id: "U04", title: "The Rise of Sha", start: 22.97, end: 34.13, pos: "pos-tr", glow: "rgba(132, 68, 212, 0.34)", zh: "催生出大量的负面能量，让煞变得无比强大", text: "Every cry feeds a swirling violet storm — Sha rises above crumbling towers." },
-      { id: "U05", title: "Nian Falls", start: 34.13, end: 39.33, pos: "pos-tl", glow: "rgba(92, 114, 152, 0.28)", zh: "年兽赶来想要阻止它，却已经不是煞的对手", text: "Nian dives in to stop the darkness, yet alone she falls out of the sky." },
-      { id: "U06", title: "The Lotus Pond", start: 39.33, end: 49.93, pos: "pos-br", glow: "rgba(78, 156, 130, 0.26)", zh: "一笔白墨，化作静谧的荷塘", text: "One stroke of white ink turns the storm into a quiet pond of drifting lotuses." },
-      { id: "U07", title: "Gifts from Strangers", start: 49.93, end: 63.67, pos: "pos-tr", glow: "rgba(220, 124, 138, 0.3)", zh: "他们虽然非亲非故，却可以互相关爱", text: "Beneath falling plum petals, a child shares a red hawthorn sweet with Nian." },
-      { id: "U08", title: "The Healing Light", start: 63.67, end: 73.83, pos: "pos-tl", glow: "rgba(232, 188, 92, 0.32)", zh: "这些人聚集时产生出的奇异能量，竟然治愈了她", text: "The camera slips right into her pupil — warm human kindness heals her completely." },
-      { id: "U09", title: "The Ruse & Beast", start: 73.83, end: 82.7, pos: "pos-tr", glow: "rgba(204, 52, 44, 0.32)", zh: "她显化出巨大的兽形惊扰人类", text: "Her hair explodes into calligraphic ink sweeps as she takes beast form to unite them." },
-      { id: "U10", title: "A Whispered Secret", start: 82.7, end: 88.23, pos: "pos-bl", glow: "rgba(218, 92, 58, 0.32)", zh: "她害怕红色的物品和爆竹", text: "She whispers a playful rumor beneath glowing lanterns: red scrolls and firecrackers!" },
-      { id: "U11", title: "Scarlet & Gold", start: 88.23, end: 98.87, pos: "pos-tl", glow: "rgba(224, 58, 42, 0.36)", zh: "所有的勇气、欢笑、友爱，都化作一股能量", text: "Two blazing scarlet spirals spin fireworks into the sky — joy, courage, and unity!" },
-      { id: "U12", title: "Daybreak", start: 98.87, end: 108.0, pos: "pos-tr", glow: "rgba(92, 204, 224, 0.34)", zh: "足以助她冲破煞的黑暗，还人间以光明", text: "All that light floods back into Nian as she charges straight through the dark." },
-      { id: "U13", title: "End Title", start: 108.0, end: 111.4, pos: "pos-bl", glow: "rgba(246, 236, 218, 0.24)", zh: "熊出没 · 年年有熊", text: "Hand-brushed calligraphy closes the scroll — every pixel and note drawn by code." },
-    ];
+      {
+            "id": "U01",
+            "title": "Primordial Ink",
+            "start": 0.0,
+            "end": 8.0,
+            "pos": "pos-tl",
+            "glow": "rgba(130, 128, 148, 0.28)",
+            "zh": "在混沌之初，诞生出了年和煞",
+            "text": "From swirling chaos, ink splits into two — Sha of ruin, and Nian of hope."
+      },
+      {
+            "id": "U02",
+            "title": "Destruction & New Life",
+            "start": 8.0,
+            "end": 13.67,
+            "pos": "pos-tr",
+            "glow": "rgba(168, 122, 92, 0.28)",
+            "zh": "煞主导天灾和毁灭，而年带来希望和新生",
+            "text": "Where Sha cracked the riverbed dry, Nian reaches down to wake new blossoms."
+      },
+      {
+            "id": "U03",
+            "title": "Rival Clans",
+            "start": 13.67,
+            "end": 22.97,
+            "pos": "pos-bl",
+            "glow": "rgba(190, 68, 52, 0.3)",
+            "zh": "早期的人类部族间不停地征战杀戮",
+            "text": "Human tribes clash in endless wars, filling the plains with sorrow and ash."
+      },
+      {
+            "id": "U04",
+            "title": "The Rise of Sha",
+            "start": 22.97,
+            "end": 34.13,
+            "pos": "pos-tr",
+            "glow": "rgba(132, 68, 212, 0.34)",
+            "zh": "催生出大量的负面能量，让煞变得无比强大",
+            "text": "Every cry feeds a swirling violet storm — Sha rises above crumbling towers."
+      },
+      {
+            "id": "U05",
+            "title": "Nian Falls",
+            "start": 34.13,
+            "end": 39.33,
+            "pos": "pos-tl",
+            "glow": "rgba(92, 114, 152, 0.28)",
+            "zh": "年兽赶来想要阻止它，却已经不是煞的对手",
+            "text": "Nian dives in to stop the darkness, yet alone she falls out of the sky."
+      },
+      {
+            "id": "U06",
+            "title": "The Lotus Pond",
+            "start": 39.33,
+            "end": 49.93,
+            "pos": "pos-br",
+            "glow": "rgba(78, 156, 130, 0.26)",
+            "zh": "一笔白墨，化作静谧的荷塘",
+            "text": "One stroke of white ink turns the storm into a quiet pond of drifting lotuses."
+      },
+      {
+            "id": "U07",
+            "title": "Gifts from Strangers",
+            "start": 49.93,
+            "end": 63.67,
+            "pos": "pos-tr",
+            "glow": "rgba(220, 124, 138, 0.3)",
+            "zh": "他们虽然非亲非故，却可以互相关爱",
+            "text": "Beneath falling plum petals, a child shares a red hawthorn sweet with Nian."
+      },
+      {
+            "id": "U08",
+            "title": "The Healing Light",
+            "start": 63.67,
+            "end": 73.83,
+            "pos": "pos-tl",
+            "glow": "rgba(232, 188, 92, 0.32)",
+            "zh": "这些人聚集时产生出的奇异能量，竟然治愈了她",
+            "text": "The camera slips right into her pupil — warm human kindness heals her completely."
+      },
+      {
+            "id": "U09",
+            "title": "The Ruse & Beast",
+            "start": 73.83,
+            "end": 82.7,
+            "pos": "pos-tr",
+            "glow": "rgba(204, 52, 44, 0.32)",
+            "zh": "她显化出巨大的兽形惊扰人类",
+            "text": "Her hair explodes into calligraphic ink sweeps as she takes beast form to unite them."
+      },
+      {
+            "id": "U10",
+            "title": "A Whispered Secret",
+            "start": 82.7,
+            "end": 88.23,
+            "pos": "pos-bl",
+            "glow": "rgba(218, 92, 58, 0.32)",
+            "zh": "她害怕红色的物品和爆竹",
+            "text": "She whispers a playful rumor beneath glowing lanterns: red scrolls and firecrackers!"
+      },
+      {
+            "id": "U11",
+            "title": "Scarlet & Gold",
+            "start": 88.23,
+            "end": 98.87,
+            "pos": "pos-tl",
+            "glow": "rgba(224, 58, 42, 0.36)",
+            "zh": "所有的勇气、欢笑、友爱，都化作一股能量",
+            "text": "Two blazing scarlet spirals spin fireworks into the sky — joy, courage, and unity!"
+      },
+      {
+            "id": "U12",
+            "title": "Daybreak",
+            "start": 98.87,
+            "end": 108.0,
+            "pos": "pos-tr",
+            "glow": "rgba(92, 204, 224, 0.34)",
+            "zh": "足以助她冲破煞的黑暗，还人间以光明",
+            "text": "All that light floods back into Nian as she charges straight through the dark."
+      },
+      {
+            "id": "U13",
+            "title": "End Title",
+            "start": 108.0,
+            "end": 111.4,
+            "pos": "pos-bl",
+            "glow": "rgba(246, 236, 218, 0.24)",
+            "zh": "熊出没 · 年年有熊",
+            "text": "Hand-brushed calligraphy closes the scroll — every pixel and note drawn by code."
+      }
+];
 
     const track = document.querySelector('.scroll-track');
     const rig3d = document.getElementById('rig3d');
@@ -708,7 +826,7 @@
     function renderCloudWords(ch, chProgress) {
       const words = ch.text.split(' ');
       // Reveal words smoothly across the first 78% of each chapter's scroll span
-      const revealFrac = Math.max(0, Math.min(1, chProgress / 0.78));
+      const revealFrac = Math.max(0, Math.min(1, chProgress / PACING.wordRevealFraction));
       const count = Math.max(1, Math.min(words.length, Math.ceil(revealFrac * words.length)));
       if (count === lastWordCount) return;
       lastWordCount = count;
@@ -840,8 +958,8 @@
         targetFrac = smoothFrac;
       } else {
         // Slow, weighty spring damping + hard max step per frame so trackpad flicks glide like silk
-        const rawStep = (targetFrac - smoothFrac) * 0.048;
-        const maxStep = 0.0018;
+        const rawStep = (targetFrac - smoothFrac) * PACING.lerp;
+        const maxStep = PACING.maxStep;
         smoothFrac += Math.max(-maxStep, Math.min(maxStep, rawStep));
         if (Math.abs(targetFrac - smoothFrac) < 0.00005) smoothFrac = targetFrac;
       }
@@ -868,8 +986,8 @@
         const fy = mouseX * 1.3 + wave1 * 0.55;
         rig3d.style.transform = `scale(1.03) rotateX(${fx.toFixed(2)}deg) rotateY(${fy.toFixed(2)}deg)`;
       } else {
-        const rx = -mouseY * 4.2 + wave2 * 1.5;
-        const ry = mouseX * 5.2 + wave1 * 2.2;
+        const rx = -mouseY * PACING.mouseTiltX + wave2 * PACING.tiltWaveX;
+        const ry = mouseX * PACING.mouseTiltY + wave1 * PACING.tiltWaveY;
         const tz = Math.sin(smoothFrac * Math.PI) * 28 - 10;
         const sc = 0.96 + Math.sin(smoothFrac * Math.PI) * 0.055;
         rig3d.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
