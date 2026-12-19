@@ -1,0 +1,52 @@
+[
+  {
+    "unit": "D01",
+    "frame": 118,
+    "file": "dhanushkodi/frames/D01_map_folio.webp"
+  },
+  {
+    "unit": "D02",
+    "frame": 295,
+    "file": "dhanushkodi/frames/D02_evening_town.webp"
+  },
+  {
+    "unit": "D03",
+    "frame": 515,
+    "file": "dhanushkodi/frames/D03_pamban_bridge.webp"
+  },
+  {
+    "unit": "D04",
+    "frame": 735,
+    "file": "dhanushkodi/frames/D04_carriage.webp"
+  },
+  {
+    "unit": "D05",
+    "frame": 955,
+    "file": "dhanushkodi/frames/D05_barometer.webp"
+  },
+  {
+    "unit": "D06",
+    "frame": 1144,
+    "file": "dhanushkodi/frames/D06_cyclone.webp"
+  },
+  {
+    "unit": "D07",
+    "frame": 1412,
+    "file": "dhanushkodi/frames/D07_wave.webp"
+  },
+  {
+    "unit": "D08",
+    "frame": 1585,
+    "file": "dhanushkodi/frames/D08_silence.webp"
+  },
+  {
+    "unit": "D09",
+    "frame": 1775,
+    "file": "dhanushkodi/frames/D09_dawn_ruins.webp"
+  },
+  {
+    "unit": "D10",
+    "frame": 1935,
+    "file": "dhanushkodi/frames/D10_memorial.webp"
+  }
+]

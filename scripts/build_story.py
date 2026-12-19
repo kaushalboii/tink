@@ -100,7 +100,7 @@ def write_web_files(story: dict) -> None:
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#sealGrad)" />
   <rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#fdf8ee" stroke-opacity="0.72" stroke-width="2" />
-  <text x="32" y="42" text-anchor="middle" font-family="Songti SC, Noto Serif SC, serif" font-size="31" font-weight="700" fill="#fdf8ee">{html.escape(story['sealChar'])}</text>
+  <text x="32" y="42" text-anchor="middle" font-family="Noto Serif Tamil, Tamil Sangam MN, Songti SC, serif" font-size="31" font-weight="700" fill="#fdf8ee">{html.escape(story['sealChar'])}</text>
 </svg>
 """
     (DOCS / "favicon.svg").write_text(svg, encoding="utf8")
@@ -148,7 +148,7 @@ def render_assets(story: dict) -> None:
         p.setPen(QPen(QColor(253, 248, 238, 180), max(1.0, size * 0.03)))
         p.drawRoundedRect(QRectF(fp, fp, size - 2 * fp, size - 2 * fp), r * 0.65, r * 0.65)
         font = QFont()
-        for fam in ("Songti SC", "PingFang SC", "Hiragino Sans GB", "Serif"):
+        for fam in ("Tamil Sangam MN", "Tamil MN", "Songti SC", "PingFang SC", "Hiragino Sans GB", "Serif"):
             font.setFamily(fam)
             if font.exactMatch() or fam == "Serif":
                 break

@@ -1,0 +1,58 @@
+{
+  "slug": "dhanushkodi-1964",
+  "title": "Dhanushkodi 1964",
+  "nativeTitle": "தனுஷ்கோடி",
+  "subtitle": "The Last Train to the Sea",
+  "shortName": "Dhanushkodi",
+  "sealChar": "த",
+  "description": "A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm & train soundscape, and scroll-tied comic clouds.",
+  "ogSubtitle": "The Last Train to the Sea  ·  1964 Rameswaram Cyclone  ·  3D Ink Scroll Cinema",
+  "heroFrame": "docs/dhanushkodi/frames/D07_wave.webp",
+  "posterFrame": "dhanushkodi/frames/D03_pamban_bridge.webp",
+  "videoFile": "dhanushkodi/Dhanushkodi-1964-Flow.mp4",
+  "videoDuration": 66.0,
+  "branch": "story/dhanushkodi-1964",
+  "repoUrl": "https://github.com/kaushalboii/tink",
+  "pacing": {
+    "scrollTrackVh": 3200,
+    "lerp": 0.048,
+    "maxStep": 0.0022,
+    "wordRevealFraction": 0.78,
+    "tiltWaveX": 1.3,
+    "tiltWaveY": 2.0,
+    "mouseTiltX": 4.0,
+    "mouseTiltY": 5.0
+  },
+  "references": [
+    {
+      "eyebrow": "01 · Historical Event",
+      "title": "1964 Rameswaram Cyclone (Dec 22–23)",
+      "body": "Pamban–Dhanushkodi Passenger #653 crossed the Pamban Bridge into a severe cyclonic storm surge that reshaped the tip of Rameswaram Island. Today its ruined church arch and buried rails remain a quiet coastal memorial.",
+      "links": [
+        { "label": "Read Historical Overview →", "href": "https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone" }
+      ]
+    },
+    {
+      "eyebrow": "02 · Procedural Ink Engine",
+      "title": "Built on XCM Ink Engine (MIT)",
+      "body": "Rendered 100% in Python using a headless PySide6 CPU canvas (2× supersampled 2560×1080 → 1280×540), oblique nib brush simulation, stationary absorbent paper grain, and a pure NumPy/SciPy synthesized train & storm soundscape.",
+      "links": [
+        { "label": "Original Engine: xcm-ink →", "href": "https://github.com/earthwalker17/xcm-ink" },
+        { "label": "Previous Story: Nian & Sha (v1.3.0) →", "href": "https://github.com/kaushalboii/tink/tree/story/nian-and-sha" }
+      ]
+    }
+  ],
+  "chapters": [
+    { "id": "D01", "title": "December 22, 1964", "start": 0.0, "end": 6.0, "pos": "pos-tl", "glow": "rgba(184, 50, 40, 0.24)", "zh": "பாம்பன் முதல் தனுஷ்கோடி வரை ஒரு மெல்லிய இருப்புப்பாதை", "text": "December 22, 1964. A single narrow railway runs out between two restless seas toward Dhanushkodi." },
+    { "id": "D02", "title": "The Evening Town", "start": 6.0, "end": 13.0, "pos": "pos-tr", "glow": "rgba(232, 162, 72, 0.30)", "zh": "கடைசி மாலை — துறைமுக விளக்குகள் எரிந்தன", "text": "At dusk the busy port town glows amber — coral-stone homes, a quiet church spire, and warm pier lamps." },
+    { "id": "D03", "title": "The Pamban Crossing", "start": 13.0, "end": 21.0, "pos": "pos-tl", "glow": "rgba(218, 152, 76, 0.28)", "zh": "ரயில் #653 பாம்பன் பாலத்தைக் கடந்து செல்கிறது", "text": "Train #653 steams across the long iron girders of Pamban Bridge, trailing smoke under a pale moon." },
+    { "id": "D04", "title": "Carriage No. 3", "start": 21.0, "end": 28.0, "pos": "pos-tr", "glow": "rgba(232, 172, 82, 0.26)", "zh": "மழைத் துளிகளுக்கு இடையே ஊசலாடும் விளக்கு", "text": "Inside Carriage No. 3, a brass kerosene lamp sways softly while rain streaks past quiet faces." },
+    { "id": "D05", "title": "The Barometer Falls", "start": 28.0, "end": 35.0, "pos": "pos-tl", "glow": "rgba(148, 62, 58, 0.30)", "zh": "புயல் நெருங்குகிறது — சிவப்பு சமிக்ஞை இறங்குகிறது", "text": "The wind turns fierce. Coastal palms whip sideways as the red railway signal drops into warning." },
+    { "id": "D06", "title": "Eye of the Cyclone", "start": 35.0, "end": 43.0, "pos": "pos-tr", "glow": "rgba(116, 154, 196, 0.32)", "zh": "மின்னலும் இடியும் இரவைக் கிழித்தன", "text": "Forked lightning tears open the storm sky. One golden headlight beam presses blindly into howling rain." },
+    { "id": "D07", "title": "The Wall of Water", "start": 43.0, "end": 50.0, "pos": "pos-tl", "glow": "rgba(58, 118, 146, 0.34)", "zh": "வானளாவிய கடல் சுவர் ரயிலைச் சூழ்ந்தது", "text": "Out of the black strait rises a towering curling wave, its white foam crest arching high over the rails." },
+    { "id": "D08", "title": "Silence & Sea-Foam", "start": 50.0, "end": 56.0, "pos": "pos-br", "glow": "rgba(78, 146, 162, 0.28)", "zh": "புயலுக்குப் பின் அமைதியான நீல ஆழம்", "text": "Then — sudden hush. Only soft sunbeams and a single fading lantern drift down through turquoise calm." },
+    { "id": "D09", "title": "Ghost Town at Dawn", "start": 56.0, "end": 62.0, "pos": "pos-tr", "glow": "rgba(124, 188, 198, 0.28)", "zh": "விடியலில் எஞ்சிய தேவாலயமும் கடலுக்குள் செல்லும் தண்டவாளமும்", "text": "Morning reveals the quiet coral-stone church arch and half-buried tracks curving peacefully into the sea." },
+    { "id": "D10", "title": "Remembering 1964", "start": 62.0, "end": 66.0, "pos": "pos-bl", "glow": "rgba(176, 198, 204, 0.22)", "zh": "டிசம்பர் 22, 1964 — நினைவில் தனுஷ்கோடி", "text": "Remembering those lost on the night of December 22, 1964 — rendered procedurally in ink and sound." }
+  ],
+  "previewFrames": [118, 295, 515, 735, 955, 1144, 1412, 1585, 1775, 1935]
+}

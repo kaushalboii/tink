@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nian &amp; Sha (年与煞) — 3D Ink Scroll Cinema</title>
-  <meta name="description" content="A 3D scroll-driven ink-wash retelling of Nian &amp; Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2." />
-  <meta property="og:title" content="Nian &amp; Sha (年与煞) — 3D Ink Scroll Cinema" />
-  <meta property="og:description" content="A 3D scroll-driven ink-wash retelling of Nian &amp; Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2." />
+  <title>Dhanushkodi 1964 (தனுஷ்கோடி) — The Last Train to the Sea</title>
+  <meta name="description" content="A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm &amp; train soundscape, and scroll-tied comic clouds." />
+  <meta property="og:title" content="Dhanushkodi 1964 (தனுஷ்கோடி) — The Last Train to the Sea" />
+  <meta property="og:description" content="A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm &amp; train soundscape, and scroll-tied comic clouds." />
   <meta property="og:image" content="og-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="og-preview.jpg" />
@@ -17,7 +17,7 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070609;
@@ -40,7 +40,7 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .zh { font-family: 'Noto Serif SC', 'Kaiti SC', 'Songti SC', serif; }
+    .zh { font-family: 'Noto Serif Tamil', 'Tamil Sangam MN', 'Noto Serif SC', 'Kaiti SC', 'Songti SC', serif; }
     .comic { font-family: 'Patrick Hand', 'Comic Sans MS', 'Marker Felt', cursive, sans-serif; }
 
     /* Ultra-minimal floating mark — zero clutter */
@@ -127,7 +127,7 @@
     /* Scroll track (~2.72s of film per 100vh for calm cinematic pacing) */
     .scroll-track {
       position: relative;
-      height: 4200vh;
+      height: 3200vh;
     }
 
     /* True 3D sticky perspective stage */
@@ -510,8 +510,8 @@
 </head>
 <body>
   <a class="mark" href="#top" aria-label="Scroll to start">
-    <div class="seal zh" aria-hidden="true">年</div>
-    <span>Nian &amp; Sha</span>
+    <div class="seal zh" aria-hidden="true">த</div>
+    <span>Dhanushkodi 1964</span>
   </a>
 
   <div class="corner-actions">
@@ -531,7 +531,7 @@
       </svg>
     </button>
   </div>
-  <div class="chapter-tag" id="chapterTag">U01 · Primordial Ink</div>
+  <div class="chapter-tag" id="chapterTag">D01 · December 22, 1964</div>
   <div class="scroll-hint" id="scrollHint">
     <span>Scroll</span>
     <span class="stem"></span>
@@ -546,15 +546,15 @@
       <div class="rig3d" id="rig3d">
         <div class="screen-depth-back"></div>
         <div class="screen">
-          <video id="film" muted playsinline preload="auto" poster="xcm/frames/003_220.webp">
-            <source src="xcm/XCM-Ink-V2-Flow.mp4" type="video/mp4" />
+          <video id="film" muted playsinline preload="auto" poster="dhanushkodi/frames/D03_pamban_bridge.webp">
+            <source src="dhanushkodi/Dhanushkodi-1964-Flow.mp4" type="video/mp4" />
           </video>
           <div class="glare" id="glare"></div>
         </div>
 
         <aside class="cloud-3d pos-tl hidden" id="cloud3d" aria-live="polite">
           <div class="cloud">
-            <span class="cloud-chapter" id="cloudChapter">U01 · Primordial Ink</span>
+            <span class="cloud-chapter" id="cloudChapter">D01 · December 22, 1964</span>
             <div class="cloud-words comic" id="cloudWords"></div>
             <div class="cloud-zh zh" id="cloudZh"></div>
           </div>
@@ -569,38 +569,38 @@
     <div class="colophon">
       <div class="colophon-head">
         <div class="colophon-eyebrow">References &amp; Provenance</div>
-        <h2 class="colophon-title">Nian &amp; Sha &nbsp;<span class="zh">年与煞</span></h2>
+        <h2 class="colophon-title">Dhanushkodi 1964 &nbsp;<span class="zh">தனுஷ்கோடி</span></h2>
         <p class="colophon-sub">
-          A 3D scroll-driven ink-wash retelling of Nian &amp; Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2.
+          A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm &amp; train soundscape, and scroll-tied comic clouds.
         </p>
       </div>
 
       <div class="ref-grid">
         <div class="ref-card">
-          <small>01 · Source Engine &amp; Reference</small>
-          <strong>XCM Ink V2 by earthwalker17</strong>
-          <p>Headless PySide6 CPU canvas, oblique nib brush model, procedural calligraphy, shot choreography, and NumPy/SciPy orchestral synthesis (MIT software license).</p>
+          <small>01 · Historical Event</small>
+          <strong>1964 Rameswaram Cyclone (Dec 22–23)</strong>
+          <p>Pamban–Dhanushkodi Passenger #653 crossed the Pamban Bridge into a severe cyclonic storm surge that reshaped the tip of Rameswaram Island. Today its ruined church arch and buried rails remain a quiet coastal memorial.</p>
           <div class="ref-links">
-            <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">github.com/earthwalker17/xcm-ink →</a>
-            <a href="https://youtu.be/H33EuMPOm30" target="_blank" rel="noopener">Watch V2 on YouTube →</a>
+            <a href="https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone" target="_blank" rel="noopener">Read Historical Overview →</a>
           </div>
         </div>
 
         <div class="ref-card">
-          <small>02 · Underlying Story &amp; IP</small>
-          <strong>Boonie Bears: The Hidden Protector</strong>
-          <p>《熊出没·年年有熊》— Original film, characters, and story belong to Fantawild Animation. This site is an unofficial study visualization with no affiliation, sponsorship, or endorsement.</p>
+          <small>02 · Procedural Ink Engine</small>
+          <strong>Built on XCM Ink Engine (MIT)</strong>
+          <p>Rendered 100% in Python using a headless PySide6 CPU canvas (2× supersampled 2560×1080 → 1280×540), oblique nib brush simulation, stationary absorbent paper grain, and a pure NumPy/SciPy synthesized train &amp; storm soundscape.</p>
           <div class="ref-links">
-            <a href="https://www.bilibili.com/video/BV1Y3PXz8EB2/" target="_blank" rel="noopener">Official Short Clip →</a>
+            <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">Original Engine: xcm-ink →</a>
+            <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha" target="_blank" rel="noopener">Previous Story: Nian &amp; Sha (v1.3.0) →</a>
           </div>
         </div>
 
         <div class="ref-card">
           <small>03 · Controls &amp; Source</small>
-          <strong>Keyboard Shortcuts · <code>story/nian-and-sha</code></strong>
+          <strong>Keyboard Shortcuts · <code>story/dhanushkodi-1964</code></strong>
           <p>Press <strong>F</strong> (or double-click the stage) for edge-to-edge scrollable fullscreen, <strong>Esc</strong> to exit, and <strong>M</strong> to toggle the synthesized orchestral score.</p>
           <div class="ref-links">
-            <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha" target="_blank" rel="noopener">Source Branch →</a>
+            <a href="https://github.com/kaushalboii/tink/tree/story/dhanushkodi-1964" target="_blank" rel="noopener">Source Branch →</a>
             <a href="https://github.com/kaushalboii/tink/releases" target="_blank" rel="noopener">Releases →</a>
             <a href="?debug=1">Pacing Inspector →</a>
           </div>
@@ -615,137 +615,107 @@
   </footer>
 
   <script>
-    const PACING = {"scrollTrackVh": 4200, "lerp": 0.048, "maxStep": 0.0018, "wordRevealFraction": 0.78, "tiltWaveX": 1.5, "tiltWaveY": 2.2, "mouseTiltX": 4.2, "mouseTiltY": 5.2};
+    const PACING = {"scrollTrackVh": 3200, "lerp": 0.048, "maxStep": 0.0022, "wordRevealFraction": 0.78, "tiltWaveX": 1.3, "tiltWaveY": 2.0, "mouseTiltX": 4.0, "mouseTiltY": 5.0};
     const CHAPTERS = [
       {
-            "id": "U01",
-            "title": "Primordial Ink",
+            "id": "D01",
+            "title": "December 22, 1964",
             "start": 0.0,
-            "end": 8.0,
+            "end": 6.0,
             "pos": "pos-tl",
-            "glow": "rgba(130, 128, 148, 0.28)",
-            "zh": "在混沌之初，诞生出了年和煞",
-            "text": "From swirling chaos, ink splits into two — Sha of ruin, and Nian of hope."
+            "glow": "rgba(184, 50, 40, 0.24)",
+            "zh": "பாம்பன் முதல் தனுஷ்கோடி வரை ஒரு மெல்லிய இருப்புப்பாதை",
+            "text": "December 22, 1964. A single narrow railway runs out between two restless seas toward Dhanushkodi."
       },
       {
-            "id": "U02",
-            "title": "Destruction & New Life",
-            "start": 8.0,
-            "end": 13.67,
+            "id": "D02",
+            "title": "The Evening Town",
+            "start": 6.0,
+            "end": 13.0,
             "pos": "pos-tr",
-            "glow": "rgba(168, 122, 92, 0.28)",
-            "zh": "煞主导天灾和毁灭，而年带来希望和新生",
-            "text": "Where Sha cracked the riverbed dry, Nian reaches down to wake new blossoms."
+            "glow": "rgba(232, 162, 72, 0.30)",
+            "zh": "கடைசி மாலை — துறைமுக விளக்குகள் எரிந்தன",
+            "text": "At dusk the busy port town glows amber — coral-stone homes, a quiet church spire, and warm pier lamps."
       },
       {
-            "id": "U03",
-            "title": "Rival Clans",
-            "start": 13.67,
-            "end": 22.97,
-            "pos": "pos-bl",
-            "glow": "rgba(190, 68, 52, 0.3)",
-            "zh": "早期的人类部族间不停地征战杀戮",
-            "text": "Human tribes clash in endless wars, filling the plains with sorrow and ash."
-      },
-      {
-            "id": "U04",
-            "title": "The Rise of Sha",
-            "start": 22.97,
-            "end": 34.13,
-            "pos": "pos-tr",
-            "glow": "rgba(132, 68, 212, 0.34)",
-            "zh": "催生出大量的负面能量，让煞变得无比强大",
-            "text": "Every cry feeds a swirling violet storm — Sha rises above crumbling towers."
-      },
-      {
-            "id": "U05",
-            "title": "Nian Falls",
-            "start": 34.13,
-            "end": 39.33,
+            "id": "D03",
+            "title": "The Pamban Crossing",
+            "start": 13.0,
+            "end": 21.0,
             "pos": "pos-tl",
-            "glow": "rgba(92, 114, 152, 0.28)",
-            "zh": "年兽赶来想要阻止它，却已经不是煞的对手",
-            "text": "Nian dives in to stop the darkness, yet alone she falls out of the sky."
+            "glow": "rgba(218, 152, 76, 0.28)",
+            "zh": "ரயில் #653 பாம்பன் பாலத்தைக் கடந்து செல்கிறது",
+            "text": "Train #653 steams across the long iron girders of Pamban Bridge, trailing smoke under a pale moon."
       },
       {
-            "id": "U06",
-            "title": "The Lotus Pond",
-            "start": 39.33,
-            "end": 49.93,
+            "id": "D04",
+            "title": "Carriage No. 3",
+            "start": 21.0,
+            "end": 28.0,
+            "pos": "pos-tr",
+            "glow": "rgba(232, 172, 82, 0.26)",
+            "zh": "மழைத் துளிகளுக்கு இடையே ஊசலாடும் விளக்கு",
+            "text": "Inside Carriage No. 3, a brass kerosene lamp sways softly while rain streaks past quiet faces."
+      },
+      {
+            "id": "D05",
+            "title": "The Barometer Falls",
+            "start": 28.0,
+            "end": 35.0,
+            "pos": "pos-tl",
+            "glow": "rgba(148, 62, 58, 0.30)",
+            "zh": "புயல் நெருங்குகிறது — சிவப்பு சமிக்ஞை இறங்குகிறது",
+            "text": "The wind turns fierce. Coastal palms whip sideways as the red railway signal drops into warning."
+      },
+      {
+            "id": "D06",
+            "title": "Eye of the Cyclone",
+            "start": 35.0,
+            "end": 43.0,
+            "pos": "pos-tr",
+            "glow": "rgba(116, 154, 196, 0.32)",
+            "zh": "மின்னலும் இடியும் இரவைக் கிழித்தன",
+            "text": "Forked lightning tears open the storm sky. One golden headlight beam presses blindly into howling rain."
+      },
+      {
+            "id": "D07",
+            "title": "The Wall of Water",
+            "start": 43.0,
+            "end": 50.0,
+            "pos": "pos-tl",
+            "glow": "rgba(58, 118, 146, 0.34)",
+            "zh": "வானளாவிய கடல் சுவர் ரயிலைச் சூழ்ந்தது",
+            "text": "Out of the black strait rises a towering curling wave, its white foam crest arching high over the rails."
+      },
+      {
+            "id": "D08",
+            "title": "Silence & Sea-Foam",
+            "start": 50.0,
+            "end": 56.0,
             "pos": "pos-br",
-            "glow": "rgba(78, 156, 130, 0.26)",
-            "zh": "一笔白墨，化作静谧的荷塘",
-            "text": "One stroke of white ink turns the storm into a quiet pond of drifting lotuses."
+            "glow": "rgba(78, 146, 162, 0.28)",
+            "zh": "புயலுக்குப் பின் அமைதியான நீல ஆழம்",
+            "text": "Then — sudden hush. Only soft sunbeams and a single fading lantern drift down through turquoise calm."
       },
       {
-            "id": "U07",
-            "title": "Gifts from Strangers",
-            "start": 49.93,
-            "end": 63.67,
+            "id": "D09",
+            "title": "Ghost Town at Dawn",
+            "start": 56.0,
+            "end": 62.0,
             "pos": "pos-tr",
-            "glow": "rgba(220, 124, 138, 0.3)",
-            "zh": "他们虽然非亲非故，却可以互相关爱",
-            "text": "Beneath falling plum petals, a child shares a red hawthorn sweet with Nian."
+            "glow": "rgba(124, 188, 198, 0.28)",
+            "zh": "விடியலில் எஞ்சிய தேவாலயமும் கடலுக்குள் செல்லும் தண்டவாளமும்",
+            "text": "Morning reveals the quiet coral-stone church arch and half-buried tracks curving peacefully into the sea."
       },
       {
-            "id": "U08",
-            "title": "The Healing Light",
-            "start": 63.67,
-            "end": 73.83,
-            "pos": "pos-tl",
-            "glow": "rgba(232, 188, 92, 0.32)",
-            "zh": "这些人聚集时产生出的奇异能量，竟然治愈了她",
-            "text": "The camera slips right into her pupil — warm human kindness heals her completely."
-      },
-      {
-            "id": "U09",
-            "title": "The Ruse & Beast",
-            "start": 73.83,
-            "end": 82.7,
-            "pos": "pos-tr",
-            "glow": "rgba(204, 52, 44, 0.32)",
-            "zh": "她显化出巨大的兽形惊扰人类",
-            "text": "Her hair explodes into calligraphic ink sweeps as she takes beast form to unite them."
-      },
-      {
-            "id": "U10",
-            "title": "A Whispered Secret",
-            "start": 82.7,
-            "end": 88.23,
+            "id": "D10",
+            "title": "Remembering 1964",
+            "start": 62.0,
+            "end": 66.0,
             "pos": "pos-bl",
-            "glow": "rgba(218, 92, 58, 0.32)",
-            "zh": "她害怕红色的物品和爆竹",
-            "text": "She whispers a playful rumor beneath glowing lanterns: red scrolls and firecrackers!"
-      },
-      {
-            "id": "U11",
-            "title": "Scarlet & Gold",
-            "start": 88.23,
-            "end": 98.87,
-            "pos": "pos-tl",
-            "glow": "rgba(224, 58, 42, 0.36)",
-            "zh": "所有的勇气、欢笑、友爱，都化作一股能量",
-            "text": "Two blazing scarlet spirals spin fireworks into the sky — joy, courage, and unity!"
-      },
-      {
-            "id": "U12",
-            "title": "Daybreak",
-            "start": 98.87,
-            "end": 108.0,
-            "pos": "pos-tr",
-            "glow": "rgba(92, 204, 224, 0.34)",
-            "zh": "足以助她冲破煞的黑暗，还人间以光明",
-            "text": "All that light floods back into Nian as she charges straight through the dark."
-      },
-      {
-            "id": "U13",
-            "title": "End Title",
-            "start": 108.0,
-            "end": 111.4,
-            "pos": "pos-bl",
-            "glow": "rgba(246, 236, 218, 0.24)",
-            "zh": "熊出没 · 年年有熊",
-            "text": "Hand-brushed calligraphy closes the scroll — every pixel and note drawn by code."
+            "glow": "rgba(176, 198, 204, 0.22)",
+            "zh": "டிசம்பர் 22, 1964 — நினைவில் தனுஷ்கோடி",
+            "text": "Remembering those lost on the night of December 22, 1964 — rendered procedurally in ink and sound."
       }
 ];
 
@@ -770,7 +740,7 @@
     const pCanvas = document.getElementById('depthParticles');
     const pCtx = pCanvas.getContext('2d');
 
-    let duration = 111.4;
+    let duration = 66.0;
     let targetFrac = 0;
     let smoothFrac = 0;
     let targetMouseX = 0, targetMouseY = 0;
@@ -865,7 +835,7 @@
     }
 
     film.addEventListener('loadedmetadata', () => {
-      duration = film.duration || 111.4;
+      duration = film.duration || 66.0;
     });
 
     const ICON_MUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="m16 9 5 6" /><path d="m21 9-5 6" />';
