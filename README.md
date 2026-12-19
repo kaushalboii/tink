@@ -7,13 +7,12 @@
 <p align="center">
   <a href="https://kaushalboii.github.io/tink/"><strong>Live 3D Scroll Cinema</strong></a> ·
   <a href="https://kaushalboii.github.io/tink/?debug=1"><strong>Pacing Inspector</strong></a> ·
-  <a href="https://kaushalboii.github.io/tink/aintinai.html"><strong>Companion Film: Aintinai</strong></a> ·
   <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha"><strong>Branch: <code>story/nian-and-sha</code></strong></a> ·
   <a href="https://github.com/kaushalboii/tink/releases"><strong>Releases</strong></a>
 </p>
 
 <p align="center">
-  <img alt="Release" src="https://img.shields.io/badge/release-v1.0.0-c9332b?style=flat-square" />
+  <img alt="Release" src="https://img.shields.io/badge/release-v1.2.0-c9332b?style=flat-square" />
   <img alt="Branch" src="https://img.shields.io/badge/branch-story%2Fnian--and--sha-e6b85c?style=flat-square" />
   <img alt="Video" src="https://img.shields.io/badge/video-1280×540%20@%2030fps-8c52c9?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-4e8a74?style=flat-square" />
@@ -38,6 +37,15 @@ Scrolling glides forward and backward through the full continuous **30 fps, 111.
   <img src="docs/xcm/frames/084_3415.webp" width="49%" alt="U13 Hand-brushed closing calligraphy" />
 </p>
 
+## Keyboard Shortcuts
+
+| Action | Shortcut | Notes |
+| --- | --- | --- |
+| **Edge-to-edge fullscreen** | **`F`** *(or double-click stage / corner icon)* | Fills 100% of the screen with **zero blank black bars** while staying completely scrollable with comic clouds |
+| **Exit fullscreen** | **`Esc`** *(or **`F`**)* | Returns cleanly to the floating 3D cinema card |
+| **Mute / Unmute orchestra** | **`M`** *(or corner speaker icon)* | Muted = pure scroll-scrubbing; unmuted = audio leads smoothly with zero tug-of-war |
+| **Pacing inspector** | Append **`?debug=1`** | Shows live `sec/screen`, `scroll %`, `targetTime`, `videoTime`, and active driver |
+
 ## The 13 Chapters
 
 | Unit | Timestamp | Chapter | Story beat |
@@ -61,31 +69,11 @@ Scrolling glides forward and backward through the full continuous **30 fps, 111.
 | Layer | Implementation |
 | --- | --- |
 | **3D Viewport** | CSS `perspective(1400px)` `preserve-3d` slab, calm `±2.2° / ±1.5°` waves, mouse-reactive tilt, specular glare, color halo, and parallax ink particles |
+| **Fullscreen Mode** | Document-level Fullscreen API expands the viewport to `100vw × 100vh` (`object-fit: cover`, `border-radius: 0`, zero black bars) while keeping scrolling and comic clouds active |
 | **Scroll Pacing** | `4200vh` track (`~2.72 s` per `100vh` screen scroll), spring `lerp = 0.048`, clamped step `maxStep = 0.0018/frame` |
 | **Live Video** | `1280×540`, `30 fps`, BT.709 H.264 (`-g 15 -bf 0 +faststart`), `3,342` exact frames, `36.03 MiB` |
 | **Comic Clouds** | Floating in 3D Z-space (`translateZ(85px)`); word-by-word reveal tied to the first `78%` of each chapter's scroll span |
-| **Audio Sync** | Corner SVG sound button (`muted` = pure scroll-scrubbing; `unmuted` = continuous `48 kHz` orchestral playback with zero tug-of-war) |
 | **Branding** | Custom `年` vermilion seal (`favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-512.png`), `site.webmanifest`, and `og-preview.jpg` |
-| **Diagnostics** | Open with [`?debug=1`](https://kaushalboii.github.io/tink/?debug=1) to inspect live `sec/screen`, `scroll %`, `targetTime`, `videoTime`, and active driver |
-
----
-
-## Companion Original Film — ஐந்திணை (Aintinai)
-
-This repository also contains **[Tink v0.1.0 — ஐந்திணை (Aintinai)](https://kaushalboii.github.io/tink/aintinai.html)**, an original **45-second (`1920×810` @ `30 fps`)** Tamil Sangam procedural ink-wash short film with a synthesized **48 kHz Carnatic & nature score** (*tanpura*, *veena* with *gamaka*, *kuzhal*, *nadaswaram*, *mridangam*, temple bells, surf, rain, thunder, wind, and peacock cries).
-
-![Neydal — Coromandel coast at dusk](docs/media/neydal.webp)
-
-<p align="center">
-  <img src="docs/media/opening.webp" width="49%" alt="Opening kolam and brass lamps" />
-  <img src="docs/media/kurinji.webp" width="49%" alt="Kurinji Western Ghats waterfall and neelakurinji" />
-  <img src="docs/media/marudam.webp" width="49%" alt="Marudam dawn paddy fields, lotus pond and cranes" />
-  <img src="docs/media/mullai.webp" width="49%" alt="Mullai monsoon lightning and dancing peacocks" />
-  <img src="docs/media/palai.webp" width="49%" alt="Palai ochre arid ridge and gnarled acacia" />
-  <img src="docs/media/closing.webp" width="49%" alt="Closing palm-leaf folio with Purananuru 192" />
-</p>
-
----
 
 ## References & Provenance
 
@@ -94,7 +82,23 @@ This repository also contains **[Tink v0.1.0 — ஐந்திணை (Aintinai
 | **Reference Engine & Animation Code** | [github.com/earthwalker17/xcm-ink](https://github.com/earthwalker17/xcm-ink) | Unofficial procedural animation study by `earthwalker17` (MIT software license). Provided the headless PySide6 CPU canvas, oblique nib model, scenes, lettering, and synthesized orchestral score rendered into `docs/xcm/`. |
 | **Published Study Film** | [Watch XCM Ink V2 on YouTube](https://youtu.be/H33EuMPOm30) | Publicly linked V2 study showcase from `xcm-ink/README.md`. |
 | **Underlying Film & Story IP** | *Boonie Bears: The Hidden Protector* (《熊出没·年年有熊》) | © Fantawild Animation. Referenced via the [official short clip](https://www.bilibili.com/video/BV1Y3PXz8EB2/). No affiliation, sponsorship, or endorsement. |
-| **Companion Sangam Literature** | Public-domain classical Tamil poetry | *Aintinai* / *Kuruntokai* / *Purananuru 192* (*Kaniyan Pungundranar*). |
+
+## Repository Structure
+
+```text
+docs/
+  index.html            # Nian & Sha — 3D scroll cinema + fullscreen engine
+  favicon.svg           # Vector 年 ink-seal favicon
+  favicon-32x32.png     # 32px PNG favicon
+  apple-touch-icon.png  # 180px iOS touch icon
+  icon-512.png          # 512px web manifest icon
+  og-preview.jpg        # 1200×630 Open Graph preview card
+  site.webmanifest      # Web app metadata
+  xcm/
+    XCM-Ink-V2-Flow.mp4 # Continuous 30 fps BT.709 film + synthesized orchestra
+    manifest.json       # Frame metadata for all 86 key plates
+    frames/             # 86 exact 1280×540 WebP plates (U01–U13)
+```
 
 ## Run Locally
 
@@ -104,15 +108,8 @@ cd tink
 python3 -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000` (or `http://localhost:8000/?debug=1`). To rebuild the companion **Aintinai** film from Python source:
-
-```sh
-uv sync
-uv run tink doctor
-uv run pytest -q
-uv run tink build --resume
-```
+Open `http://localhost:8000` (press `F` for edge-to-edge fullscreen, `M` for sound, or open `http://localhost:8000/?debug=1` for live pacing stats).
 
 ## License
 
-The [MIT License](LICENSE) covers the original web presentation, the **Aintinai** Python engine/film, and original scripts in this repository. It grants no rights to *Boonie Bears: The Hidden Protector*, its characters, artwork, or associated IP belonging to Fantawild Animation.
+The [MIT License](LICENSE) covers the web presentation and original scripts in this repository. It grants no rights to *Boonie Bears: The Hidden Protector*, its characters, artwork, or associated IP belonging to Fantawild Animation.
