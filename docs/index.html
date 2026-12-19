@@ -90,10 +90,10 @@
       background: rgba(30, 26, 38, 0.78);
     }
 
-    /* Scroll track */
+    /* Scroll track (~2.72s of film per 100vh for calm cinematic pacing) */
     .scroll-track {
       position: relative;
-      height: 1100vh;
+      height: 4200vh;
     }
 
     /* True 3D sticky perspective stage */
@@ -450,10 +450,16 @@
     let targetMouseX = 0, targetMouseY = 0;
     let mouseX = 0, mouseY = 0;
     let activeIdx = -1;
-    let typeTimer = null;
-    let lastScrollDelta = 0;
-    let prevScrollY = window.scrollY;
-    let idlePlayTimer = null;
+    let lastWordCount = -1;
+    let userScrollAt = 0;
+    let debugHud = null;
+
+    const DEBUG = new URLSearchParams(window.location.search).has('debug');
+    if (DEBUG) {
+      debugHud = document.createElement('div');
+      debugHud.style.cssText = 'position:fixed;top:20px;right:20px;z-index:60;font:11px/1.5 ui-monospace,monospace;background:rgba(0,0,0,0.72);color:#e6b85c;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;white-space:pre;';
+      document.body.appendChild(debugHud);
+    }
 
     // 3D Parallax Ink Particles drifting behind & around the floating cinema slab
     const particles = Array.from({ length: 64 }, () => ({
@@ -491,35 +497,35 @@
       }
     }
 
-    function typeIntoCloud(text) {
-      clearInterval(typeTimer);
-      const words = text.split(' ');
-      let i = 0;
-      cloudWords.innerHTML = '<span class="cursor"></span>';
-      typeTimer = setInterval(() => {
-        if (i >= words.length) {
-          clearInterval(typeTimer);
-          cloudWords.innerHTML = text;
-          return;
-        }
-        i++;
-        cloudWords.innerHTML = words.slice(0, i).join(' ') + ' <span class="cursor"></span>';
-      }, 78);
+    function renderCloudWords(ch, chProgress) {
+      const words = ch.text.split(' ');
+      // Reveal words smoothly across the first 78% of each chapter's scroll span
+      const revealFrac = Math.max(0, Math.min(1, chProgress / 0.78));
+      const count = Math.max(1, Math.min(words.length, Math.ceil(revealFrac * words.length)));
+      if (count === lastWordCount) return;
+      lastWordCount = count;
+      if (count >= words.length) {
+        cloudWords.textContent = ch.text;
+      } else {
+        cloudWords.innerHTML = words.slice(0, count).join(' ') + ' <span class="cursor"></span>';
+      }
     }
 
-    function updateChapter(idx, showCloud) {
-      if (idx === activeIdx) return;
-      activeIdx = idx;
+    function updateChapter(idx, chProgress, showCloud) {
       const ch = CHAPTERS[idx];
-      chapterTag.textContent = `${ch.id} · ${ch.title}`;
-      halo.style.background = `radial-gradient(circle, ${ch.glow}, rgba(20, 14, 26, 0.08) 60%, transparent 76%)`;
-      cloud3d.classList.remove('pos-tl', 'pos-tr', 'pos-bl', 'pos-br');
-      cloud3d.classList.add(ch.pos);
-      cloudChapter.textContent = `${ch.id} · ${ch.title}`;
-      cloudZh.textContent = ch.zh;
+      if (idx !== activeIdx) {
+        activeIdx = idx;
+        lastWordCount = -1;
+        chapterTag.textContent = `${ch.id} · ${ch.title}`;
+        halo.style.background = `radial-gradient(circle, ${ch.glow}, rgba(20, 14, 26, 0.08) 60%, transparent 76%)`;
+        cloud3d.classList.remove('pos-tl', 'pos-tr', 'pos-bl', 'pos-br');
+        cloud3d.classList.add(ch.pos);
+        cloudChapter.textContent = `${ch.id} · ${ch.title}`;
+        cloudZh.textContent = ch.zh;
+      }
       if (showCloud) {
         cloud3d.classList.remove('hidden');
-        typeIntoCloud(ch.text);
+        renderCloudWords(ch, chProgress);
       } else {
         cloud3d.classList.add('hidden');
       }
@@ -536,12 +542,14 @@
       duration = film.duration || 111.4;
     });
 
-    // Sound toggle unlocks audio smoothly during live scrolling or motion
+    // Sound toggle cleanly switches between silent scroll-scrub and live unmuted playback
     soundBtn.addEventListener('click', () => {
       film.muted = !film.muted;
       soundBtn.textContent = film.muted ? '🔇' : '🔊';
       if (!film.muted) {
         film.play().catch(() => {});
+      } else {
+        film.pause();
       }
     });
 
@@ -554,65 +562,80 @@
       const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
       const y = window.scrollY;
       targetFrac = Math.max(0, Math.min(1, y / maxScroll));
-      lastScrollDelta = y - prevScrollY;
-      prevScrollY = y;
+      userScrollAt = performance.now();
 
-      if (y > 24) {
+      if (y > 40) {
         scrollHint.classList.add('gone');
       } else {
         scrollHint.classList.remove('gone');
       }
-
-      // Gently let the video breathe forward briefly only when user scrolls forward
-      if (lastScrollDelta > 0 && !film.muted) {
-        film.play().catch(() => {});
-      }
-      clearTimeout(idlePlayTimer);
-      idlePlayTimer = setTimeout(() => {
-        if (film.muted) film.pause();
-      }, 180);
     }, { passive: true });
 
-    function frameLoop() {
-      // Smooth spring damping on both scroll & mouse 3D tilt
-      smoothFrac += (targetFrac - smoothFrac) * 0.1;
-      if (Math.abs(targetFrac - smoothFrac) < 0.0001) smoothFrac = targetFrac;
-      mouseX += (targetMouseX - mouseX) * 0.08;
-      mouseY += (targetMouseY - mouseY) * 0.08;
+    function frameLoop(now) {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const audioDriving = !film.muted && !film.paused && (now - userScrollAt > 320);
+
+      if (audioDriving) {
+        // When sound is playing & user isn't actively scrolling, let audio lead smoothly with zero tug-of-war
+        smoothFrac = Math.max(0, Math.min(1, film.currentTime / Math.max(0.1, duration - 0.05)));
+        targetFrac = smoothFrac;
+      } else {
+        // Slow, weighty spring damping + hard max step per frame so trackpad flicks glide like silk
+        const rawStep = (targetFrac - smoothFrac) * 0.048;
+        const maxStep = 0.0018;
+        smoothFrac += Math.max(-maxStep, Math.min(maxStep, rawStep));
+        if (Math.abs(targetFrac - smoothFrac) < 0.00005) smoothFrac = targetFrac;
+      }
+
+      mouseX += (targetMouseX - mouseX) * 0.06;
+      mouseY += (targetMouseY - mouseY) * 0.06;
 
       const targetTime = smoothFrac * Math.max(0.1, duration - 0.05);
 
-      // Gated video scrub: silky forward & backward live video sync with zero decoder choke
-      if (film.readyState >= 2 && !film.seeking) {
+      // Gated video scrub (only when scroll leads, or user actively drags scroll with audio on)
+      if (!audioDriving && film.readyState >= 2 && !film.seeking) {
         const diff = targetTime - film.currentTime;
-        if (Math.abs(diff) > 0.04) {
+        if (Math.abs(diff) > 0.035) {
           film.currentTime = targetTime;
         }
       }
 
-      // Dynamic 3D choreography across the scroll journey
-      const wave1 = Math.sin(smoothFrac * Math.PI * 6);
-      const wave2 = Math.cos(smoothFrac * Math.PI * 4);
-      const rx = -mouseY * 6.5 + wave2 * 4.2;
-      const ry = mouseX * 8.0 + wave1 * 6.8;
-      const tz = Math.sin(smoothFrac * Math.PI) * 52 - 18;
-      const sc = 0.94 + Math.sin(smoothFrac * Math.PI) * 0.09;
+      // Calm, weighty 3D choreography
+      const wave1 = Math.sin(smoothFrac * Math.PI * 4);
+      const wave2 = Math.cos(smoothFrac * Math.PI * 3);
+      const rx = -mouseY * 4.2 + wave2 * 1.5;
+      const ry = mouseX * 5.2 + wave1 * 2.2;
+      const tz = Math.sin(smoothFrac * Math.PI) * 28 - 10;
+      const sc = 0.96 + Math.sin(smoothFrac * Math.PI) * 0.055;
 
       rig3d.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      glare.style.background = `linear-gradient(${(115 + mouseX * 28 + wave1 * 14).toFixed(1)}deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 32%, transparent 58%)`;
+      glare.style.background = `linear-gradient(${(115 + mouseX * 22 + wave1 * 8).toFixed(1)}deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 32%, transparent 58%)`;
       progress.style.width = `${(smoothFrac * 100).toFixed(2)}%`;
 
       drawParticles(smoothFrac, mouseY, mouseX);
 
       const chIdx = findChapter(targetTime);
-      const showCloud = smoothFrac > 0.015 && smoothFrac < 0.985;
-      updateChapter(chIdx, showCloud);
+      const ch = CHAPTERS[chIdx];
+      const chProg = Math.max(0, Math.min(1, (targetTime - ch.start) / Math.max(0.1, ch.end - ch.start)));
+      const showCloud = smoothFrac > 0.008 && smoothFrac < 0.992;
+      updateChapter(chIdx, chProg, showCloud);
+
+      if (debugHud) {
+        const secPerScreen = duration / (maxScroll / Math.max(1, window.innerHeight));
+        debugHud.textContent =
+          `sec/screen : ${secPerScreen.toFixed(2)}s\n` +
+          `scroll     : ${(smoothFrac * 100).toFixed(1)}%\n` +
+          `targetTime : ${targetTime.toFixed(2)}s\n` +
+          `videoTime  : ${film.currentTime.toFixed(2)}s\n` +
+          `chapter    : ${ch.id} (${(chProg * 100).toFixed(0)}%)\n` +
+          `driver     : ${audioDriving ? 'audio' : 'scroll'}`;
+      }
 
       requestAnimationFrame(frameLoop);
     }
 
     // Boot cleanly paused at frame 0 (scroll drives the live video forward & back!)
-    updateChapter(0, false);
+    updateChapter(0, 0, false);
     requestAnimationFrame(frameLoop);
   </script>
 </body>
