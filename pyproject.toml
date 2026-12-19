@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tink-aintinai"
+version = "0.1.0"
+description = "Procedural ink-wash short film of Tamil Nadu's five Sangam landscapes (Aintinai)"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "av>=14",
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "opencv-python-headless>=4.10",
+  "pillow>=10",
+  "psutil>=6",
+  "pyside6-essentials==6.8.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tink = "tink.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tink", "tink.*"]
