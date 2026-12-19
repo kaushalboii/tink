@@ -1,95 +1,80 @@
-"""D03 (390–629): Train #653 crossing the iconic Pamban Bridge at blue-hour dusk."""
-from math import cos, pi, sin
-import random
+"""D03 (390–629): Train #653 crossing Pamban Bridge painted in bold sumi-e on pale mist paper."""
+from math import sin
 
-from xcm.engine import canvas as sk
-from dhanushkodi.paint import (AMBER, INK, LANTERN, bloom, box, dot,
-                               draw_steam_train, fade, glow, line, mist_band,
-                               paint, phase, poly, sky, vignette, wash)
+from dhanushkodi.paint import (AMBER, INK, PAPER, VERMILION, box, dot,
+                               draw_steam_train, fade, glow, ink_bank, line,
+                               loaded, paint, phase, poly, rice_paper, spray,
+                               sweep, vignette)
 
 
 def _pamban_bridge(c, y_deck: float):
-    """Long sweeping coastal cantilever bridge piers & steel lattice girders."""
-    # Deck girder band
-    box(c, -20, y_deck, 1320, 10, 0x111319, 252)
-    box(c, -20, y_deck + 10, 1320, 4, 0x2B3040, 210)
-    # Stone/concrete piers marching across the shimmering bay
+    # Main bridge deck brushed with oblique nib + dry edge
+    loaded(c, [(-20, y_deck + 4, 5.2), (420, y_deck + 4, 5.6), (860, y_deck + 4, 5.2), (1300, y_deck + 4, 5.4)],
+           INK, 245, 301, dry=7)
     for px in range(40, 1280, 138):
-        poly(c, [(px - 12, y_deck + 12), (px + 12, y_deck + 12), (px + 18, 412), (px - 18, 412)], 0x151822, 245)
-        # Waterline foam collar around each pier base
-        dot(c, px, 408, 28, 3.6, 0x8BA8BA, 120)
-        # Steel underside truss diagonals
+        poly(c, [(px - 11, y_deck + 10), (px + 11, y_deck + 10), (px + 17, 412), (px - 17, 412)], INK, 232, w=3.4)
+        sweep(c, (px - 32, 412, px - 10, 408, px + 12, 414, px + 34, 410), 6, 0x7A848E, 105, 310 + px)
         if px < 1200:
             nxt = px + 138
-            steps = 4
-            for i in range(steps):
-                x0 = px + (nxt - px) * (i / steps)
-                x1 = px + (nxt - px) * ((i + 1) / steps)
-                line(c, x0, y_deck + 10, (x0 + x1) * 0.5, y_deck + 26, 1.3, 0x181B25, 220)
-                line(c, (x0 + x1) * 0.5, y_deck + 26, x1, y_deck + 10, 1.3, 0x181B25, 220)
-            line(c, px, y_deck + 26, nxt, y_deck + 26, 1.2, 0x181B25, 210)
-
-    # Raised central Scherzer rolling-lift truss frame silhouette
-    bx0, bx1 = 560, 740
-    top = y_deck - 56
-    line(c, bx0, y_deck, bx0 + 26, top, 3.4, 0x101218, 248)
-    line(c, bx1, y_deck, bx1 - 26, top, 3.4, 0x101218, 248)
-    line(c, bx0 + 26, top, bx1 - 26, top, 3.4, 0x101218, 248)
+            for i in range(4):
+                x0 = px + (nxt - px) * (i / 4)
+                x1 = px + (nxt - px) * ((i + 1) / 4)
+                line(c, x0, y_deck + 8, (x0 + x1) * 0.5, y_deck + 26, 1.5, INK, 200, pressure=False)
+                line(c, (x0 + x1) * 0.5, y_deck + 26, x1, y_deck + 8, 1.5, INK, 200, pressure=False)
+            line(c, px, y_deck + 26, nxt, y_deck + 26, 1.3, INK, 185, pressure=False)
+    # Iconic Scherzer rolling-lift steel truss in crisp calligraphy
+    bx0, bx1, top = 560, 740, y_deck - 56
+    line(c, bx0, y_deck, bx0 + 26, top, 3.8, INK, 248)
+    line(c, bx1, y_deck, bx1 - 26, top, 3.8, INK, 248)
+    line(c, bx0 + 26, top, bx1 - 26, top, 3.8, INK, 248)
     for k in range(3):
         xa = bx0 + 26 + k * 42
-        line(c, xa, top, xa + 42, y_deck, 1.8, 0x101218, 235)
-        line(c, xa, y_deck, xa + 42, top, 1.8, 0x101218, 235)
+        line(c, xa, top, xa + 42, y_deck, 1.8, INK, 225, pressure=False)
+        line(c, xa, y_deck, xa + 42, top, 1.8, INK, 225, pressure=False)
 
 
 def draw(c, n: int):
     local = n - 390
     t = local / 240.0
 
-    # Deep blue-hour indigo melting into lingering copper horizon glow
-    sky(c, 0x1B2438, 0x2B3B56, 0x5A5A70, 0xB87354, 0x21293B, positions=(0.0, 0.36, 0.56, 0.72, 1.0))
+    # Pale blue-grey rice paper negative space — unmistakable sumi-e print aesthetic!
+    rice_paper(c, 0xECEAE6, 0x8F98A6, 78, seed=3)
 
-    # Faint rising half-moon veiled behind thin coastal haze
-    glow(c, 1020, 128, 120, 0xDCE8F4, 72)
-    dot(c, 1020, 128, 26, 26, 0xEDF3FA, 215)
-    mist_band(c, 980 - local * 0.2, 148, 360, 22, 0x2C3A52, 301, a=68)
+    # Ink-cloud mist banks sweeping dramatically across upper paper
+    ink_bank(c, 260 + local * 0.35, 118, 620, 175, 0x525A6A, 3, a=86)
+    ink_bank(c, 1080 - local * 0.25, 152, 680, 190, 0x3D4454, 4, a=96)
 
-    # Atmospheric rolling storm hints gathering far right
-    bloom(c, 280 + local * 0.3, 130, 160, 0x202A3E, 311, a=85)
-    bloom(c, 1140 - local * 0.22, 175, 190, 0x161D2E, 312, a=105)
+    # Minimal pale ink-ring moon floating cleanly on bare rice paper
+    glow(c, 1020, 128, 92, PAPER, 125)
+    dot(c, 1020, 128, 28, 28, 0xFBF9F4, 245)
+    dot(c, 1020, 128, 28, 28, 0x3A3F4A, 95, w=1.6, pressure=True)
 
-    # Expansive shimmering strait beneath Pamban Bridge
-    box(c, 0, 394, 1280, 160, wash((0, 394), (0, 540), 0x4E4652, 0x1F2C3D, 0x0D1420, positions=(0.0, 0.32, 1.0)), 255)
-    # Soft rolling water ripples
-    for k in range(14):
-        wy = 412 + k * 9.5
-        p = sk.Path()
-        for i in range(45):
-            wx = -20 + i * 30
-            yy = wy + sin(wx * 0.015 + local * 0.045 + k) * (1.8 + k * 0.22)
-            p.moveTo(wx, yy) if i == 0 else p.lineTo(wx, yy)
-        c.drawPath(p, paint(0x0B1018 if k % 2 else 0x8BA6BA, 45 + k * 5 if k % 2 else 28, 1.1))
+    # Brushed wet-grey strait ripples beneath the bridge
+    for k in range(8):
+        wy = 414 + k * 18
+        sweep(c, (-40, wy, 380 + sin(local * 0.05 + k) * 40, wy + 4, 880, wy - 4, 1320, wy + 2),
+              11 + k * 2.5, 0x262E3C if k % 2 else 0x5E6878, 86 + k * 10, 340 + k)
 
     y_deck = 304
     _pamban_bridge(c, y_deck)
 
-    # Train #653 gliding steadily left-to-right across the Pamban Bridge!
     train_x = 180 + t * 760
-    draw_steam_train(c, train_x, y_deck + 2, 1.05, local, headlight=0.88, wind=0.35, steam_heavy=1.05)
+    draw_steam_train(c, train_x, y_deck + 2, 1.06, local, headlight=0.92, wind=0.38, steam_heavy=1.18)
 
-    # Warm amber reflections of every passenger carriage trailing down onto the dark bay
+    # Warm amber carriage reflections brushed softly into the water below
     for off in (-350, -240, -130, -10):
         rx = train_x + off
-        fl = 0.8 + 0.2 * sin(local * 0.14 + off)
-        for r in range(7):
-            ry = 418 + r * 14
-            line(c, rx - 18 + sin(local * 0.1 + r) * 6, ry, rx + 26 + sin(local * 0.1 + r) * 6, ry,
-                 2.2, AMBER, (68 - r * 8) * fl)
+        for r in range(6):
+            ry = 422 + r * 16
+            line(c, rx - 16 + sin(local * 0.1 + r) * 5, ry, rx + 24 + sin(local * 0.1 + r) * 5, ry,
+                 2.2, AMBER, 92 - r * 12, pressure=False)
 
-    # Faint flickering red lantern beacon on bridge lift tower
-    blink = 0.5 + 0.5 * sin(local * 0.18)
-    glow(c, 650, y_deck - 60, 22, 0xFF4D3D, 110 * blink)
-    dot(c, 650, y_deck - 60, 2.8, 2.8, 0xFF7B6B, 240 * blink)
+    # Tiny vermilion warning lamp atop the Scherzer lift frame
+    blink = 0.55 + 0.45 * sin(local * 0.18)
+    glow(c, 650, y_deck - 60, 26, VERMILION, 135 * blink)
+    dot(c, 650, y_deck - 60, 3.2, 3.2, VERMILION, 250 * blink)
 
-    vignette(c, 0x090C14, 92)
-    fade(c, 1.0 - phase(n, 390, 412), 0x20283B)
-    fade(c, phase(n, 608, 629), 0x18171F)
+    spray(c, 399, 640, 260, 520, 180, 48, 2.6, 0x1E1C22, 62)
+    vignette(c, 0x23252C, 54)
+    fade(c, 1.0 - phase(n, 390, 412), 0xEAE6E0)
+    fade(c, phase(n, 608, 629), 0xDFDBD5)

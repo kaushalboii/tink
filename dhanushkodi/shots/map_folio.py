@@ -1,99 +1,87 @@
-"""D01 (0–179): Opening sea-chart folio tracing the narrow Pamban–Dhanushkodi spit."""
+"""D01 (0–179): Sumi-e sea-chart scroll tracing Pamban to Dhanushkodi in wet ink & vermilion."""
 from math import cos, pi, sin
-import random
 
 from xcm.engine import canvas as sk
-from dhanushkodi.paint import (CRIMSON, INK, PAPER, bloom, box, dot, dry_sweep,
-                               ease, fade, glow, line, paint, phase, place, poly,
-                               serif_font, sky, tamil_font, text_center, vignette)
+from dhanushkodi.paint import (INK, PAPER, VERMILION, box, dot, drag, ease, fade,
+                               glow, ink_bank, line, loaded, paint, phase, place,
+                               rice_paper, serif_font, spray, sweep, tamil_font,
+                               text_center, vignette)
 
 
 def draw(c, n: int):
-    # Aged nautical parchment chart fading softly toward blue-grey coastal corners
-    sky(c, 0xE6D8BD, 0xF3E8D3, 0xDECBA8, positions=(0.0, 0.5, 1.0))
-    bloom(c, 190, 110, 180, 0xB89F7B, 11, a=34)
-    bloom(c, 1080, 420, 210, 0x8FA3AB, 12, a=38)
+    # Bright raw rice paper with faint pigment-granulated sepia sea wash
+    rice_paper(c, PAPER, 0xA8A096, 48, seed=1)
+    ink_bank(c, 220, 400, 620, 260, 0x9CA6AD, 2, a=42)
+    ink_bank(c, 1020, 140, 680, 280, 0xB8B0A6, 3, a=38)
 
-    # Subtle cartographic compass rose lines radiating from Pamban
-    cx, cy = 640, 268
-    rose_a = phase(n, 4, 34) * 44
+    # Faint sumi-e compass rays radiating from Pamban
+    cx, cy = 400, 270
+    rose_a = phase(n, 4, 34) * 34
     for i in range(16):
         ang = i * pi / 8
-        line(c, cx, cy, cx + cos(ang) * 680, cy + sin(ang) * 680, 0.7 if i % 2 else 1.0, 0x7A654A, rose_a * (0.6 if i % 2 else 1.0))
-    for r in (96, 178, 268):
-        dot(c, cx, cy, r, r, 0x7A654A, rose_a * 0.9, w=0.9)
+        line(c, cx, cy, cx + cos(ang) * 760, cy + sin(ang) * 760, 0.75, 0x6A645E, rose_a, pressure=False)
+    for r in (92, 174, 262):
+        dot(c, cx, cy, r, r, 0x6A645E, rose_a * 0.9, w=0.85, pressure=False)
 
-    # Stylized border frame
-    ba = phase(n, 0, 24) * 78
-    c.drawRect(sk.Rect.MakeXYWH(44, 30, 1192, 480), paint(0x634E36, ba, 1.2))
-    c.drawRect(sk.Rect.MakeXYWH(52, 38, 1176, 464), paint(0x634E36, ba * 0.65, 0.7))
+    # Sweeping calligraphic brush stroke representing the narrow Pamban–Dhanushkodi spit!
+    spit_p = phase(n, 8, 56)
+    if spit_p > 0.01:
+        total = 40
+        limit = max(3, int(total * spit_p))
+        knots = []
+        for i in range(limit):
+            u = i / (total - 1)
+            px = -20 + u * 1005
+            py = 268 + u * 34 + sin(u * pi * 2.1) * 7
+            rad = (28 * (1 - u * 0.74) + 5) * (0.9 + 0.14 * sin(u * 20))
+            knots.append((px, py, rad))
+        loaded(c, knots, INK, 220, 101, dry=11)
+        spray(c, 102, 520, 288, 280, 40, 44, 3.6, 0x262228, 115)
 
-    # Ink-washed narrow Rameswaram / Dhanushkodi land spit between two seas
-    spit_a = phase(n, 10, 52)
-    if spit_a > 0.01:
-        spit = (
-            sk.Path()
-            .moveTo(-20, 224).cubicTo(160, 210, 290, 232, 450, 242)
-            .cubicTo(610, 250, 770, 260, 965, 292)
-            .cubicTo(1005, 300, 1002, 314, 955, 314)
-            .cubicTo(780, 308, 600, 294, 445, 298)
-            .cubicTo(270, 302, 130, 326, -20, 312).close()
-        )
-        c.drawPath(spit, paint(0x4A4136, 195 * spit_a))
-        c.drawPath(spit, paint(0x1E1813, 210 * spit_a, 1.6))
+        text_center(c, "BAY OF BENGAL", 860, 212, serif_font(), 10.5, 0x4A535C, a=spit_p * 0.72, tracking=5.0)
+        text_center(c, "INDIAN OCEAN", 430, 404, serif_font(), 10.5, 0x4A535C, a=spit_p * 0.72, tracking=5.0)
 
-        # Subtle sea labels north & south of the spit (clean spacing below title)
-        text_center(c, "BAY OF BENGAL", 860, 212, serif_font(), 10.5, 0x3D4C54, a=spit_a * 0.68, tracking=5.0, shadow=0)
-        text_center(c, "INDIAN OCEAN", 430, 404, serif_font(), 10.5, 0x3D4C54, a=spit_a * 0.68, tracking=5.0, shadow=0)
-
-    # Animated dotted red railway line marching out across the sandbar toward Dhanushkodi
+    # Surgical vermilion rail-dots marching out across the ink spit
     rail_p = phase(n, 24, 92)
     if rail_p > 0.01:
         total = 32
-        limit = int(total * rail_p)
-        for i in range(limit):
+        for i in range(int(total * rail_p)):
             u = i / total
             rx = 180 + u * 780
-            ry = 258 + u * 44 + sin(u * pi * 2) * 5
-            dot(c, rx, ry, 2.8, 2.0, CRIMSON, 225)
-        if limit > 0:
-            u = (limit - 1) / total
-            tx = 180 + u * 780
-            ty = 258 + u * 44 + sin(u * pi * 2) * 5
-            glow(c, tx, ty, 22, CRIMSON, 145)
-            dot(c, tx, ty, 4.5, 4.5, CRIMSON, 250)
+            ry = 266 + u * 36 + sin(u * pi * 2.1) * 7
+            dot(c, rx, ry, 2.9, 2.1, VERMILION, 235)
+        u = (max(1, int(total * rail_p)) - 1) / total
+        tx = 180 + u * 780
+        ty = 266 + u * 36 + sin(u * pi * 2.1) * 7
+        glow(c, tx, ty, 24, VERMILION, 140)
+        dot(c, tx, ty, 4.6, 4.6, VERMILION, 250)
 
-    # Station marker dots at Pamban & Dhanushkodi tip
     if phase(n, 36, 62) > 0.01:
         a = phase(n, 36, 62)
-        dot(c, 395, 270, 4.2, 4.2, 0x1A1614, 235 * a)
-        line(c, 395, 266, 395, 224, 1.0, 0x2A221B, 175 * a)
-        text_center(c, "PAMBAN", 395, 208, serif_font(), 9.2, 0x2A221B, a=a * 0.88, tracking=2.6, shadow=0)
+        dot(c, 395, 272, 4.0, 4.0, PAPER, 245 * a)
+        line(c, 395, 266, 395, 218, 1.2, INK, 200 * a, pressure=False)
+        text_center(c, "PAMBAN", 395, 202, serif_font(), 9.4, INK, a=a * 0.9, tracking=2.8)
     if phase(n, 74, 102) > 0.01:
         a = phase(n, 74, 102)
-        glow(c, 962, 302, 26, CRIMSON, 105 * a)
-        dot(c, 962, 302, 4.8, 4.8, CRIMSON, 245 * a)
-        text_center(c, "DHANUSHKODI", 962, 334, serif_font(), 9.5, 0x7A241E, a=a * 0.92, tracking=2.6, shadow=0)
+        glow(c, 962, 302, 26, VERMILION, 110 * a)
+        dot(c, 962, 302, 4.8, 4.8, VERMILION, 250 * a)
+        text_center(c, "DHANUSHKODI", 962, 336, serif_font(), 9.6, 0x8F221B, a=a * 0.94, tracking=2.8)
 
-    # Hero title floating cleanly above the map
     ta = phase(n, 28, 70)
     if ta > 0.01:
         dy = (1 - ease(ta)) * 10
-        text_center(c, "தனுஷ்கோடி", 640, 102 + dy, tamil_font(), 56, 0x1C1612, a=ta, shadow=0x44EAD7B8, shadow_y=2.0)
-        text_center(c, "THE LAST TRAIN TO THE SEA  ·  DECEMBER 22, 1964", 640, 162 + dy * 0.5, serif_font(), 12.2, 0x7A241E, a=ta * 0.92, tracking=4.2, shadow=0)
+        text_center(c, "தனுஷ்கோடி", 640, 104 + dy, tamil_font(), 58, INK, a=ta)
+        text_center(c, "THE LAST TRAIN TO THE SEA  ·  DECEMBER 22, 1964", 640, 166 + dy * 0.5, serif_font(), 12.0, 0x9C261F, a=ta * 0.92, tracking=4.0)
 
-    # Vermilion seal stamp in top-right margin
+    # Hand-stamped vermilion seal
     sa = phase(n, 64, 92)
     if sa > 0.01:
         with place(c, 1170, 96, 1.0):
-            box(c, -21, -21, 42, 42, CRIMSON, 220 * sa)
-            c.drawRect(sk.Rect.MakeXYWH(-17, -17, 34, 34), paint(PAPER, 200 * sa, 1.2))
-            text_center(c, "த", 0, 1, tamil_font(), 19, PAPER, a=sa, shadow=0)
+            box(c, -22, -22, 44, 44, VERMILION, 232 * sa)
+            c.drawRect(sk.Rect.MakeXYWH(-17, -17, 34, 34), paint(PAPER, 215 * sa, 1.2, pressure=False))
+            text_center(c, "த", 0, 1, tamil_font(), 19, PAPER, a=sa)
 
-    # Subtle bottom-center archival note
-    na = phase(n, 84, 116)
-    text_center(c, "Train #653  ·  Pamban — Dhanushkodi Passenger", 640, 456, serif_font(), 10.5, 0x4E3E2E, a=na * 0.78, tracking=2.4, shadow=0)
-
-    vignette(c, 0x3D2D1E, 72)
-    fade(c, 1.0 - phase(n, 0, 20), PAPER)
-    fade(c, phase(n, 158, 179), 0xEEDBBC)
+    text_center(c, "Train #653  ·  Pamban — Dhanushkodi Passenger", 640, 462, serif_font(), 10.5, 0x4A433E, a=phase(n, 84, 116) * 0.82, tracking=2.4)
+    vignette(c, 0x352E28, 44)
+    fade(c, 1.0 - phase(n, 0, 18), PAPER)
+    fade(c, phase(n, 160, 179), PAPER)

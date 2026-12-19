@@ -1,47 +1,42 @@
-"""D09 (1680–1859): Ghost town at dawn — ruined coral-stone church & tracks entering the sea."""
-from math import cos, pi, sin
-import random
+"""D09 (1680–1859): Iconic sumi-e Dhanushkodi dawn — bare paper, ruined arch & rails into sea."""
+from math import sin
 
 from xcm.engine import canvas as sk
-from dhanushkodi.paint import (FOAM, INK, PAPER, bloom, box, dot,
-                               draw_church_ruin, dry_sweep, fade, glow, line,
-                               mist_band, paint, phase, poly, sky, vignette,
-                               wash)
+from dhanushkodi.paint import (INK, PAPER, TURQ, blade, box, dot,
+                               draw_church_ruin, dry_sweep, fade, glow,
+                               ink_bank, line, loaded, paint, phase, poly,
+                               rice_paper, spray, sweep, vignette)
 
 
 def _seabird(c, x, y, s, fl):
     wy = sin(fl) * 7.5 * s
-    p = sk.Path().moveTo(x - 14 * s, y + wy).quadTo(x - 6 * s, y - 6 * s, x, y).quadTo(x + 6 * s, y - 6 * s, x + 14 * s, y + wy)
-    c.drawPath(p, paint(0x28363B, 210, max(1.0, 1.7 * s)))
+    blade(c, x - 14 * s, y + wy, x - 6 * s, y - 6 * s, x, y, 1.7 * s, INK, 225)
+    blade(c, x, y, x + 6 * s, y - 6 * s, x + 14 * s, y + wy, 1.7 * s, INK, 225)
 
 
 def draw(c, n: int):
     local = n - 1680
     t = local / 180.0
 
-    # Bleached, crystalline turquoise-ivory dawn sky of modern Dhanushkodi
-    sky(c, 0xDCEAEF, 0xEDF1EA, 0xF7E9D2, 0xCFE3E6, positions=(0.0, 0.36, 0.62, 1.0))
+    # Vast serene ivory rice paper sky — maximum breathable stillness!
+    rice_paper(c, 0xF8F5EE, 0xC4CED0, 52, seed=5)
+    ink_bank(c, 320 + local * 0.2, 260, 580, 110, 0xC9D5D8, 1, a=52)
+    ink_bank(c, 980 - local * 0.16, 280, 620, 120, 0xBFD0D4, 2, a=48)
 
-    # Gentle pale sunrise right behind the ruined arched doorway
+    # Soft pale dawn sun glowing right behind the roofless church arch
     sx, sy = 445, 294 - t * 14
-    glow(c, sx, sy, 270, 0xFFF2CC, 138)
-    dot(c, sx, sy, 52, 52, 0xFFF8E0, 225)
+    glow(c, sx, sy, 235, 0xF5D99C, 88)
+    dot(c, sx, sy, 48, 48, 0xFFF7E0, 220)
 
-    # Whisper-soft morning mist ribbons
-    mist_band(c, 320 + local * 0.2, 276, 540, 24, 0xF8F4EC, 901, a=76)
-    mist_band(c, 920 - local * 0.16, 288, 620, 28, 0xEDF4F5, 902, a=68)
+    # Calm brushed turquoise-ink sea ribbon extending right to horizon
+    sweep(c, (-40, 336, 420, 332, 860, 338, 1320, 334), 18, TURQ, 135, 901)
+    for k in range(6):
+        wy = 352 + k * 24
+        sweep(c, (620, wy, 860, wy + 5, 1120, wy - 4, 1320, wy + 2),
+              18 + k * 2.5, 0x3F7F8A if k % 2 else 0x72A6AE, 122 - k * 8, 910 + k)
 
-    # Calm endless turquoise Bay of Bengal meeting the white sandbar
-    hy = 328
-    box(c, 0, hy, 1280, 212, wash((0, hy), (0, 540), 0x89C0C8, 0x4E8E99, 0x295E6A, positions=(0.0, 0.42, 1.0)), 255)
-    # Soft sparkling dawn reflection path
-    for row in range(14):
-        u = row / 13
-        ry = hy + 6 + u * 185
-        hw = 26 + u * 86
-        line(c, sx - hw, ry, sx + hw, ry, 1.2 + u * 1.4, 0xFFF7DC, 125 - u * 72)
-
-    # Smooth bleached white sand spit curving gently into the shallow sea
+    # Sweeping bleached sandbar curve with wet edge
+    tide = sin(local * 0.06) * 8
     sand = (
         sk.Path()
         .moveTo(-20, 560).lineTo(-20, 352)
@@ -49,35 +44,21 @@ def draw(c, n: int):
         .cubicTo(940, 404, 1080, 434, 1300, 472)
         .lineTo(1300, 560).close()
     )
-    c.drawPath(sand, paint(wash((0, 350), (0, 540), 0xEAE0CE, 0xCFC3B0, 0x9CA4A4), 255))
+    c.drawPath(sand, paint(0xECE3D4, 240))
+    sweep(c, (640, 368 + tide, 840, 394 + tide, 1060, 430 + tide * 0.6, 1300, 466 + tide * 0.4),
+          6.5, 0xFFFFFF, 210, 919)
 
-    # Gentle animated shoreline tide foam lapping rhythmically over the sand
-    tide = sin(local * 0.06) * 8
-    foam_p = (
-        sk.Path()
-        .moveTo(640, 368 + tide)
-        .cubicTo(840, 394 + tide, 1060, 430 + tide * 0.6, 1300, 466 + tide * 0.4)
-    )
-    c.drawPath(foam_p, paint(FOAM, 185, 4.2))
-    c.drawPath(foam_p, paint(0xFFFFFF, 115, 1.4))
+    # Soft inked morning shadow stretching from the church ruin
+    poly(c, [(376, 368), (516, 368), (280, 412), (146, 404)], 0x9C948A, 82)
+    draw_church_ruin(c, 445, 368, 1.18, rgb=INK, sky_col=0xFAF7F0, a=245)
 
-    # Iconic roofless coral-stone arched church ruin silhouetted against dawn light!
-    # Soft long golden morning shadow across the bleached sand
-    poly(c, [(376, 368), (516, 368), (290, 408), (168, 402)], 0x9C9488, 92)
-    draw_church_ruin(c, 445, 368, 1.18, rgb=0x2B3338, rim=0xFFF0D4, a=245)
-    # Subtle dry-brush sand ripples across foreground beach
-    for i in range(4):
-        sy_r = 424 + i * 26
-        dry_sweep(c, [(40 + j * 55, sy_r + sin(j * 0.7 + i) * 4) for j in range(10)], 6, 0xB8AC99, 930 + i, a=85, strands=3)
+    # Weathered ruined station wall stump
+    poly(c, [(685, 376), (685, 336), (748, 332), (762, 344), (762, 376)], 0x4E545A, 200, w=2.2)
+    dot(c, 718, 356, 8, 11, 0xF5F2EA, 240)
 
-    # Quiet ruined station wall stump further back
-    poly(c, [(685, 376), (685, 336), (748, 332), (762, 344), (762, 376)], 0x3D494E, 210)
-    dot(c, 718, 356, 8, 11, 0xDAEAEF, 195)
-
-    # Unforgettable motif: half-buried railway tracks curving straight into the turquoise sea!
+    # Hand-brushed half-buried railway tracks curving straight into the turquoise tide!
     rail_l = sk.Path().moveTo(220, 558).cubicTo(480, 474, 720, 424, 1040, 386)
     rail_r = sk.Path().moveTo(320, 560).cubicTo(540, 480, 755, 428, 1055, 388)
-    # Rotted wooden sleepers peeking out of sand & shallow tide
     for i in range(18):
         u = i / 17
         q = 1 - u
@@ -86,16 +67,16 @@ def draw(c, n: int):
         x1 = q**2 * 320 + 2 * q * u * 560 + u**2 * 1055
         y1 = q**2 * 560 + 2 * q * u * 476 + u**2 * 388
         a = max(35, 225 - u * 165)
-        line(c, x0, y0, x1, y1, max(1.6, 7.5 - u * 5.2), 0x3A2E25, a)
-    c.drawPath(rail_l, paint(0x3B2E26, 225, 3.6))
-    c.drawPath(rail_r, paint(0x3B2E26, 225, 3.6))
-    # Morning sea-tint softening the submerged tips
-    c.drawPath(rail_l, paint(0x88BCC6, 92, 1.3))
+        line(c, x0, y0, x1, y1, max(1.6, 7.5 - u * 5.2), INK, a, pressure=True)
+    c.drawPath(rail_l, paint(INK, 232, 3.8, pressure=True))
+    c.drawPath(rail_r, paint(INK, 232, 3.8, pressure=True))
 
-    # Three lone peaceful seabirds circling over the quiet ruins
+    dry_sweep(c, [(60 + j * 55, 434 + sin(j * 0.7) * 4) for j in range(10)], 6, 0x9E9588, 931, a=85)
+    spray(c, 938, 445, 370, 260, 40, 34, 2.8, 0x3D3936, 78)
+
     for bx, by, s, spd, ph in ((740, 152, 0.9, 0.65, 0.0), (795, 138, 0.68, 0.62, 1.4), (920, 176, 0.56, -0.5, 0.7)):
         _seabird(c, bx + local * spd, by + sin(local * 0.04 + ph) * 8, s, local * 0.16 + ph)
 
-    vignette(c, 0x1D2E34, 58)
-    fade(c, 1.0 - phase(n, 1680, 1708), 0xE7F0F0)
+    vignette(c, 0x263236, 40)
+    fade(c, 1.0 - phase(n, 1680, 1708), 0xF2F5F4)
     fade(c, phase(n, 1838, 1859), PAPER)

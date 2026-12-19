@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-b83228?style=flat-square" />
+  <img alt="Release" src="https://img.shields.io/badge/release-v2.1.0-b83228?style=flat-square" />
   <img alt="Branch" src="https://img.shields.io/badge/branch-story%2Fdhanushkodi--1964-4e8e99?style=flat-square" />
   <img alt="Video" src="https://img.shields.io/badge/video-1280×540%20@%2030fps-e6a146?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-4e8a74?style=flat-square" />
@@ -68,7 +68,7 @@ This repo hosts **each story on its own clean branch & version release**, with `
 
 | Branch | Release | Live Story |
 | --- | --- | --- |
-| **`main` / `story/dhanushkodi-1964`** | **[`v2.0.0`](https://github.com/kaushalboii/tink/releases/tag/v2.0.0)** *(Latest)* | **Dhanushkodi 1964 (தனுஷ்கோடி)** — *The Last Train to the Sea* |
+| **`main` / `story/dhanushkodi-1964`** | **[`v2.1.0`](https://github.com/kaushalboii/tink/releases/tag/v2.1.0)** *(Latest)* | **Dhanushkodi 1964 (தனுஷ்கோடி)** — *True Sumi-e Ink-Wash Edition* |
 | **`story/nian-and-sha`** | **[`v1.3.0`](https://github.com/kaushalboii/tink/releases/tag/v1.3.0)** | **Nian & Sha (年与煞)** — *3D Ink Scroll Cinema* |
 
 ```text
