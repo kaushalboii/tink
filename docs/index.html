@@ -7,7 +7,14 @@
   <meta name="description" content="A minimalist 3D scroll-driven ink-wash video experience with depth parallax and word-by-word comic cloud storytelling." />
   <meta property="og:title" content="XCM Ink V2 — 3D Scroll Cinema" />
   <meta property="og:description" content="Scroll to move smoothly through all 13 procedural ink-wash scenes in a floating 3D cinema viewport." />
-  <meta property="og:image" content="xcm/frames/050_2121.webp" />
+  <meta property="og:image" content="og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og-preview.jpg" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
@@ -66,28 +73,55 @@
       color: rgba(253, 248, 238, 0.85);
     }
 
-    /* Subtle single-icon sound toggle in bottom-right corner */
-    .sound-icon {
+    /* Minimal corner floating icon buttons (sound + quiet back-to-top) */
+    .corner-actions {
       position: fixed;
       right: 22px; bottom: 22px;
       z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
       width: 40px; height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(253, 248, 238, 0.2);
-      background: rgba(14, 12, 18, 0.56);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 248, 238, 0.22);
+      background: rgba(14, 12, 18, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--paper);
-      font-size: 16px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      padding: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.25s ease;
     }
-    .sound-icon:hover {
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-btn:hover {
       transform: scale(1.08);
-      border-color: rgba(253, 248, 238, 0.5);
-      background: rgba(30, 26, 38, 0.78);
+      border-color: rgba(230, 184, 92, 0.7);
+      background: rgba(28, 24, 36, 0.85);
+    }
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .icon-btn.is-on {
+      border-color: rgba(230, 184, 92, 0.65);
+      color: var(--gold);
+    }
+    .icon-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
     }
 
     /* Scroll track (~2.72s of film per 100vh for calm cinematic pacing) */
@@ -364,7 +398,18 @@
     <span>XCM Ink</span>
   </a>
 
-  <button class="sound-icon" id="soundBtn" title="Toggle music" aria-label="Toggle music">🔇</button>
+  <div class="corner-actions">
+    <button class="icon-btn is-hidden" id="topBtn" title="Back to top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+    </button>
+    <button class="icon-btn" id="soundBtn" title="Toggle music" aria-label="Toggle music" aria-pressed="false">
+      <svg id="soundIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+        <path d="m16 9 5 6" />
+        <path d="m21 9-5 6" />
+      </svg>
+    </button>
+  </div>
   <div class="chapter-tag" id="chapterTag">U01 · Primordial Ink</div>
   <div class="scroll-hint" id="scrollHint">
     <span>Scroll</span>
@@ -441,6 +486,8 @@
     const scrollHint = document.getElementById('scrollHint');
     const progress = document.getElementById('progress');
     const soundBtn = document.getElementById('soundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const topBtn = document.getElementById('topBtn');
     const pCanvas = document.getElementById('depthParticles');
     const pCtx = pCanvas.getContext('2d');
 
@@ -542,15 +589,25 @@
       duration = film.duration || 111.4;
     });
 
+    const ICON_MUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="m16 9 5 6" /><path d="m21 9-5 6" />';
+    const ICON_UNMUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />';
+
     // Sound toggle cleanly switches between silent scroll-scrub and live unmuted playback
     soundBtn.addEventListener('click', () => {
       film.muted = !film.muted;
-      soundBtn.textContent = film.muted ? '🔇' : '🔊';
-      if (!film.muted) {
+      const unmuted = !film.muted;
+      soundBtn.classList.toggle('is-on', unmuted);
+      soundBtn.setAttribute('aria-pressed', String(unmuted));
+      soundIcon.innerHTML = unmuted ? ICON_UNMUTED : ICON_MUTED;
+      if (unmuted) {
         film.play().catch(() => {});
       } else {
         film.pause();
       }
+    });
+
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     window.addEventListener('mousemove', e => {
@@ -569,6 +626,7 @@
       } else {
         scrollHint.classList.remove('gone');
       }
+      topBtn.classList.toggle('is-hidden', y < window.innerHeight * 0.8);
     }, { passive: true });
 
     function frameLoop(now) {
