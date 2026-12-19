@@ -3,773 +3,798 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ஐந்திணை · Aintinai — Tink v1</title>
-  <meta name="description" content="A 45-second procedural ink-wash short film of Tamil Nadu's five classical Sangam landscapes, painted and synthesized in pure Python." />
-  <meta property="og:title" content="ஐந்திணை · Aintinai — Tink v1" />
-  <meta property="og:description" content="Five Sangam landscapes — Neydal, Kurinji, Marudam, Mullai, Palai — rendered in Python with an oblique nib engine and synthesized Carnatic score." />
-  <meta property="og:image" content="media/neydal.webp" />
+  <title>XCM Ink V2 — Scroll-Driven Ink Cinema</title>
+  <meta name="description" content="Scroll smoothly through all 13 procedural ink-wash scenes (86 exact frames) of XCM Ink V2." />
+  <meta property="og:title" content="XCM Ink V2 — Scroll-Driven Ink Cinema" />
+  <meta property="og:description" content="Scroll through 13 procedural ink-wash chapters rendered directly from XCM Ink V2." />
+  <meta property="og:image" content="xcm/frames/050_2121.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Tamil:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #14100d;
-      --surface: #1d1713;
-      --surface-2: #261e18;
-      --paper: #f6ecda;
-      --muted: #b7a78e;
-      --line: rgba(246, 236, 218, 0.14);
-      --vermilion: #c83e2b;
-      --kurinji: #715ec4;
-      --marudam: #5c8f56;
-      --mullai: #277980;
-      --palai: #d49343;
-      --gold: #e4b457;
+      --bg: #0f0e11;
+      --paper: #fdfbfa;
+      --muted: rgba(253, 251, 250, 0.68);
+      --line: rgba(253, 251, 250, 0.16);
+      --red: #c9332b;
+      --gold: #e6b85c;
+      --violet: #8c52c9;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(200, 62, 43, 0.10), transparent 40%),
-        radial-gradient(circle at 80% 10%, rgba(39, 121, 128, 0.10), transparent 42%),
-        var(--bg);
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
       color: var(--paper);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-
-    .ta { font-family: 'Noto Serif Tamil', 'Tamil Sangam MN', 'Tamil MN', serif; }
+    .zh { font-family: 'Noto Serif SC', 'Kaiti SC', 'Songti SC', serif; }
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    header {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 24px 18px;
+    /* Minimal fixed glass top bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--line);
-      gap: 16px;
-      flex-wrap: wrap;
+      padding: 14px 22px;
+      background: linear-gradient(to bottom, rgba(12, 11, 14, 0.72), rgba(12, 11, 14, 0));
+      pointer-events: none;
+      gap: 12px;
     }
+    .topbar > * { pointer-events: auto; }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--paper);
     }
     .seal {
-      width: 38px;
-      height: 38px;
-      background: var(--vermilion);
-      border: 1px solid rgba(255, 240, 220, 0.5);
-      outline: 2px solid var(--vermilion);
+      width: 28px; height: 28px;
+      border-radius: 4px;
+      background: var(--red);
+      border: 1px solid rgba(255, 245, 235, 0.55);
       display: grid;
       place-items: center;
-      font-size: 19px;
-      color: var(--paper);
-      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 600;
     }
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+    .brand-copy strong {
+      display: block;
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
     }
-    .brand-title strong {
-      font-size: 18px;
-      letter-spacing: 0.04em;
-    }
-    .brand-title span {
-      font-size: 12px;
+    .brand-copy span {
+      display: block;
+      font-size: 10.5px;
       color: var(--muted);
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
-    nav {
+    .controls {
       display: flex;
-      gap: 20px;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
-    nav a { color: var(--muted); }
-    nav a:hover { color: var(--paper); text-decoration: none; }
-
-    main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
+    .pill {
+      appearance: none;
+      background: rgba(18, 16, 22, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .pill:hover {
+      background: rgba(35, 31, 42, 0.85);
+      border-color: rgba(253, 251, 250, 0.42);
+    }
+    .pill.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .frame-readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(18, 16, 22, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.10);
     }
 
-    .hero {
+    /* Main scroll track */
+    .scroll-track {
+      position: relative;
+      height: 1500vh;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #0d0c0f;
+      display: grid;
+      place-items: center;
+    }
+    #cinema {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Top & bottom vignette scrims so overlaid text always reads crisply */
+    .scrim-bottom {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 36vh;
+      background: linear-gradient(to top, rgba(10, 9, 13, 0.86), rgba(10, 9, 13, 0.28) 55%, rgba(10, 9, 13, 0));
+      pointer-events: none;
+      z-index: 5;
+    }
+    .scrim-top {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 20vh;
+      background: linear-gradient(to bottom, rgba(10, 9, 13, 0.42), rgba(10, 9, 13, 0));
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Intro title overlay at scroll = 0 */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      margin-bottom: 34px;
+      padding: 24px;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(12, 11, 16, 0.56), rgba(12, 11, 16, 0.26) 62%, rgba(12, 11, 16, 0.48));
+      transition: opacity 0.25s linear;
     }
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.24em;
+    .hero-overlay .kicker {
+      font-size: 11px;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 12px;
     }
-    h1 {
+    .hero-overlay h1 {
       margin: 0;
-      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
       font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.15;
+      letter-spacing: 0.08em;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
     }
-    .hero-sub {
-      margin: 8px 0 0;
-      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-      color: var(--muted);
-      font-weight: 400;
-      letter-spacing: 0.06em;
+    .hero-overlay p {
+      margin: 10px 0 0;
+      max-width: 560px;
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      color: rgba(253, 251, 250, 0.88);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
     }
-    .hero-meta {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-    }
-
-    .cinema {
-      background: #0b0807;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-    }
-    .cinema video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1920 / 810;
-      background: #0b0807;
-    }
-
-    .chapters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
+    .scroll-cue {
+      margin-top: 30px;
+      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-    }
-    .chapter-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chap {
-      appearance: none;
-      background: var(--surface-2);
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12.5px;
-      cursor: pointer;
+      opacity: 0.9;
+    }
+    .scroll-cue .bar {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--gold), rgba(230, 184, 92, 0));
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scaleY(0.65); opacity: 0.55; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    /* Live scroll-synced chapter & bilingual subtitle overlay */
+    .caption-box {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      transform: translateX(-50%);
+      width: min(92vw, 900px);
+      text-align: center;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .unit-tag {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
-    .chap:hover {
-      border-color: rgba(246, 236, 218, 0.42);
-      transform: translateY(-1px);
-    }
-    .chap.active {
-      background: rgba(246, 236, 218, 0.14);
-      border-color: var(--dot, var(--gold));
-    }
-    .chap .dot {
-      width: 8px;
-      height: 8px;
+    .unit-tag .dot {
+      width: 7px; height: 7px;
       border-radius: 50%;
-      background: var(--dot, var(--gold));
-      flex-shrink: 0;
+      background: var(--accent, var(--red));
     }
-    .chap time { color: var(--muted); font-size: 11px; }
-
-    .downloads {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
+    .cue-zh {
+      font-size: clamp(1.35rem, 3.1vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+      color: #fffdf9;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 4px rgba(0, 0, 0, 0.85);
+      min-height: 1.3em;
+      transition: opacity 0.22s ease;
     }
-    .downloads a {
-      padding: 5px 10px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      color: var(--muted);
-    }
-    .downloads a:hover {
-      color: var(--paper);
-      border-color: var(--gold);
-      text-decoration: none;
-    }
-
-    section {
-      margin-top: 72px;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-      margin-bottom: 28px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
+    .cue-en {
+      margin-top: 6px;
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      font-style: italic;
+      color: rgba(252, 244, 230, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      min-height: 1.3em;
+      transition: opacity 0.22s ease;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
+    /* Bottom scroll progress hairline */
+    .progress-track {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 25;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c9332b, #e6b85c, #8c52c9, #f5e2ba);
+    }
+
+    /* Right-side chapter scrubber rail */
+    .rail {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
       display: flex;
       flex-direction: column;
+      gap: 7px;
+    }
+    .rail button {
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 14, 18, 0.55);
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      padding: 0;
+      position: relative;
+      transition: transform 0.16s, background 0.16s, border-color 0.16s;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent, var(--gold));
+    .rail button:hover,
+    .rail button.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: scale(1.32);
     }
-    .card img {
+    .rail button::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(14, 13, 18, 0.88);
+      border: 1px solid var(--line);
+      color: var(--paper);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+    .rail button:hover::before { opacity: 1; }
+
+    /* Loading badge while frames prefetch */
+    .loader {
+      position: fixed;
+      left: 20px;
+      bottom: 16px;
+      z-index: 36;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: rgba(16, 14, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.4s;
+    }
+    .loader.done { opacity: 0; pointer-events: none; }
+
+    /* Credits & chapter index section after scroll ends */
+    .afterword {
+      position: relative;
+      z-index: 20;
+      background: #111014;
+      border-top: 1px solid var(--line);
+      padding: 72px 24px 96px;
+    }
+    .afterword-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .afterword h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 500;
+    }
+    .afterword p.lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .chap-card {
+      background: #19171e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .chap-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+    .chap-card img {
       width: 100%;
       aspect-ratio: 1280 / 540;
       object-fit: cover;
       display: block;
     }
-    .card-body {
-      padding: 16px 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .chap-card-body {
+      padding: 10px 12px 12px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      letter-spacing: 0.12em;
+    .chap-card-body small {
+      color: var(--gold);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--paper);
     }
-    .badge i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent, var(--gold));
-      display: inline-block;
-    }
-    .card-ta {
-      font-size: 18px;
-      color: var(--paper);
+    .chap-card-body strong {
+      display: block;
+      font-size: 14px;
       margin-top: 2px;
     }
-    .quote {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 2px 0 0;
-    }
-    .detail {
-      font-size: 12.5px;
-      color: rgba(246, 236, 218, 0.65);
-      margin-top: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-    }
-
-    /* Interactive Brush Lab */
-    .lab {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .lab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .lab-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      appearance: none;
-      background: var(--surface-2);
-      color: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-    .btn.active {
-      background: var(--vermilion);
-      border-color: var(--vermilion);
-    }
-    #nibCanvas {
-      width: 100%;
-      height: 220px;
+    .chap-card-body span {
       display: block;
-      border-radius: 8px;
-      cursor: crosshair;
-      touch-action: none;
-      background: #f5ebda;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-    }
-
-    /* Pipeline cards */
-    .pipeline {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-    .pipe-step {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .pipe-step .num {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .pipe-step h3 {
-      margin: 6px 0 8px;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .pipe-step p {
-      margin: 0;
-      font-size: 13px;
+      font-size: 11.5px;
       color: var(--muted);
+      margin-top: 2px;
     }
-
-    pre.code {
-      background: #0e0b09;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px 20px;
-      overflow-x: auto;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #f0dfbe;
-    }
-
-    footer {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 24px 56px;
+    .links-row {
+      margin-top: 40px;
+      padding-top: 24px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       font-size: 13px;
       color: var(--muted);
     }
-    .quote-end {
-      color: var(--paper);
-      font-size: 15px;
+    .links-row a { color: var(--gold); text-decoration: none; }
+    .links-row a:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .rail { right: 8px; gap: 5px; }
+      .rail button { width: 9px; height: 9px; }
+      .frame-readout { display: none; }
+      .caption-box { bottom: 26px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="seal ta" aria-hidden="true">ஐ</div>
-      <div class="brand-title">
-        <strong>Tink · Aintinai</strong>
-        <span>Five Sangam Landscapes · v1</span>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Scroll to top">
+      <div class="seal zh" aria-hidden="true">墨</div>
+      <div class="brand-copy">
+        <strong>XCM Ink · V2</strong>
+        <span>Scroll-Driven Cinema · 13 Chapters</span>
       </div>
+    </a>
+    <div class="controls">
+      <span class="frame-readout" id="readout">f 105 / 3442 · U01</span>
+      <button class="pill" id="fitBtn" title="Toggle cinema fit vs full bleed">Fit: Fill</button>
+      <button class="pill" id="playBtn" title="Auto-scroll through the film (Space)">▶ Auto-Play</button>
+      <a class="pill" href="aintinai.html">Aintinai v1 →</a>
     </div>
-    <nav>
-      <a href="#screening">Film</a>
-      <a href="#landscapes">Landscapes</a>
-      <a href="#brush-lab">Nib Lab</a>
-      <a href="#pipeline">Engine</a>
-      <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">GitHub</a>
-    </nav>
   </header>
 
-  <main>
-    <div class="hero">
-      <div class="eyebrow">Procedural Ink-Wash Short Film · Tamil Nadu</div>
-      <h1 class="ta">ஐந்திணை</h1>
-      <p class="hero-sub serif">AINTINAI — The Five Sangam Landscapes</p>
-      <div class="hero-meta">
-        <span>1920 × 810 · 30 fps · 45.0 s</span>
-        <span>2× supersampled CPU raster</span>
-        <span>Synthesized 48 kHz Carnatic score &amp; nature foley</span>
-        <span>Built from scratch in Python</span>
+  <nav class="rail" id="chapterRail" aria-label="Jump to chapter"></nav>
+  <div class="loader" id="loader">Loading ink frames 0 / 86…</div>
+
+  <main id="top" class="scroll-track">
+    <div class="stage">
+      <canvas id="cinema"></canvas>
+      <div class="scrim-top"></div>
+      <div class="scrim-bottom"></div>
+
+      <div class="hero-overlay" id="heroOverlay">
+        <div class="kicker">Procedural Ink-Wash Sequence · Exact V2 Frames</div>
+        <h1 class="zh">年年有熊</h1>
+        <p class="serif">Scroll down to scrub straight through all 13 chapters of XCM Ink V2 — from primordial swirling ink to Nian’s healing close-up, scarlet festival spirals, and daybreak.</p>
+        <div class="scroll-cue">
+          <span>Scroll to Play</span>
+          <span class="bar"></span>
+        </div>
       </div>
+
+      <div class="caption-box" id="captionBox">
+        <div class="unit-tag" id="unitTag"><span class="dot" id="unitDot"></span><span id="unitLabel">U01 · PRIMORDIAL INK</span></div>
+        <div class="cue-zh zh" id="cueZh"></div>
+        <div class="cue-en serif" id="cueEn"></div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
-
-    <div id="screening" class="cinema">
-      <video id="film" controls playsinline preload="metadata" poster="media/neydal.webp">
-        <source src="media/Tink-Aintinai-V1.mp4" type="video/mp4" />
-        <track kind="subtitles" srclang="ta" label="தமிழ் (Tamil)" src="media/Tink-Aintinai-V1.ta.vtt" />
-        <track kind="subtitles" srclang="en" label="English" src="media/Tink-Aintinai-V1.en.vtt" />
-      </video>
-      <div class="chapters">
-        <div class="chapter-list" id="chapterButtons">
-          <button class="chap active" data-t="0" style="--dot:#e4b457"><span class="dot"></span>Opening <time>0:00</time></button>
-          <button class="chap" data-t="5" style="--dot:#c83e2b"><span class="dot"></span>Neydal <time>0:05</time></button>
-          <button class="chap" data-t="12" style="--dot:#715ec4"><span class="dot"></span>Kurinji <time>0:12</time></button>
-          <button class="chap" data-t="19" style="--dot:#5c8f56"><span class="dot"></span>Marudam <time>0:19</time></button>
-          <button class="chap" data-t="26" style="--dot:#277980"><span class="dot"></span>Mullai <time>0:26</time></button>
-          <button class="chap" data-t="33" style="--dot:#d49343"><span class="dot"></span>Palai <time>0:33</time></button>
-          <button class="chap" data-t="40" style="--dot:#f6ecda"><span class="dot"></span>Closing <time>0:40</time></button>
-        </div>
-        <div class="downloads">
-          <a href="media/Tink-Aintinai-V1.mp4" download>Download MP4</a>
-          <a href="media/Tink-Aintinai-V1.ta.vtt" download>Tamil VTT</a>
-          <a href="media/Tink-Aintinai-V1.en.vtt" download>English VTT</a>
-        </div>
-      </div>
-    </div>
-
-    <section id="landscapes">
-      <div class="section-head">
-        <h2>The Five Classical <span class="serif">Tinai</span> Worlds</h2>
-        <p>Click any landscape frame to jump the film straight to that chapter.</p>
-      </div>
-      <div class="grid">
-        <article class="card" style="--accent:#c83e2b" data-seek="5">
-          <img src="media/neydal.webp" alt="Neydal coast: vermilion sun setting behind a Tamil catamaran" loading="lazy" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="badge"><i></i>Neydal · Coast</span>
-              <span class="quote">0:05 – 0:12</span>
-            </div>
-            <div class="card-ta ta">நெய்தல்</div>
-            <p class="quote serif">“The shore keeps its watch as the vermilion sun folds into the sea.”</p>
-            <div class="detail">Visuals: Kattumaram silhouette, lateen sail, lighthouse cape, palmyra fronds · Sound: Ocean surf, Karaharapriya-mood kuzhal &amp; veena.</div>
-          </div>
-        </article>
-
-        <article class="card" style="--accent:#715ec4" data-seek="12">
-          <img src="media/kurinji.webp" alt="Kurinji hills: misty Western Ghats waterfall and violet neelakurinji flowers" loading="lazy" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="badge"><i></i>Kurinji · Hills</span>
-              <span class="quote">0:12 – 0:19</span>
-            </div>
-            <div class="card-ta ta">குறிஞ்சி</div>
-            <p class="quote serif">“High in the Western Ghats, blue kurinji blooms once in twelve rains.”</p>
-            <div class="detail">Visuals: Parallax mist ranges, animated cascade, blooming Neelakurinji clusters · Sound: Mohanam pentatonic flute, chimes &amp; hill breeze.</div>
-          </div>
-        </article>
-
-        <article class="card" style="--accent:#5c8f56" data-seek="19">
-          <img src="media/marudam.webp" alt="Marudam plains: golden dawn lotus pond, cranes, paddy terraces and temple gopuram" loading="lazy" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="badge"><i></i>Marudam · Plains</span>
-              <span class="quote">0:19 – 0:26</span>
-            </div>
-            <div class="card-ta ta">மருதம்</div>
-            <p class="quote serif">“At dawn across the rice plains, a lone crane wakes the lotus pond.”</p>
-            <div class="detail">Visuals: Terraced paddy curves, distant Chola gopuram, blooming lotuses, wading &amp; flying cranes · Sound: Mridangam pulse, dawn kuzhal &amp; veena.</div>
-          </div>
-        </article>
-
-        <article class="card" style="--accent:#277980" data-seek="26">
-          <img src="media/mullai.webp" alt="Mullai forest: monsoon thunderclouds, forked lightning, rain and dancing peacocks" loading="lazy" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="badge"><i></i>Mullai · Forest</span>
-              <span class="quote">0:26 – 0:33</span>
-            </div>
-            <div class="card-ta ta">முல்லை</div>
-            <p class="quote serif">“Monsoon clouds gather dark, and the peacock opens its storm of eyes.”</p>
-            <div class="detail">Visuals: Slanting rain, forked lightning flashes, iridescent peacock thogai fans · Sound: Rain, thunder rolls, peacock cry &amp; nadaswaram.</div>
-          </div>
-        </article>
-
-        <article class="card" style="--accent:#d49343" data-seek="33">
-          <img src="media/palai.webp" alt="Palai arid landscape: ochre haze, gnarled thorn tree, cracked earth and sweeping wind" loading="lazy" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="badge"><i></i>Palai · Arid</span>
-              <span class="quote">0:33 – 0:40</span>
-            </div>
-            <div class="card-ta ta">பாலை</div>
-            <p class="quote serif">“Noon wind sweeps the ochre ridge, dry brush leaving only light and dust.”</p>
-            <div class="detail">Visuals: Flying-white dry brush strata, gnarled acacia, sandstone crag, circling kites · Sound: Parched sweeping wind &amp; low bent veena.</div>
-          </div>
-        </article>
-
-        <article class="card" style="--accent:#e4b457" data-seek="0">
-          <img src="media/opening.webp" alt="Opening title: palm-leaf folio with animated sikku kolam and brass lamps" loading="lazy" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="badge"><i></i>Folio · Opening</span>
-              <span class="quote">0:00 – 0:05</span>
-            </div>
-            <div class="card-ta ta">ஐந்திணை</div>
-            <p class="quote serif">“Animated pulli-kolam loops flanked by brass kutthu vilakku lamps.”</p>
-            <div class="detail">Visuals: Warm olai chuvadi paper rules, progressive kolam weave, vermilion seal · Sound: Tanpura Sa–Pa–Sa drone &amp; bronze temple bell.</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="brush-lab">
-      <div class="section-head">
-        <h2>Interactive Oblique Nib Lab</h2>
-        <p>Drag across the palm-leaf sheet to preview Tink's 3-layer stroke model: fringe, split hairs, and loaded core.</p>
-      </div>
-      <div class="lab">
-        <div class="lab-bar">
-          <div class="lab-controls">
-            <button class="btn active" id="modeWet">Wet Ink Nib</button>
-            <button class="btn" id="modeDry">Palai Dry Brush</button>
-            <button class="btn" id="modeVermilion">Kumkum Pigment</button>
-          </div>
-          <button class="btn" id="clearCanvas">Clear Sheet</button>
-        </div>
-        <canvas id="nibCanvas" width="1100" height="220"></canvas>
-      </div>
-    </section>
-
-    <section id="pipeline">
-      <div class="section-head">
-        <h2>How Tink Works</h2>
-        <p>Inspired by XCM Ink's deterministic, content-addressed CPU pipeline.</p>
-      </div>
-      <div class="pipeline">
-        <div class="pipe-step">
-          <div class="num">01 · Timeline</div>
-          <h3>Seekable Integer Clock</h3>
-          <p>Seven units (<code>U01–U07</code>, 1,350 frames @ 30 fps) animate strictly against frame index <code>n</code> and fixed seeds so any frame renders identically from a cold start.</p>
-        </div>
-        <div class="pipe-step">
-          <div class="num">02 · Brush Engine</div>
-          <h3>Qt Canvas + 3-Layer Nib</h3>
-          <p>Headless PySide6 <code>QPainter</code> draws at <code>2560×1080</code> (2× supersampled) with arc-length nib ribbons: pale fringe, split hairs, and wet-to-dry core.</p>
-        </div>
-        <div class="pipe-step">
-          <div class="num">03 · Paper Finish</div>
-          <h3>Stationary Olai Texture</h3>
-          <p>A cached multi-scale cotton &amp; horizontal palm-leaf field warps strokes slightly via <code>cv.remap</code> and adds tiled capillary blur before adding warm grain.</p>
-        </div>
-        <div class="pipe-step">
-          <div class="num">04 · Sound &amp; Reels</div>
-          <h3>Synthesized Carnatic Score</h3>
-          <p>Pure NumPy/SciPy synthesizes tanpura, veena (with <em>gamaka</em> glides), kuzhal, nadaswaram, mridangam, temple bells, surf, rain, thunder, wind, and peacock cries at 48 kHz.</p>
-        </div>
-      </div>
-
-      <h3 style="margin: 34px 0 10px; font-size: 16px; color: var(--muted); font-weight: 500;">Build locally from scratch</h3>
-      <pre class="code">git clone https://github.com/kaushalboii/tink.git
-cd tink
-uv sync
-uv run tink doctor
-uv run pytest -q
-uv run tink build --resume</pre>
-    </section>
   </main>
 
-  <footer>
-    <div>
-      <span class="ta quote-end">யாதும் ஊரே யாவரும் கேளிர்</span>
-      &nbsp;·&nbsp; <em>“Every town is ours; all people are kin.”</em> — Purananuru 192
+  <section class="afterword" id="chapters">
+    <div class="afterword-inner">
+      <h2>Jump to Any Chapter</h2>
+      <p class="lead">
+        All 86 widescreen plates above (<code>1280×540</code> WebP, 2.59 MiB total) were rendered directly from <code>xcm-ink</code>’s headless PySide6 CPU <code>Stage</code> engine. Click any chapter card to scroll back directly to that scene.
+      </p>
+      <div class="chapter-grid" id="chapterGrid"></div>
+
+      <div class="links-row">
+        <div>
+          Unofficial study visualization of <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">XCM Ink</a> (MIT software license). Original film &amp; characters © Fantawild Animation — no affiliation or endorsement.
+        </div>
+        <div>
+          <a href="aintinai.html">Watch Tink v1: Aintinai (Tamil Sangam film) →</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
     </div>
-    <div>
-      MIT License · <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">github.com/kaushalboii/tink</a>
-    </div>
-  </footer>
+  </section>
 
   <script>
-    const video = document.getElementById('film');
-    const buttons = Array.from(document.querySelectorAll('.chap'));
-    const starts = buttons.map(b => Number(b.dataset.t));
+    const CHAPTERS = {
+      U01: { title: "Primordial Ink", start: 100, end: 340, color: "#707078", poster: "xcm/frames/003_220.webp" },
+      U02: { title: "Destruction & New Life", start: 340, end: 510, color: "#8d6e63", poster: "xcm/frames/009_420.webp" },
+      U03: { title: "Rival Clans", start: 510, end: 789, color: "#a84438", poster: "xcm/frames/015_655.webp" },
+      U04: { title: "The Rise of Sha", start: 789, end: 1124, color: "#7d4bc4", poster: "xcm/frames/021_910.webp" },
+      U05: { title: "Nian Falls", start: 1124, end: 1280, color: "#5e6a82", poster: "xcm/frames/028_1210.webp" },
+      U06: { title: "The Lotus Pond", start: 1280, end: 1598, color: "#5a8e7a", poster: "xcm/frames/035_1501.webp" },
+      U07: { title: "Gifts from Strangers", start: 1598, end: 2010, color: "#d67b87", poster: "xcm/frames/041_1746.webp" },
+      U08: { title: "The Healing Light", start: 2010, end: 2315, color: "#e6b85c", poster: "xcm/frames/050_2121.webp" },
+      U09: { title: "The Ruse & Beast", start: 2315, end: 2581, color: "#c9332b", poster: "xcm/frames/057_2322.webp" },
+      U10: { title: "A Whispered Secret", start: 2581, end: 2747, color: "#d45c3f", poster: "xcm/frames/065_2665.webp" },
+      U11: { title: "Scarlet & Gold", start: 2747, end: 3066, color: "#d83828", poster: "xcm/frames/068_2765.webp" },
+      U12: { title: "Daybreak", start: 3066, end: 3340, color: "#6ac8d6", poster: "xcm/frames/078_3205.webp" },
+      U13: { title: "End Title", start: 3340, end: 3442, color: "#f6ecda", poster: "xcm/frames/084_3415.webp" },
+    };
 
-    function seekTo(sec, autoplay = true) {
-      video.currentTime = sec;
-      if (autoplay) video.play().catch(() => {});
-      video.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    // Exact bilingual cues from xcm/v2/lettering/dialogue.py
+    const CUES = [
+      [100, 137, "在混沌之初", "At the dawn of time,"],
+      [150, 219, "诞生出了年和煞", "chaos gave birth to Nian and Sha."],
+      [306, 372, "煞主导天灾和毁灭", "Sha brought disaster and ruin,"],
+      [390, 482, "而年带来希望和新生", "Nian, hope and new life."],
+      [560, 606, "早期的人类部族间", "The first human tribes"],
+      [606, 668, "不停地征战杀戮", "waged endless wars."],
+      [734, 799, "催生出大量的负面能量", "The anguish they unleashed"],
+      [807, 864, "让煞变得无比强大", "made Sha invincible,"],
+      [941, 1032, "也给人类带来了灭顶之灾", "bringing humanity to the brink of ruin."],
+      [1081, 1139, "年兽赶来想要阻止它", "Nian rushed to stop Sha,"],
+      [1182, 1242, "却已经不是煞的对手", "but she was no match."],
+      [1629, 1658, "被救之后", "Once safe,"],
+      [1660, 1690, "年兽发现", "Nian saw"],
+      [1712, 1766, "这些战争中的幸存者们", "the survivors of war,"],
+      [1788, 1836, "他们虽然非亲非故", "strangers by blood,"],
+      [1845, 1893, "却可以互相关爱", "care for each other"],
+      [1893, 1929, "互相扶持", "and lend a hand."],
+      [2018, 2117, "这些人聚集时产生出的奇异能量", "Together they created a mysterious force."],
+      [2117, 2162, "竟然治愈了她", "It healed her!"],
+      [2176, 2252, "这也让她想到了打败煞的方法", "Now she knew how to defeat Sha."],
+      [2315, 2369, "她显化出巨大的兽形", "She took the form of a giant beast"],
+      [2369, 2394, "惊扰人类", "to scare them."],
+      [2409, 2454, "年兽要吃人", "Nian will eat us!"],
+      [2487, 2583, "同时又在人群中散播自己弱点的谣言", "Then she spread a rumor about her weakness."],
+      [2597, 2669, "她害怕红色的物品和爆竹", "She fears red and firecrackers!"],
+      [2697, 2736, "人们聚集在一起", "People gathered,"],
+      [2747, 2787, "他们放下了矛盾", "made peace,"],
+      [2787, 2821, "团结协作", "joined forces"],
+      [2821, 2881, "最终赶跑了年兽", "and drove Nian away."],
+      [2918, 2957, "所有的勇气", "All their courage,"],
+      [2957, 3009, "欢笑 友爱", "laughter and love,"],
+      [3009, 3060, "等等这些正面情绪", "all that joy,"],
+      [3066, 3109, "都化作一股能量", "became a force"],
+      [3109, 3156, "汇入到年兽体内", "that filled Nian,"],
+      [3192, 3258, "足以助她冲破煞的黑暗", "strong enough to pierce Sha's darkness"],
+      [3278, 3332, "还人间以光明", "and bring light back to the world."],
+    ];
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => seekTo(Number(btn.dataset.t), true));
-    });
-    document.querySelectorAll('[data-seek]').forEach(card => {
-      card.addEventListener('click', () => seekTo(Number(card.dataset.seek), true));
-    });
-
-    video.addEventListener('timeupdate', () => {
-      const t = video.currentTime;
-      let idx = 0;
-      for (let i = 0; i < starts.length; i++) {
-        if (t >= starts[i]) idx = i;
-      }
-      buttons.forEach((b, i) => b.classList.toggle('active', i === idx));
-    });
-
-    // Interactive Oblique Nib Lab
-    const canvas = document.getElementById('nibCanvas');
+    const track = document.querySelector('.scroll-track');
+    const canvas = document.getElementById('cinema');
     const ctx = canvas.getContext('2d');
-    let mode = 'wet';
-    let drawing = false;
-    let last = null;
-    let dist = 0;
+    const heroOverlay = document.getElementById('heroOverlay');
+    const readout = document.getElementById('readout');
+    const unitLabel = document.getElementById('unitLabel');
+    const unitDot = document.getElementById('unitDot');
+    const cueZh = document.getElementById('cueZh');
+    const cueEn = document.getElementById('cueEn');
+    const progressFill = document.getElementById('progressFill');
+    const loader = document.getElementById('loader');
+    const fitBtn = document.getElementById('fitBtn');
+    const playBtn = document.getElementById('playBtn');
+    const rail = document.getElementById('chapterRail');
+    const chapterGrid = document.getElementById('chapterGrid');
 
-    function resetPaper() {
-      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, '#efe1c6');
-      grad.addColorStop(0.5, '#f6ecda');
-      grad.addColorStop(1, '#e8d4b4');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = 'rgba(122, 94, 63, 0.14)';
-      ctx.lineWidth = 1;
-      for (let y = 18; y < canvas.height; y += 22) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-      ctx.fillStyle = 'rgba(77, 54, 36, 0.38)';
-      ctx.font = '14px Georgia, serif';
-      ctx.fillText('Drag here to paint with Tink’s three-layer nib (fringe · split hairs · loaded core)', 22, 34);
+    let manifest = [];
+    let images = [];
+    let loadedCount = 0;
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let fitMode = 'cover'; // 'cover' or 'contain'
+    let autoPlaying = false;
+    let lastUnit = '';
+    let lastCueText = '';
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function drawImageFitted(img, alpha = 1) {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const scale = fitMode === 'cover' ? Math.max(vw / iw, vh / ih) : Math.min(vw / iw, vh / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (vw - dw) * 0.5;
+      const dy = (vh - dh) * 0.5;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.globalAlpha = 1;
     }
 
-    function paintSegment(a, b) {
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len, ny = dx / len;
-      const steps = Math.max(2, Math.ceil(len / 2));
-      const baseRGB = mode === 'vermilion' ? [168, 36, 36] : [26, 21, 19];
-      const dry = mode === 'dry';
+    function updateProgressFromScroll() {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const raw = window.scrollY / maxScroll;
+      targetProgress = Math.max(0, Math.min(1, raw));
+    }
 
-      for (let i = 0; i <= steps; i++) {
-        const u = i / steps;
-        const x = a.x + dx * u;
-        const y = a.y + dy * u;
-        dist += len / steps;
-        const load = 0.78 + 0.28 * Math.sin(dist * 0.045) - 0.18 * Math.cos(dist * 0.11);
-        const w = (dry ? 18 : 14) * load;
+    function scrollToProgress(p) {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: maxScroll * Math.max(0, Math.min(1, p)), behavior: 'smooth' });
+    }
 
-        // Layer 1: Pale capillary fringe
-        ctx.fillStyle = `rgba(${baseRGB.join(',')}, ${dry ? 0.06 : 0.10})`;
-        ctx.beginPath();
-        ctx.ellipse(x, y, w * 1.15, w * 0.72, Math.atan2(dy, dx), 0, Math.PI * 2);
-        ctx.fill();
+    function scrollToUnit(unitKey) {
+      if (!manifest.length) return;
+      const idx = manifest.findIndex(m => m.unit === unitKey);
+      if (idx >= 0) {
+        autoPlaying = false;
+        playBtn.classList.remove('active');
+        playBtn.textContent = '▶ Auto-Play';
+        scrollToProgress(idx / (manifest.length - 1));
+      }
+    }
 
-        if (dry) {
-          // Flying-white split bristles
-          ctx.fillStyle = `rgba(${baseRGB.join(',')}, ${0.58 + 0.22 * Math.sin(dist * 0.09)})`;
-          ctx.beginPath();
-          ctx.arc(x + nx * w * 0.34, y + ny * w * 0.34, w * 0.20, 0, Math.PI * 2);
-          ctx.arc(x - nx * w * 0.22, y - ny * w * 0.22, w * 0.24, 0, Math.PI * 2);
-          ctx.fill();
+    function buildNavigation() {
+      Object.entries(CHAPTERS).forEach(([key, meta]) => {
+        const btn = document.createElement('button');
+        btn.dataset.unit = key;
+        btn.dataset.label = `${key} · ${meta.title}`;
+        btn.title = `${key} · ${meta.title}`;
+        btn.addEventListener('click', () => scrollToUnit(key));
+        rail.appendChild(btn);
+
+        const card = document.createElement('div');
+        card.className = 'chap-card';
+        card.innerHTML = `
+          <img src="${meta.poster}" alt="${meta.title}" loading="lazy" />
+          <div class="chap-card-body">
+            <small>${key}</small>
+            <strong>${meta.title}</strong>
+            <span>Source frames ${meta.start}–${meta.end - 1}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => scrollToUnit(key));
+        chapterGrid.appendChild(card);
+      });
+    }
+
+    function findCue(frameNum) {
+      for (const cue of CUES) {
+        if (frameNum >= cue[0] && frameNum < cue[1]) return cue;
+      }
+      return null;
+    }
+
+    function findNearestLoaded(idx) {
+      for (let d = 0; d < images.length; d++) {
+        if (idx - d >= 0 && images[idx - d]?.complete && images[idx - d]?.naturalWidth) return images[idx - d];
+        if (idx + d < images.length && images[idx + d]?.complete && images[idx + d]?.naturalWidth) return images[idx + d];
+      }
+      return null;
+    }
+
+    function tick() {
+      if (autoPlaying) {
+        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        if (window.scrollY >= maxScroll - 2) {
+          autoPlaying = false;
+          playBtn.classList.remove('active');
+          playBtn.textContent = '▶ Auto-Play';
         } else {
-          // Layer 2: Split hairs
-          ctx.fillStyle = `rgba(${baseRGB.join(',')}, 0.42)`;
-          ctx.beginPath();
-          ctx.arc(x + nx * w * 0.62, y + ny * w * 0.62, Math.max(1, w * 0.11), 0, Math.PI * 2);
-          ctx.fill();
-          // Layer 3: Loaded core
-          const alpha = 0.74 + 0.24 * Math.sin(dist * 0.03);
-          ctx.fillStyle = `rgba(${baseRGB.join(',')}, ${alpha})`;
-          ctx.beginPath();
-          ctx.ellipse(x, y, w * 0.62, w * 0.44, Math.atan2(dy, dx), 0, Math.PI * 2);
-          ctx.fill();
+          window.scrollBy(0, Math.max(2.2, window.innerHeight * 0.008));
         }
       }
+
+      smoothProgress += (targetProgress - smoothProgress) * 0.14;
+      if (Math.abs(targetProgress - smoothProgress) < 0.0001) smoothProgress = targetProgress;
+
+      // Clear background gently (warm ink paper for light scenes or dark matte)
+      ctx.fillStyle = '#0d0c0f';
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+      if (manifest.length) {
+        const fIdx = smoothProgress * (manifest.length - 1);
+        const i0 = Math.floor(fIdx);
+        const i1 = Math.min(manifest.length - 1, i0 + 1);
+        const frac = fIdx - i0;
+
+        const img0 = findNearestLoaded(i0);
+        const img1 = images[i1]?.complete && images[i1]?.naturalWidth ? images[i1] : img0;
+        drawImageFitted(img0, 1);
+        if (img1 && img1 !== img0 && frac > 0.02) {
+          drawImageFitted(img1, frac);
+        }
+
+        const item = manifest[Math.round(fIdx)];
+        const unitMeta = CHAPTERS[item.unit];
+        if (item.unit !== lastUnit) {
+          lastUnit = item.unit;
+          unitLabel.textContent = `${item.unit} · ${unitMeta.title.toUpperCase()}`;
+          unitDot.style.background = unitMeta.color;
+          rail.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.unit === item.unit));
+        }
+
+        readout.textContent = `f ${item.frame} / 3442 · ${item.unit}`;
+        progressFill.style.width = `${(smoothProgress * 100).toFixed(2)}%`;
+
+        // Hide hero intro gracefully right after the first scroll
+        const heroOpacity = Math.max(0, 1 - smoothProgress * 22);
+        heroOverlay.style.opacity = heroOpacity.toFixed(3);
+
+        // Update scroll-synced bilingual dialogue
+        const cue = findCue(item.frame);
+        const cueKey = cue ? cue[2] : '';
+        if (cueKey !== lastCueText) {
+          lastCueText = cueKey;
+          if (cue && item.unit !== 'U13') {
+            cueZh.textContent = cue[2];
+            cueEn.textContent = cue[3];
+            cueZh.style.opacity = '1';
+            cueEn.style.opacity = '1';
+          } else {
+            cueZh.style.opacity = '0';
+            cueEn.style.opacity = '0';
+          }
+        }
+        document.getElementById('captionBox').style.opacity = item.unit === 'U13' ? '0' : '1';
+      }
+
+      requestAnimationFrame(tick);
     }
 
-    function pt(e) {
-      const r = canvas.getBoundingClientRect();
-      return {
-        x: (e.clientX - r.left) * (canvas.width / r.width),
-        y: (e.clientY - r.top) * (canvas.height / r.height),
-      };
-    }
-
-    canvas.addEventListener('pointerdown', e => {
-      drawing = true;
-      last = pt(e);
-      canvas.setPointerCapture(e.pointerId);
+    fitBtn.addEventListener('click', () => {
+      fitMode = fitMode === 'cover' ? 'contain' : 'cover';
+      fitBtn.textContent = fitMode === 'cover' ? 'Fit: Fill' : 'Fit: Cinema';
     });
-    canvas.addEventListener('pointermove', e => {
-      if (!drawing) return;
-      const cur = pt(e);
-      paintSegment(last, cur);
-      last = cur;
-    });
-    canvas.addEventListener('pointerup', () => { drawing = false; last = null; });
-    canvas.addEventListener('pointercancel', () => { drawing = false; last = null; });
 
-    const modeBtns = { wet: modeWet, dry: modeDry, vermilion: modeVermilion };
-    Object.entries(modeBtns).forEach(([k, el]) => {
-      el.addEventListener('click', () => {
-        mode = k;
-        Object.values(modeBtns).forEach(b => b.classList.remove('active'));
-        el.classList.add('active');
+    playBtn.addEventListener('click', () => {
+      autoPlaying = !autoPlaying;
+      playBtn.classList.toggle('active', autoPlaying);
+      playBtn.textContent = autoPlaying ? '❚❚ Pause' : '▶ Auto-Play';
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+        e.preventDefault();
+        playBtn.click();
+      }
+    });
+
+    window.addEventListener('scroll', updateProgressFromScroll, { passive: true });
+    buildNavigation();
+
+    // Load manifest & stream-preload all 86 exact XCM Ink V2 WebP frames
+    fetch('xcm/manifest.json')
+      .then(r => r.json())
+      .then(data => {
+        manifest = data;
+        images = new Array(manifest.length);
+        // Load keyframe 0 & every 6th frame first for near-instant scrubbing, then fill gaps
+        const order = [];
+        for (let i = 0; i < manifest.length; i += 6) order.push(i);
+        for (let i = 0; i < manifest.length; i++) if (i % 6 !== 0) order.push(i);
+
+        order.forEach(idx => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = manifest[idx].file;
+          img.onload = img.onerror = () => {
+            loadedCount++;
+            loader.textContent = `Loading ink frames ${loadedCount} / ${manifest.length}…`;
+            if (loadedCount >= manifest.length) {
+              loader.textContent = 'All 86 frames ready';
+              setTimeout(() => loader.classList.add('done'), 900);
+            }
+          };
+          images[idx] = img;
+        });
+
+        updateProgressFromScroll();
+        requestAnimationFrame(tick);
       });
-    });
-    document.getElementById('clearCanvas').addEventListener('click', resetPaper);
-
-    // Draw a subtle sample curve on load so the lab looks alive immediately
-    resetPaper();
-    let prev = { x: 120, y: 145 };
-    for (let i = 1; i <= 80; i++) {
-      const t = i / 80;
-      const cur = {
-        x: 120 + t * 840,
-        y: 125 + Math.sin(t * Math.PI * 2.2) * 34 - t * 14,
-      };
-      paintSegment(prev, cur);
-      prev = cur;
-    }
   </script>
 </body>
 </html>

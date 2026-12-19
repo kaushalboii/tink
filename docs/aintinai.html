@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ஐந்திணை · Aintinai — Tink v1</title>
+  <meta name="description" content="A 45-second procedural ink-wash short film of Tamil Nadu's five classical Sangam landscapes, painted and synthesized in pure Python." />
+  <meta property="og:title" content="ஐந்திணை · Aintinai — Tink v1" />
+  <meta property="og:description" content="Five Sangam landscapes — Neydal, Kurinji, Marudam, Mullai, Palai — rendered in Python with an oblique nib engine and synthesized Carnatic score." />
+  <meta property="og:image" content="media/neydal.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Tamil:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #14100d;
+      --surface: #1d1713;
+      --surface-2: #261e18;
+      --paper: #f6ecda;
+      --muted: #b7a78e;
+      --line: rgba(246, 236, 218, 0.14);
+      --vermilion: #c83e2b;
+      --kurinji: #715ec4;
+      --marudam: #5c8f56;
+      --mullai: #277980;
+      --palai: #d49343;
+      --gold: #e4b457;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(200, 62, 43, 0.10), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(39, 121, 128, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--paper);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ta { font-family: 'Noto Serif Tamil', 'Tamil Sangam MN', 'Tamil MN', serif; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .seal {
+      width: 38px;
+      height: 38px;
+      background: var(--vermilion);
+      border: 1px solid rgba(255, 240, 220, 0.5);
+      outline: 2px solid var(--vermilion);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      color: var(--paper);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-title strong {
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+    .brand-title span {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--paper); text-decoration: none; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+    .hero-meta {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+
+    .cinema {
+      background: #0b0807;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    .cinema video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1920 / 810;
+      background: #0b0807;
+    }
+
+    .chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chapter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chap {
+      appearance: none;
+      background: var(--surface-2);
+      color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .chap:hover {
+      border-color: rgba(246, 236, 218, 0.42);
+      transform: translateY(-1px);
+    }
+    .chap.active {
+      background: rgba(246, 236, 218, 0.14);
+      border-color: var(--dot, var(--gold));
+    }
+    .chap .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot, var(--gold));
+      flex-shrink: 0;
+    }
+    .chap time { color: var(--muted); font-size: 11px; }
+
+    .downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .downloads a {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .downloads a:hover {
+      color: var(--paper);
+      border-color: var(--gold);
+      text-decoration: none;
+    }
+
+    section {
+      margin-top: 72px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent, var(--gold));
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1280 / 540;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+    .badge i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent, var(--gold));
+      display: inline-block;
+    }
+    .card-ta {
+      font-size: 18px;
+      color: var(--paper);
+      margin-top: 2px;
+    }
+    .quote {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .detail {
+      font-size: 12.5px;
+      color: rgba(246, 236, 218, 0.65);
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Interactive Brush Lab */
+    .lab {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .lab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .lab-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      background: var(--surface-2);
+      color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+    #nibCanvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+      border-radius: 8px;
+      cursor: crosshair;
+      touch-action: none;
+      background: #f5ebda;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    /* Pipeline cards */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .pipe-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .pipe-step .num {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pipe-step h3 {
+      margin: 6px 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .pipe-step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    pre.code {
+      background: #0e0b09;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #f0dfbe;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .quote-end {
+      color: var(--paper);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="seal ta" aria-hidden="true">ஐ</div>
+      <div class="brand-title">
+        <strong>Tink · Aintinai</strong>
+        <span>Five Sangam Landscapes · v1</span>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">XCM Scroll</a>
+      <a href="#screening">Film</a>
+      <a href="#landscapes">Landscapes</a>
+      <a href="#brush-lab">Nib Lab</a>
+      <a href="#pipeline">Engine</a>
+      <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Procedural Ink-Wash Short Film · Tamil Nadu</div>
+      <h1 class="ta">ஐந்திணை</h1>
+      <p class="hero-sub serif">AINTINAI — The Five Sangam Landscapes</p>
+      <div class="hero-meta">
+        <span>1920 × 810 · 30 fps · 45.0 s</span>
+        <span>2× supersampled CPU raster</span>
+        <span>Synthesized 48 kHz Carnatic score &amp; nature foley</span>
+        <span>Built from scratch in Python</span>
+      </div>
+    </div>
+
+    <div id="screening" class="cinema">
+      <video id="film" controls playsinline preload="metadata" poster="media/neydal.webp">
+        <source src="media/Tink-Aintinai-V1.mp4" type="video/mp4" />
+        <track kind="subtitles" srclang="ta" label="தமிழ் (Tamil)" src="media/Tink-Aintinai-V1.ta.vtt" />
+        <track kind="subtitles" srclang="en" label="English" src="media/Tink-Aintinai-V1.en.vtt" />
+      </video>
+      <div class="chapters">
+        <div class="chapter-list" id="chapterButtons">
+          <button class="chap active" data-t="0" style="--dot:#e4b457"><span class="dot"></span>Opening <time>0:00</time></button>
+          <button class="chap" data-t="5" style="--dot:#c83e2b"><span class="dot"></span>Neydal <time>0:05</time></button>
+          <button class="chap" data-t="12" style="--dot:#715ec4"><span class="dot"></span>Kurinji <time>0:12</time></button>
+          <button class="chap" data-t="19" style="--dot:#5c8f56"><span class="dot"></span>Marudam <time>0:19</time></button>
+          <button class="chap" data-t="26" style="--dot:#277980"><span class="dot"></span>Mullai <time>0:26</time></button>
+          <button class="chap" data-t="33" style="--dot:#d49343"><span class="dot"></span>Palai <time>0:33</time></button>
+          <button class="chap" data-t="40" style="--dot:#f6ecda"><span class="dot"></span>Closing <time>0:40</time></button>
+        </div>
+        <div class="downloads">
+          <a href="media/Tink-Aintinai-V1.mp4" download>Download MP4</a>
+          <a href="media/Tink-Aintinai-V1.ta.vtt" download>Tamil VTT</a>
+          <a href="media/Tink-Aintinai-V1.en.vtt" download>English VTT</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="landscapes">
+      <div class="section-head">
+        <h2>The Five Classical <span class="serif">Tinai</span> Worlds</h2>
+        <p>Click any landscape frame to jump the film straight to that chapter.</p>
+      </div>
+      <div class="grid">
+        <article class="card" style="--accent:#c83e2b" data-seek="5">
+          <img src="media/neydal.webp" alt="Neydal coast: vermilion sun setting behind a Tamil catamaran" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge"><i></i>Neydal · Coast</span>
+              <span class="quote">0:05 – 0:12</span>
+            </div>
+            <div class="card-ta ta">நெய்தல்</div>
+            <p class="quote serif">“The shore keeps its watch as the vermilion sun folds into the sea.”</p>
+            <div class="detail">Visuals: Kattumaram silhouette, lateen sail, lighthouse cape, palmyra fronds · Sound: Ocean surf, Karaharapriya-mood kuzhal &amp; veena.</div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#715ec4" data-seek="12">
+          <img src="media/kurinji.webp" alt="Kurinji hills: misty Western Ghats waterfall and violet neelakurinji flowers" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge"><i></i>Kurinji · Hills</span>
+              <span class="quote">0:12 – 0:19</span>
+            </div>
+            <div class="card-ta ta">குறிஞ்சி</div>
+            <p class="quote serif">“High in the Western Ghats, blue kurinji blooms once in twelve rains.”</p>
+            <div class="detail">Visuals: Parallax mist ranges, animated cascade, blooming Neelakurinji clusters · Sound: Mohanam pentatonic flute, chimes &amp; hill breeze.</div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#5c8f56" data-seek="19">
+          <img src="media/marudam.webp" alt="Marudam plains: golden dawn lotus pond, cranes, paddy terraces and temple gopuram" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge"><i></i>Marudam · Plains</span>
+              <span class="quote">0:19 – 0:26</span>
+            </div>
+            <div class="card-ta ta">மருதம்</div>
+            <p class="quote serif">“At dawn across the rice plains, a lone crane wakes the lotus pond.”</p>
+            <div class="detail">Visuals: Terraced paddy curves, distant Chola gopuram, blooming lotuses, wading &amp; flying cranes · Sound: Mridangam pulse, dawn kuzhal &amp; veena.</div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#277980" data-seek="26">
+          <img src="media/mullai.webp" alt="Mullai forest: monsoon thunderclouds, forked lightning, rain and dancing peacocks" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge"><i></i>Mullai · Forest</span>
+              <span class="quote">0:26 – 0:33</span>
+            </div>
+            <div class="card-ta ta">முல்லை</div>
+            <p class="quote serif">“Monsoon clouds gather dark, and the peacock opens its storm of eyes.”</p>
+            <div class="detail">Visuals: Slanting rain, forked lightning flashes, iridescent peacock thogai fans · Sound: Rain, thunder rolls, peacock cry &amp; nadaswaram.</div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#d49343" data-seek="33">
+          <img src="media/palai.webp" alt="Palai arid landscape: ochre haze, gnarled thorn tree, cracked earth and sweeping wind" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge"><i></i>Palai · Arid</span>
+              <span class="quote">0:33 – 0:40</span>
+            </div>
+            <div class="card-ta ta">பாலை</div>
+            <p class="quote serif">“Noon wind sweeps the ochre ridge, dry brush leaving only light and dust.”</p>
+            <div class="detail">Visuals: Flying-white dry brush strata, gnarled acacia, sandstone crag, circling kites · Sound: Parched sweeping wind &amp; low bent veena.</div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#e4b457" data-seek="0">
+          <img src="media/opening.webp" alt="Opening title: palm-leaf folio with animated sikku kolam and brass lamps" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge"><i></i>Folio · Opening</span>
+              <span class="quote">0:00 – 0:05</span>
+            </div>
+            <div class="card-ta ta">ஐந்திணை</div>
+            <p class="quote serif">“Animated pulli-kolam loops flanked by brass kutthu vilakku lamps.”</p>
+            <div class="detail">Visuals: Warm olai chuvadi paper rules, progressive kolam weave, vermilion seal · Sound: Tanpura Sa–Pa–Sa drone &amp; bronze temple bell.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="brush-lab">
+      <div class="section-head">
+        <h2>Interactive Oblique Nib Lab</h2>
+        <p>Drag across the palm-leaf sheet to preview Tink's 3-layer stroke model: fringe, split hairs, and loaded core.</p>
+      </div>
+      <div class="lab">
+        <div class="lab-bar">
+          <div class="lab-controls">
+            <button class="btn active" id="modeWet">Wet Ink Nib</button>
+            <button class="btn" id="modeDry">Palai Dry Brush</button>
+            <button class="btn" id="modeVermilion">Kumkum Pigment</button>
+          </div>
+          <button class="btn" id="clearCanvas">Clear Sheet</button>
+        </div>
+        <canvas id="nibCanvas" width="1100" height="220"></canvas>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="section-head">
+        <h2>How Tink Works</h2>
+        <p>Inspired by XCM Ink's deterministic, content-addressed CPU pipeline.</p>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="num">01 · Timeline</div>
+          <h3>Seekable Integer Clock</h3>
+          <p>Seven units (<code>U01–U07</code>, 1,350 frames @ 30 fps) animate strictly against frame index <code>n</code> and fixed seeds so any frame renders identically from a cold start.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="num">02 · Brush Engine</div>
+          <h3>Qt Canvas + 3-Layer Nib</h3>
+          <p>Headless PySide6 <code>QPainter</code> draws at <code>2560×1080</code> (2× supersampled) with arc-length nib ribbons: pale fringe, split hairs, and wet-to-dry core.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="num">03 · Paper Finish</div>
+          <h3>Stationary Olai Texture</h3>
+          <p>A cached multi-scale cotton &amp; horizontal palm-leaf field warps strokes slightly via <code>cv.remap</code> and adds tiled capillary blur before adding warm grain.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="num">04 · Sound &amp; Reels</div>
+          <h3>Synthesized Carnatic Score</h3>
+          <p>Pure NumPy/SciPy synthesizes tanpura, veena (with <em>gamaka</em> glides), kuzhal, nadaswaram, mridangam, temple bells, surf, rain, thunder, wind, and peacock cries at 48 kHz.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 34px 0 10px; font-size: 16px; color: var(--muted); font-weight: 500;">Build locally from scratch</h3>
+      <pre class="code">git clone https://github.com/kaushalboii/tink.git
+cd tink
+uv sync
+uv run tink doctor
+uv run pytest -q
+uv run tink build --resume</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span class="ta quote-end">யாதும் ஊரே யாவரும் கேளிர்</span>
+      &nbsp;·&nbsp; <em>“Every town is ours; all people are kin.”</em> — Purananuru 192
+    </div>
+    <div>
+      MIT License · <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">github.com/kaushalboii/tink</a>
+    </div>
+  </footer>
+
+  <script>
+    const video = document.getElementById('film');
+    const buttons = Array.from(document.querySelectorAll('.chap'));
+    const starts = buttons.map(b => Number(b.dataset.t));
+
+    function seekTo(sec, autoplay = true) {
+      video.currentTime = sec;
+      if (autoplay) video.play().catch(() => {});
+      video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => seekTo(Number(btn.dataset.t), true));
+    });
+    document.querySelectorAll('[data-seek]').forEach(card => {
+      card.addEventListener('click', () => seekTo(Number(card.dataset.seek), true));
+    });
+
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime;
+      let idx = 0;
+      for (let i = 0; i < starts.length; i++) {
+        if (t >= starts[i]) idx = i;
+      }
+      buttons.forEach((b, i) => b.classList.toggle('active', i === idx));
+    });
+
+    // Interactive Oblique Nib Lab
+    const canvas = document.getElementById('nibCanvas');
+    const ctx = canvas.getContext('2d');
+    let mode = 'wet';
+    let drawing = false;
+    let last = null;
+    let dist = 0;
+
+    function resetPaper() {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#efe1c6');
+      grad.addColorStop(0.5, '#f6ecda');
+      grad.addColorStop(1, '#e8d4b4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(122, 94, 63, 0.14)';
+      ctx.lineWidth = 1;
+      for (let y = 18; y < canvas.height; y += 22) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(77, 54, 36, 0.38)';
+      ctx.font = '14px Georgia, serif';
+      ctx.fillText('Drag here to paint with Tink’s three-layer nib (fringe · split hairs · loaded core)', 22, 34);
+    }
+
+    function paintSegment(a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const steps = Math.max(2, Math.ceil(len / 2));
+      const baseRGB = mode === 'vermilion' ? [168, 36, 36] : [26, 21, 19];
+      const dry = mode === 'dry';
+
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const x = a.x + dx * u;
+        const y = a.y + dy * u;
+        dist += len / steps;
+        const load = 0.78 + 0.28 * Math.sin(dist * 0.045) - 0.18 * Math.cos(dist * 0.11);
+        const w = (dry ? 18 : 14) * load;
+
+        // Layer 1: Pale capillary fringe
+        ctx.fillStyle = `rgba(${baseRGB.join(',')}, ${dry ? 0.06 : 0.10})`;
+        ctx.beginPath();
+        ctx.ellipse(x, y, w * 1.15, w * 0.72, Math.atan2(dy, dx), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (dry) {
+          // Flying-white split bristles
+          ctx.fillStyle = `rgba(${baseRGB.join(',')}, ${0.58 + 0.22 * Math.sin(dist * 0.09)})`;
+          ctx.beginPath();
+          ctx.arc(x + nx * w * 0.34, y + ny * w * 0.34, w * 0.20, 0, Math.PI * 2);
+          ctx.arc(x - nx * w * 0.22, y - ny * w * 0.22, w * 0.24, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Layer 2: Split hairs
+          ctx.fillStyle = `rgba(${baseRGB.join(',')}, 0.42)`;
+          ctx.beginPath();
+          ctx.arc(x + nx * w * 0.62, y + ny * w * 0.62, Math.max(1, w * 0.11), 0, Math.PI * 2);
+          ctx.fill();
+          // Layer 3: Loaded core
+          const alpha = 0.74 + 0.24 * Math.sin(dist * 0.03);
+          ctx.fillStyle = `rgba(${baseRGB.join(',')}, ${alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(x, y, w * 0.62, w * 0.44, Math.atan2(dy, dx), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function pt(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (canvas.width / r.width),
+        y: (e.clientY - r.top) * (canvas.height / r.height),
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      drawing = true;
+      last = pt(e);
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const cur = pt(e);
+      paintSegment(last, cur);
+      last = cur;
+    });
+    canvas.addEventListener('pointerup', () => { drawing = false; last = null; });
+    canvas.addEventListener('pointercancel', () => { drawing = false; last = null; });
+
+    const modeBtns = { wet: modeWet, dry: modeDry, vermilion: modeVermilion };
+    Object.entries(modeBtns).forEach(([k, el]) => {
+      el.addEventListener('click', () => {
+        mode = k;
+        Object.values(modeBtns).forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+      });
+    });
+    document.getElementById('clearCanvas').addEventListener('click', resetPaper);
+
+    // Draw a subtle sample curve on load so the lab looks alive immediately
+    resetPaper();
+    let prev = { x: 120, y: 145 };
+    for (let i = 1; i <= 80; i++) {
+      const t = i / 80;
+      const cur = {
+        x: 120 + t * 840,
+        y: 125 + Math.sin(t * Math.PI * 2.2) * 34 - t * 14,
+      };
+      paintSegment(prev, cur);
+      prev = cur;
+    }
+  </script>
+</body>
+</html>

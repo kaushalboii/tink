@@ -2,7 +2,7 @@
 
 A 45-second procedural ink-wash short film celebrating Tamil Nadu's five classical Sangam landscapes (**Aintinai**), built from scratch in pure Python using a deterministic CPU nib renderer, stationary palm-leaf paper texture, bilingual Tamil/English captions, and a synthesized Carnatic/nature soundtrack.
 
-**[Watch on GitHub Pages](https://kaushalboii.github.io/tink/) · [Build from source](#build-from-source) · [Architecture](#how-it-works)**
+**[Scroll-Driven XCM Ink V2 Experience](https://kaushalboii.github.io/tink/) · [Watch Aintinai v1 Film](https://kaushalboii.github.io/tink/aintinai.html) · [Build from source](#build-from-source) · [Architecture](#how-it-works)**
 
 ![Neydal — Coromandel coast at dusk](docs/media/neydal.webp)
 
