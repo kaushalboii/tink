@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>XCM Ink V2 — 3D Scroll Cinema</title>
-  <meta name="description" content="A minimalist 3D scroll-driven ink-wash video experience with depth parallax and word-by-word comic cloud storytelling." />
-  <meta property="og:title" content="XCM Ink V2 — 3D Scroll Cinema" />
-  <meta property="og:description" content="Scroll to move smoothly through all 13 procedural ink-wash scenes in a floating 3D cinema viewport." />
+  <title>Nian &amp; Sha (年与煞) — 3D Ink Scroll Cinema</title>
+  <meta name="description" content="A 3D scroll-driven ink-wash retelling of Nian & Sha — 13 continuous 30 fps scenes, synthesized orchestra, and scroll-tied comic clouds, built on XCM Ink V2." />
+  <meta property="og:title" content="Nian & Sha (年与煞) — 3D Ink Scroll Cinema" />
+  <meta property="og:description" content="Scroll through the story of Nian & Sha across 13 procedural ink-wash scenes in a floating 3D cinema viewport." />
   <meta property="og:image" content="og-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="og-preview.jpg" />
@@ -360,17 +360,94 @@
       background: linear-gradient(90deg, #c9332b, #e6b85c, #8c52c9, #6ad0da);
     }
 
-    /* Minimal closing credits band right below scroll track */
+    /* Premium editorial Reference & Credits Colophon below scroll track */
     footer {
       position: relative;
       z-index: 30;
-      background: #060508;
-      border-top: 1px solid rgba(253, 248, 238, 0.1);
-      padding: 46px 24px 62px;
-      text-align: center;
-      font-size: 12.5px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 51, 43, 0.08), transparent 55%),
+        #060508;
+      border-top: 1px solid rgba(253, 248, 238, 0.12);
+      padding: 72px 24px 68px;
       color: var(--muted);
-      line-height: 1.8;
+    }
+    .colophon {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .colophon-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+    .colophon-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .colophon-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-weight: 500;
+      color: var(--paper);
+      letter-spacing: 0.04em;
+    }
+    .colophon-sub {
+      margin: 8px auto 0;
+      max-width: 600px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(253, 248, 238, 0.65);
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .ref-card {
+      background: rgba(253, 248, 238, 0.03);
+      border: 1px solid rgba(253, 248, 238, 0.11);
+      border-radius: 14px;
+      padding: 20px 22px;
+      line-height: 1.65;
+    }
+    .ref-card small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .ref-card strong {
+      display: block;
+      color: var(--paper);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .ref-card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: rgba(253, 248, 238, 0.66);
+    }
+    .ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+    .colophon-base {
+      padding-top: 22px;
+      border-top: 1px solid rgba(253, 248, 238, 0.09);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(253, 248, 238, 0.48);
     }
     footer a {
       color: var(--gold);
@@ -394,8 +471,8 @@
 </head>
 <body>
   <a class="mark" href="#top" aria-label="Scroll to start">
-    <div class="seal zh" aria-hidden="true">墨</div>
-    <span>XCM Ink</span>
+    <div class="seal zh" aria-hidden="true">年</div>
+    <span>Nian &amp; Sha</span>
   </a>
 
   <div class="corner-actions">
@@ -445,14 +522,51 @@
   </main>
 
   <footer>
-    <div>
-      Unofficial 3D scroll visualization of <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">XCM Ink</a> (MIT) ·
-      Original film &amp; characters © Fantawild Animation (no affiliation or endorsement).
-    </div>
-    <div>
-      <a href="aintinai.html">Tink v1: Aintinai (Tamil Sangam film)</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/kaushalboii/tink" target="_blank" rel="noopener">GitHub</a>
+    <div class="colophon">
+      <div class="colophon-head">
+        <div class="colophon-eyebrow">References &amp; Provenance</div>
+        <h2 class="colophon-title">Nian &amp; Sha &nbsp;<span class="zh">年与煞</span></h2>
+        <p class="colophon-sub">
+          An interactive 3D scroll cinema experience presenting all 13 procedural ink-wash scenes (3,342 continuous frames + 1,114-note synthesized orchestra) with full attribution to the original open-source study and film.
+        </p>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <small>01 · Source Engine &amp; Reference</small>
+          <strong>XCM Ink V2 by earthwalker17</strong>
+          <p>Headless PySide6 CPU canvas, oblique nib brush model, procedural calligraphy, shot choreography, and NumPy/SciPy orchestral synthesis (MIT software license).</p>
+          <div class="ref-links">
+            <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">github.com/earthwalker17/xcm-ink →</a>
+            <a href="https://youtu.be/H33EuMPOm30" target="_blank" rel="noopener">Watch V2 on YouTube →</a>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <small>02 · Underlying Story &amp; IP</small>
+          <strong>Boonie Bears: The Hidden Protector</strong>
+          <p>《熊出没·年年有熊》— Original film, characters, and story belong to Fantawild Animation. This site is an unofficial study visualization with no affiliation, sponsorship, or endorsement.</p>
+          <div class="ref-links">
+            <a href="https://www.bilibili.com/video/BV1Y3PXz8EB2/" target="_blank" rel="noopener">Official Short Clip →</a>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <small>03 · This Presentation &amp; Companion</small>
+          <strong>3D Scroll Cinema · Branch <code>story/nian-and-sha</code></strong>
+          <p>Scroll-driven 3D CSS perspective viewport, scroll-tied word-by-word comic thought clouds, audio sync engine, plus our original Tamil Sangam film companion.</p>
+          <div class="ref-links">
+            <a href="aintinai.html">ஐந்திணை · Aintinai →</a>
+            <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha" target="_blank" rel="noopener">Source Branch →</a>
+            <a href="https://github.com/kaushalboii/tink/releases" target="_blank" rel="noopener">Releases →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="colophon-base">
+        <span>Software &amp; web presentation: MIT License</span>
+        <span>Built with Python · PySide6 · OpenCV · NumPy · SciPy · FFmpeg</span>
+      </div>
     </div>
   </footer>
 

@@ -1,7 +1,7 @@
 {
-  "name": "XCM Ink V2 — 3D Scroll Cinema",
-  "short_name": "XCM Ink",
-  "description": "Minimal 3D scroll-driven ink-wash video experience with scroll-tied comic clouds and synthesized orchestra.",
+  "name": "Nian & Sha (年与煞) — 3D Ink Scroll Cinema",
+  "short_name": "Nian & Sha",
+  "description": "A 3D scroll-driven ink-wash retelling of Nian & Sha with scroll-tied comic clouds and synthesized orchestral music, built on XCM Ink V2.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#070609",
