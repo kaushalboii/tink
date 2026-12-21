@@ -1,120 +1,140 @@
-# Dhanushkodi 1964 · தனுஷ்கோடி — The Last Train to the Sea
+# Kanchipuram · காஞ்சிபுரம் — One Gold Thread
 
 <p align="center">
-  <img src="docs/og-preview.jpg" alt="Dhanushkodi 1964 — The Last Train to the Sea (3D Ink Scroll Cinema)" width="100%" />
+  <img src="docs/og-preview.jpg" alt="Kanchipuram — One Gold Thread (3D Ink & Molten Zari Scroll Cinema)" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://kaushalboii.github.io/tink/"><strong>Live 3D Scroll Cinema</strong></a> ·
   <a href="https://kaushalboii.github.io/tink/?debug=1"><strong>Pacing Inspector</strong></a> ·
-  <a href="https://github.com/kaushalboii/tink/tree/story/dhanushkodi-1964"><strong>Branch: <code>story/dhanushkodi-1964</code></strong></a> ·
-  <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha"><strong>Previous Story: Nian &amp; Sha (v1.3.0)</strong></a> ·
+  <a href="https://github.com/kaushalboii/tink/tree/story/kanchipuram-gold-thread"><strong>Branch: <code>story/kanchipuram-gold-thread</code></strong></a> ·
+  <a href="https://github.com/kaushalboii/tink/tree/story/dhanushkodi-1964"><strong>Dhanushkodi 1964 (v2.1.0)</strong></a> ·
+  <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha"><strong>Nian &amp; Sha (v1.3.0)</strong></a> ·
   <a href="https://github.com/kaushalboii/tink/releases"><strong>Releases</strong></a>
 </p>
 
 <p align="center">
-  <img alt="Release" src="https://img.shields.io/badge/release-v2.1.0-b83228?style=flat-square" />
-  <img alt="Branch" src="https://img.shields.io/badge/branch-story%2Fdhanushkodi--1964-4e8e99?style=flat-square" />
-  <img alt="Video" src="https://img.shields.io/badge/video-1280×540%20@%2030fps-e6a146?style=flat-square" />
+  <img alt="Release" src="https://img.shields.io/badge/release-v3.0.0-c89228?style=flat-square" />
+  <img alt="Branch" src="https://img.shields.io/badge/branch-story%2Fkanchipuram--gold--thread-8c5e14?style=flat-square" />
+  <img alt="Video" src="https://img.shields.io/badge/video-1280×540%20@%2030fps-e5b64e?style=flat-square" />
+  <img alt="Audio" src="https://img.shields.io/badge/audio-48kHz%20stereo%20synth-b63b27?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-4e8a74?style=flat-square" />
 </p>
 
-A procedural ink-wash **3D scroll cinema** remembering the night of **December 22–23, 1964**, when the Rameswaram cyclone swept across the narrow Pamban–Dhanushkodi railway spit and **Passenger Train #653**.
+A procedural sumi-e &amp; **molten *zari* gold** **3D scroll cinema** celebrating **Kanchipuram handloom silk** — starting from a single mulberry cocoon and soaring calligraphy thread, passing through flying wooden shuttles, the sacred *korvai* interlock, temple-border *gopurams*, and gilded lotus *buttis*, before unfurling across wide bare rice paper in the wind.
 
-Every frame (`1,980` frames, **2× supersampled** `2560×1080` → `1280×540` @ `30 fps`, `66.0 s`) and every sound — telegraph clicks, ocean surf, rhythmic steam-train chugs, echoing minor-third whistle, howling cyclone wind, rain, lightning-locked thunder rolls, tidal wave crash, sudden hush, coastal flute lament, and closing church bell — is **generated 100% in Python** right inside this repository.
+Every frame (`1,980` frames, **2× supersampled** `2560×1080` → `1280×540` @ `30 fps`, `66.0 s`) and every sound — hardwood *thak-tak* shuttle throws panned stereo left-to-right, bamboo reed beater thuds, plucked silk strings in a **Mohanam/Hamsadhwani** pentatonic scale, metallic *zari* chimes, fluttering cloth wind, and closing woodblock seal tap — is **synthesized 100% in Python** right inside this repository.
 
 ---
 
-## All 10 Chapters (`D01`–`D10`)
+## All 10 Chapters (`K01`–`K10`)
 
 <p align="center">
-  <img src="docs/dhanushkodi/frames/D01_map_folio.webp" width="49%" alt="D01 December 22, 1964 archival sea chart" />
-  <img src="docs/dhanushkodi/frames/D02_evening_town.webp" width="49%" alt="D02 Evening port town glowing at dusk" />
-  <img src="docs/dhanushkodi/frames/D03_pamban_bridge.webp" width="49%" alt="D03 Train #653 crossing Pamban Bridge" />
-  <img src="docs/dhanushkodi/frames/D04_carriage.webp" width="49%" alt="D04 Inside Carriage No. 3 under rain and lamp light" />
-  <img src="docs/dhanushkodi/frames/D05_barometer.webp" width="49%" alt="D05 Barometer falls and red semaphore drops" />
-  <img src="docs/dhanushkodi/frames/D06_cyclone.webp" width="49%" alt="D06 Eye of the cyclone with forked lightning" />
-  <img src="docs/dhanushkodi/frames/D07_wave.webp" width="49%" alt="D07 Colossal curling wave above Train #653" />
-  <img src="docs/dhanushkodi/frames/D08_silence.webp" width="49%" alt="D08 Silence, sunbeams and sinking lantern" />
-  <img src="docs/dhanushkodi/frames/D09_dawn_ruins.webp" width="49%" alt="D09 Ghost town church arch and tracks entering the sea" />
-  <img src="docs/dhanushkodi/frames/D10_memorial.webp" width="49%" alt="D10 Closing memorial card" />
+  <img src="docs/kanchipuram/frames/K01_cocoon.webp" width="49%" alt="K01 The Cocoon — mulberry twig unspooling one gold thread" />
+  <img src="docs/kanchipuram/frames/K02_calligraphy_line.webp" width="49%" alt="K02 The Calligraphy Line — soaring zari brushstroke" />
+  <img src="docs/kanchipuram/frames/K03_warp_threads.webp" width="49%" alt="K03 Warping the Silk — vertical filaments tensioned on bare paper" />
+  <img src="docs/kanchipuram/frames/K04_flying_shuttle.webp" width="49%" alt="K04 The Flying Shuttle — wooden naada darting across warp threads" />
+  <img src="docs/kanchipuram/frames/K05_korvai.webp" width="49%" alt="K05 Korvai — two contrasting silk fields interlocked by molten gold" />
+  <img src="docs/kanchipuram/frames/K06_temple_border.webp" width="49%" alt="K06 Temple Border — serrated rekku spires and towering Kanchipuram gopuram" />
+  <img src="docs/kanchipuram/frames/K07_lotus_buttis.webp" width="49%" alt="K07 Lotus & Vine Buttis — gilded sumi-e lotuses on diagonal silk lattice" />
+  <img src="docs/kanchipuram/frames/K08_loom_rhythm.webp" width="49%" alt="K08 The Loom's Rhythm — swaying bobbins and counter-moving harnesses" />
+  <img src="docs/kanchipuram/frames/K09_unfurl.webp" width="49%" alt="K09 Unfurling in the Wind — finished Kanchipuram silk billowing across paper" />
+  <img src="docs/kanchipuram/frames/K10_finale.webp" width="49%" alt="K10 One Gold Thread — museum colophon with vermilion seal" />
 </p>
 
 | Unit | Timestamp | Chapter | Tamil | Story beat |
 | --- | --- | --- | --- | --- |
-| `D01` | 0:00 – 0:06 | **December 22, 1964** | தனுஷ்கோடி 1964 | Nautical sea chart tracing the rail spit between two seas |
-| `D02` | 0:06 – 0:13 | **The Evening Town** | மாலை நேரத் துறைமுகம் | Coral-stone station, church spire, and warm pier lamps at dusk |
-| `D03` | 0:13 – 0:21 | **The Pamban Crossing** | பாம்பன் பாலப் பயணம் | Train #653 crossing the iron girders of Pamban Bridge |
-| `D04` | 0:21 – 0:28 | **Carriage No. 3** | மூன்றாம் பெட்டியின் விளக்கு | Swaying brass kerosene lamp beside rain-flecked glass |
-| `D05` | 0:28 – 0:35 | **The Barometer Falls** | காற்றழுத்தத் தாழ்வு | Whipping coastal palms & red semaphore dropping to danger |
-| `D06` | 0:35 – 0:43 | **Eye of the Cyclone** | புயலின் நடுவே | Forked lightning & golden headlight beam cutting howling rain |
-| `D07` | 0:43 – 0:50 | **The Wall of Water** | எழுந்த கடல் சுவர் | Towering ink wave arching over the fragile locomotive |
-| `D08` | 0:50 – 0:56 | **Silence & Sea-Foam** | அமைதியும் நுரையும் | Sudden hush, sunbeams & a single lantern drifting down |
-| `D09` | 0:56 – 1:02 | **Ghost Town at Dawn** | விடியலில் எஞ்சிய நகரம் | Ruined coral-stone church arch & tracks curving into the sea |
-| `D10` | 1:02 – 1:06 | **Remembering 1964** | நினைவஞ்சலி · 1964 | Minimal coastal memorial card & closing bell |
+| `K01` | 0:00 – 0:06 | **The Cocoon** | பட்டுக் கூடு | Mulberry twig & cocoon unspooling one shimmering gold thread |
+| `K02` | 0:06 – 0:13 | **The Calligraphy Line** | ஒரு தங்கக் கோடு | The lone filament lifts into a sweeping sumi-e brushstroke |
+| `K03` | 0:13 – 0:20 | **Warping the Silk** | பாவோட்டம் | Vertical warp filaments drop tautly, combed by a bamboo reed |
+| `K04` | 0:20 – 0:28 | **The Flying Shuttle** | பறக்கும் நாடா | Wooden *naada* darts left-to-right laying molten *zari* weft |
+| `K05` | 0:28 – 0:36 | **Korvai — The Interlock** | கொர்வை இணைப்பு | Charcoal body & ivory border fuse along a burning gold seam |
+| `K06` | 0:36 – 0:44 | **Temple Border** | கோயில் கரை | Serrated *rekku* teeth rise into a Kanchipuram *gopuram* |
+| `K07` | 0:44 – 0:51 | **Lotus & Vine Buttis** | தாமரை முத்திரை | Diagonal silk lattice blooms with gilded sumi-e lotuses |
+| `K08` | 0:51 – 0:57 | **The Loom's Rhythm** | தறி ஓசை | Swaying bobbins & harnesses move in hypnotic counterpoint |
+| `K09` | 0:57 – 1:02 | **Unfurling in the Wind** | காற்றில் ஆடும் பட்டு | Finished saree billows freely across bare rice paper |
+| `K10` | 1:02 – 1:06 | **One Gold Thread** | காஞ்சிபுரம் | Quiet museum colophon & vermilion `கா` woodblock seal |
+
+---
+
+## Upgraded Cinema UI (`v3.0.0`)
+
+- **Theme-driven design system:** Per-story CSS tokens (`--accent`, `--seal`, `--bg`, `--paper`) configured straight inside `stories/*.json`. Kanchipuram pairs warm obsidian walls with **molten *zari* gold** highlights and an antique vermilion `கா` seal.
+- **Floating vertical chapter rail:** Subtle right-edge hairline ticks expand on hover with translucent chapter tooltips and smooth scroll-jump navigation.
+- **Unified glass control dock:** Minimal bottom-right toolbar with Prev/Next chapter, **Play/Pause**, **Sound (`M`)**, **Fullscreen (`F`)**, and **Back to Top**.
+- **Opening curtain cue & live HUD pill:** Quiet top-right `01 / 10 · 00:00 / 01:06` indicator, `?` keyboard shortcut popover, and subtle `Play Film · or scroll` opening cue that melts away on first scroll.
+- **Refined 3D comic thought cloud:** Word-by-word scroll-tied reveal framed with a delicate gold word-progress bar across the inner rim and chapter index badge.
+- **Interactive chapter strip gallery:** Clickable poster thumbnails in the colophon below the film jump smoothly back to any scene.
+- **Motion & loading polish:** Shimmer loading veil until video frames are ready and full `prefers-reduced-motion` support.
 
 ## Keyboard Shortcuts
 
 | Action | Shortcut | Notes |
 | --- | --- | --- |
-| **Edge-to-edge fullscreen** | **`F`** *(or double-click stage / corner icon)* | Fills `100vw × 100vh` with **zero blank black bars** while keeping scrolling, live video & comic clouds active |
-| **Exit fullscreen** | **`Esc`** *(or **`F`**)* | Returns cleanly to the floating 3D cinema card |
-| **Mute / Unmute soundscape** | **`M`** *(or speaker icon)* | Muted = pure scroll-scrubbing; unmuted = continuous synthesized soundscape |
-| **Pacing inspector** | Append **`?debug=1`** | Shows live `sec/screen`, `scroll %`, `targetTime`, `videoTime`, and active driver |
+| **Scrub film timeline** | **Scroll** | Calm spring-damped `3400vh` scroll track |
+| **Play / Pause film** | **`Space`** *(or dock button)* | Smooth continuous playback synced to the synthesized loom score |
+| **Prev / Next chapter** | **`←` / `→`** *(or **`J` / `K`**)* | Glides smoothly between `K01`–`K10` |
+| **Edge-to-edge fullscreen** | **`F`** *(or double-click stage)* | `100vw × 100vh`, **zero blank black bars**, keeping scroll & clouds active |
+| **Mute / Unmute score** | **`M`** *(or speaker icon)* | Toggles stereo 48 kHz loom & *zari* soundtrack |
+| **Jump to start / end** | **`Home` / `End`** | Smooth scroll to opening or closing colophon |
+| **Shortcut sheet** | **`?`** | Opens/closes the floating shortcut popover (`Esc` closes or exits fullscreen) |
+| **Pacing inspector** | Append **`?debug=1`** | Live `sec/screen`, `scroll %`, `targetTime`, `videoTime`, and active driver |
 
 ## Repository Structure & Story Branches
 
-This repo hosts **each story on its own clean branch & version release**, with `main` serving the latest live edition on GitHub Pages:
+Each story lives on its own preserved branch and GitHub Release, while `main` deploys the latest edition to GitHub Pages:
 
-| Branch | Release | Live Story |
+| Branch | Release | Story |
 | --- | --- | --- |
-| **`main` / `story/dhanushkodi-1964`** | **[`v2.1.0`](https://github.com/kaushalboii/tink/releases/tag/v2.1.0)** *(Latest)* | **Dhanushkodi 1964 (தனுஷ்கோடி)** — *True Sumi-e Ink-Wash Edition* |
+| **`main` / `story/kanchipuram-gold-thread`** | **[`v3.0.0`](https://github.com/kaushalboii/tink/releases/tag/v3.0.0)** *(Latest)* | **Kanchipuram (காஞ்சிபுரம்)** — *One Gold Thread (Sumi-e & Molten Zari)* |
+| **`story/dhanushkodi-1964`** | **[`v2.1.0`](https://github.com/kaushalboii/tink/releases/tag/v2.1.0)** | **Dhanushkodi 1964 (தனுஷ்கோடி)** — *The Last Train to the Sea* |
 | **`story/nian-and-sha`** | **[`v1.3.0`](https://github.com/kaushalboii/tink/releases/tag/v1.3.0)** | **Nian & Sha (年与煞)** — *3D Ink Scroll Cinema* |
 
 ```text
-dhanushkodi/
-  timeline.py              # 10 units (D01–D10), 1,980 frames @ 30 fps
-  paint.py                 # Train #653, palms, church ruin, rain, lightning, Tamil text
+kanchipuram/
+  timeline.py              # 10 units (K01–K10), 1,980 frames @ 30 fps
+  paint.py                 # Sumi-e + molten zari primitives, shuttle, gopuram, lotus, seal
   render.py                # 2× supersampled renderer using xcm.engine canvas & paper
-  music.py                 # 48 kHz synthesized train, whistle, storm, wave & flute score
-  shots/                   # All 10 procedural ink-wash scene modules
+  music.py                 # 48 kHz stereo wooden loom, bamboo reed, silk plucks & zari chimes
+  shots/                   # All 10 procedural ink-wash scene modules (K01–K10)
 stories/
-  dhanushkodi-1964.json    # Complete story config (chapters, pacing, clouds, credits)
-  nian-and-sha.json        # Previous story config
-  TEMPLATE.md              # Step-by-step guide to creating a brand-new story
+  kanchipuram-gold-thread.json  # Theme, chapters, thumbnails, pacing & references
+  dhanushkodi-1964.json         # Previous story config
+  nian-and-sha.json             # First story config
+  TEMPLATE.md                   # Guide to authoring a new story
 templates/
-  cinema.html              # Reusable 3D scroll cinema + edge-to-edge fullscreen template
+  cinema.html              # Upgraded themed 3D scroll cinema + chapter rail & dock
 scripts/
-  build_story.py           # One-command generator: story JSON → icons, OG card, HTML
+  build_story.py           # One-command builder: story JSON → icons, OG card, HTML
 xcm/                       # Upstream MIT ink canvas, nib brush & paper finish engine
 docs/
   index.html               # Live GitHub Pages 3D scroll cinema
-  favicon.svg / *.png      # Generated த vermilion seal favicons & touch icons
+  favicon.svg / *.png      # Generated கா vermilion seal favicons & touch icons
   og-preview.jpg           # Generated 1200×630 Open Graph preview card
-  dhanushkodi/
-    Dhanushkodi-1964-Flow.mp4  # 30 fps BT.709 fast-seek MP4 + 48 kHz soundscape
-    manifest.json              # Chapter poster metadata
-    frames/                    # All 10 rendered 1280×540 WebP plates
+  kanchipuram/
+    Kanchipuram-Gold-Thread-Flow.mp4  # 30 fps BT.709 fast-seek MP4 + 48 kHz soundscape
+    manifest.json                     # Chapter poster metadata
+    frames/                           # All 10 rendered 1280×540 WebP plates
 ```
 
 ## Build Locally
 
 ```sh
-git clone -b story/dhanushkodi-1964 https://github.com/kaushalboii/tink.git
+git clone -b story/kanchipuram-gold-thread https://github.com/kaushalboii/tink.git
 cd tink
 uv sync --frozen
 
-# Rebuild website HTML, த seal favicons, manifest & OG preview from story JSON:
-uv run python scripts/build_story.py --story stories/dhanushkodi-1964.json --render-assets
+# Rebuild website HTML, கா seal favicons, manifest & OG preview from story JSON:
+uv run python scripts/build_story.py --story stories/kanchipuram-gold-thread.json --render-assets
 
 # Preview locally:
 python3 -m http.server 8000 --directory docs
 ```
 
-See [stories/TEMPLATE.md](stories/TEMPLATE.md) for how to create your own story using the exact same `stories/` + `xcm/engine/` + `scripts/build_story.py` pipeline.
+See [stories/TEMPLATE.md](stories/TEMPLATE.md) for how to author a brand-new story with the exact same `stories/` + `xcm/engine/` + `scripts/build_story.py` pipeline.
 
 ## References & Provenance
 
-- **Historical Event:** [1964 Rameswaram Cyclone](https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone) (December 22–23, 1964, Pamban–Dhanushkodi Passenger #653).
-- **Procedural Ink Engine:** Built on `xcm/engine/` from [XCM Ink](https://github.com/earthwalker17/xcm-ink) by `earthwalker17` (MIT software license, see [UPSTREAM_XCM_INK_LICENSE](UPSTREAM_XCM_INK_LICENSE)).
-- **License:** [MIT License](LICENSE). All Dhanushkodi 1964 scenes, soundscape, and web presentation are original procedural creations honoring a real historical event.
+- **Heritage Craft:** [Kanchipuram Silk Sari](https://en.wikipedia.org/wiki/Kanchipuram_silk_sari) — traditional Tamil Nadu mulberry silk, silver-gilt *zari*, temple *rekku* borders, and three-shuttle *korvai* weaving.
+- **Procedural Ink Engine:** Built on `xcm/engine/` and `xcm/v2/shots/reed.py` from [XCM Ink](https://github.com/earthwalker17/xcm-ink) by `earthwalker17` (MIT license, see [UPSTREAM_XCM_INK_LICENSE](UPSTREAM_XCM_INK_LICENSE)).
+- **License:** [MIT License](LICENSE). All Kanchipuram scenes, loom & *zari* soundscape, and web presentation are original procedural works.

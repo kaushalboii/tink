@@ -1,0 +1,92 @@
+[
+  {
+    "id": "K01",
+    "title": "The Cocoon",
+    "ta": "பட்டுக் கூடு",
+    "start_frame": 0,
+    "end_frame": 180,
+    "poster_frame": 118,
+    "file": "kanchipuram/frames/K01_cocoon.webp"
+  },
+  {
+    "id": "K02",
+    "title": "The Calligraphy Line",
+    "ta": "ஒரு தங்கக் கோடு",
+    "start_frame": 180,
+    "end_frame": 390,
+    "poster_frame": 292,
+    "file": "kanchipuram/frames/K02_calligraphy_line.webp"
+  },
+  {
+    "id": "K03",
+    "title": "Warping the Silk",
+    "ta": "பாவோட்டம்",
+    "start_frame": 390,
+    "end_frame": 600,
+    "poster_frame": 506,
+    "file": "kanchipuram/frames/K03_warp_threads.webp"
+  },
+  {
+    "id": "K04",
+    "title": "The Flying Shuttle",
+    "ta": "பறக்கும் நாடா",
+    "start_frame": 600,
+    "end_frame": 840,
+    "poster_frame": 718,
+    "file": "kanchipuram/frames/K04_flying_shuttle.webp"
+  },
+  {
+    "id": "K05",
+    "title": "Korvai — The Interlock",
+    "ta": "கொர்வை இணைப்பு",
+    "start_frame": 840,
+    "end_frame": 1080,
+    "poster_frame": 1018,
+    "file": "kanchipuram/frames/K05_korvai.webp"
+  },
+  {
+    "id": "K06",
+    "title": "Temple Border",
+    "ta": "கோயில் கரை",
+    "start_frame": 1080,
+    "end_frame": 1320,
+    "poster_frame": 1218,
+    "file": "kanchipuram/frames/K06_temple_border.webp"
+  },
+  {
+    "id": "K07",
+    "title": "Lotus & Vine Buttis",
+    "ta": "தாமரை முத்திரை",
+    "start_frame": 1320,
+    "end_frame": 1530,
+    "poster_frame": 1440,
+    "file": "kanchipuram/frames/K07_lotus_buttis.webp"
+  },
+  {
+    "id": "K08",
+    "title": "The Loom's Rhythm",
+    "ta": "தறி ஓசை",
+    "start_frame": 1530,
+    "end_frame": 1710,
+    "poster_frame": 1625,
+    "file": "kanchipuram/frames/K08_loom_rhythm.webp"
+  },
+  {
+    "id": "K09",
+    "title": "Unfurling in the Wind",
+    "ta": "காற்றில் ஆடும் பட்டு",
+    "start_frame": 1710,
+    "end_frame": 1860,
+    "poster_frame": 1796,
+    "file": "kanchipuram/frames/K09_unfurl.webp"
+  },
+  {
+    "id": "K10",
+    "title": "One Gold Thread",
+    "ta": "காஞ்சிபுரம்",
+    "start_frame": 1860,
+    "end_frame": 1980,
+    "poster_frame": 1938,
+    "file": "kanchipuram/frames/K10_finale.webp"
+  }
+]

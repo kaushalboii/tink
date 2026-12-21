@@ -3,29 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dhanushkodi 1964 (தனுஷ்கோடி) — The Last Train to the Sea</title>
-  <meta name="description" content="A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm &amp; train soundscape, and scroll-tied comic clouds." />
-  <meta property="og:title" content="Dhanushkodi 1964 (தனுஷ்கோடி) — The Last Train to the Sea" />
-  <meta property="og:description" content="A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm &amp; train soundscape, and scroll-tied comic clouds." />
+  <title>Kanchipuram (காஞ்சிபுரம்) — One Gold Thread</title>
+  <meta name="description" content="A 3D scroll-driven sumi-e &amp; molten zari silk cinema celebrating Kanchipuram&#x27;s handloom craft — from a single cocoon and flying wooden shuttle to temple borders, lotus buttis, and cloth unfurling in the wind." />
+  <meta property="og:title" content="Kanchipuram (காஞ்சிபுரம்) — One Gold Thread" />
+  <meta property="og:description" content="A 3D scroll-driven sumi-e &amp; molten zari silk cinema celebrating Kanchipuram&#x27;s handloom craft — from a single cocoon and flying wooden shuttle to temple borders, lotus buttis, and cloth unfurling in the wind." />
   <meta property="og:image" content="og-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="og-preview.jpg" />
-  <meta name="theme-color" content="#070609" />
+  <meta name="theme-color" content="#080706" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070609;
-      --paper: #fdf8ee;
-      --ink: #161318;
-      --gold: #e6b85c;
-      --red: #c9332b;
-      --muted: rgba(253, 248, 238, 0.56);
+      --bg: #080706;
+      --bg-mid: #1a1612;
+      --paper: #faf5ec;
+      --ink: #161210;
+      --accent: #e5b64e;
+      --accent-light: #fae29a;
+      --accent-rgb: 229, 182, 78;
+      --seal: #b63b27;
+      --seal-dark: #852315;
+      --progress-grad: linear-gradient(90deg, #8c5e14, #e5b64e, #fae29a, #c89228);
+      --muted: rgba(250, 245, 236, 0.58);
+      --glass: rgba(14, 12, 10, 0.58);
+      --hairline: rgba(250, 245, 236, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -33,6 +40,7 @@
       background: var(--bg);
       color: var(--paper);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      scroll-behavior: auto;
     }
     body {
       margin: 0;
@@ -41,64 +49,276 @@
       -webkit-font-smoothing: antialiased;
     }
     .zh { font-family: 'Noto Serif Tamil', 'Tamil Sangam MN', 'Noto Serif SC', 'Kaiti SC', 'Songti SC', serif; }
+    .display { font-family: 'Cormorant Garamond', Georgia, serif; }
     .comic { font-family: 'Patrick Hand', 'Comic Sans MS', 'Marker Felt', cursive, sans-serif; }
 
-    /* Ultra-minimal floating mark — zero clutter */
-    .mark {
+    /* Minimal floating top bar */
+    .topbar {
       position: fixed;
-      top: 20px; left: 24px;
-      z-index: 40;
+      top: 0; left: 0; right: 0;
+      z-index: 42;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .mark {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--paper);
       pointer-events: auto;
-      opacity: 0.9;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      background: rgba(12, 10, 9, 0.42);
+      border: 1px solid rgba(250, 245, 236, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    }
+    .mark:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      background: rgba(18, 15, 12, 0.72);
+      transform: translateY(-1px);
     }
     .mark .seal {
-      width: 26px; height: 26px;
-      border-radius: 5px;
-      background: var(--red);
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, var(--seal), var(--seal-dark));
       display: grid;
       place-items: center;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(201, 51, 43, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(250, 245, 236, 0.35), 0 4px 14px rgba(0, 0, 0, 0.45);
     }
-    .mark span {
-      font-size: 12.5px;
-      letter-spacing: 0.14em;
+    .mark-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+    .mark-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(253, 248, 238, 0.85);
+      color: rgba(250, 245, 236, 0.92);
+    }
+    .mark-sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(var(--accent-rgb), 0.85);
     }
 
-    /* Minimal corner floating icon buttons (sound + quiet back-to-top) */
-    .corner-actions {
-      position: fixed;
-      right: 22px; bottom: 22px;
-      z-index: 40;
-      display: flex;
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-    }
-    .icon-btn {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(253, 248, 238, 0.22);
-      background: rgba(14, 12, 18, 0.62);
+      gap: 10px;
+      padding: 7px 10px 7px 14px;
+      border-radius: 999px;
+      background: rgba(12, 10, 9, 0.46);
+      border: 1px solid rgba(250, 245, 236, 0.11);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: var(--paper);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(250, 245, 236, 0.82);
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.9);
+      transition: transform 0.25s ease;
+    }
+    .hud-pill .sep { color: rgba(250, 245, 236, 0.28); }
+    .hud-help {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 245, 236, 0.2);
+      background: transparent;
+      color: rgba(250, 245, 236, 0.78);
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
       display: grid;
       place-items: center;
       padding: 0;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.25s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .hud-help:hover,
+    .hud-help[aria-expanded="true"] {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      background: rgba(var(--accent-rgb), 0.14);
+    }
+
+    /* Keyboard shortcuts popover */
+    .shortcuts-pop {
+      position: fixed;
+      top: 66px; right: 24px;
+      z-index: 60;
+      width: min(290px, calc(100vw - 32px));
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(14, 12, 10, 0.88);
+      border: 1px solid rgba(var(--accent-rgb), 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .shortcuts-pop.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .shortcuts-title {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shortcut-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: rgba(250, 245, 236, 0.8);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(250, 245, 236, 0.06);
+    }
+    .shortcut-row:last-child { border-bottom: 0; }
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(250, 245, 236, 0.08);
+      border: 1px solid rgba(250, 245, 236, 0.2);
+      color: var(--accent-light);
+    }
+
+    /* Right-edge hairline chapter rail */
+    .chapter-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 41;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+      padding: 10px 6px;
+    }
+    .rail-tick {
+      position: relative;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail-tick::after {
+      content: "";
+      display: block;
+      width: 11px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(250, 245, 236, 0.28);
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, box-shadow 0.24s ease;
+    }
+    .rail-tick:hover::after {
+      width: 22px;
+      background: rgba(var(--accent-rgb), 0.78);
+    }
+    .rail-tick.active::after {
+      width: 28px;
+      height: 2.5px;
+      background: var(--accent-light);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.85);
+    }
+    .rail-label {
+      position: absolute;
+      right: 34px;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 12, 10, 0.84);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--paper);
+      opacity: 0;
+      transform: translateX(6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .rail-label em {
+      font-style: normal;
+      color: var(--accent);
+      margin-right: 6px;
+      font-weight: 600;
+    }
+    .rail-tick:hover .rail-label,
+    .rail-tick:focus-visible .rail-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .rail-tick:focus-visible { outline: none; }
+
+    /* Unified bottom-right glass control dock */
+    .dock {
+      position: fixed;
+      right: 22px; bottom: 20px;
+      z-index: 42;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(250, 245, 236, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+    }
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(250, 245, 236, 0.14);
+      margin: 0 2px;
+    }
+    .icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(250, 245, 236, 0.86);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, opacity 0.25s ease;
     }
     .icon-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.85;
@@ -106,46 +326,87 @@
       stroke-linejoin: round;
     }
     .icon-btn:hover {
-      transform: scale(1.08);
-      border-color: rgba(230, 184, 92, 0.7);
-      background: rgba(28, 24, 36, 0.85);
+      background: rgba(250, 245, 236, 0.1);
+      color: var(--paper);
+      transform: scale(1.06);
     }
     .icon-btn:focus-visible {
-      outline: 2px solid var(--gold);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
     .icon-btn.is-on {
-      border-color: rgba(230, 184, 92, 0.65);
-      color: var(--gold);
+      background: rgba(var(--accent-rgb), 0.18);
+      border-color: rgba(var(--accent-rgb), 0.55);
+      color: var(--accent-light);
     }
     .icon-btn.is-hidden {
+      width: 0;
       opacity: 0;
+      overflow: hidden;
       pointer-events: none;
-      transform: translateY(6px);
+      padding: 0;
+      margin: 0;
     }
 
-    /* Scroll track (~2.72s of film per 100vh for calm cinematic pacing) */
+    /* Delicate bottom-left chapter readout */
+    .chapter-tag {
+      position: fixed;
+      left: 24px;
+      bottom: 26px;
+      z-index: 36;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(12, 10, 9, 0.42);
+      border: 1px solid rgba(250, 245, 236, 0.09);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 245, 236, 0.78);
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      transition: opacity 0.3s ease;
+    }
+    .chapter-tag strong {
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    /* Scroll track */
     .scroll-track {
       position: relative;
-      height: 3200vh;
+      height: 3400vh;
     }
 
-    /* True 3D sticky perspective stage */
+    /* Sticky 3D stage */
     .stage {
       position: sticky;
       top: 0;
       width: 100%;
       height: 100vh;
       overflow: hidden;
-      perspective: 1400px;
+      perspective: 1450px;
       perspective-origin: 50% 50%;
       display: grid;
       place-items: center;
       background:
-        radial-gradient(ellipse at 50% 45%, #1d1824 0%, #0d0b10 52%, #050406 100%);
+        radial-gradient(ellipse at 50% 42%, var(--bg-mid) 0%, var(--bg) 60%, #030303 100%);
     }
 
-    /* Deep ambient parallax canvas (3D floating ink dust & depth fog) */
+    /* Subtle gallery grain vignette around outer walls */
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.56) 100%);
+    }
+
     #depthParticles {
       position: absolute;
       inset: 0;
@@ -155,14 +416,14 @@
       z-index: 2;
     }
 
-    /* Ambient blurred color glow echoing behind the 3D floating video plane */
+    /* Ambient halo behind floating screen */
     .halo {
       position: absolute;
       width: min(88vw, 1180px);
       aspect-ratio: 1280 / 540;
       border-radius: 36px;
-      background: radial-gradient(circle, rgba(201, 51, 43, 0.28), rgba(140, 82, 201, 0.18) 52%, transparent 74%);
-      filter: blur(58px);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.28), rgba(20, 14, 10, 0.08) 56%, transparent 76%);
+      filter: blur(66px);
       transform: translate3d(0, 0, -180px) scale(1.16);
       pointer-events: none;
       z-index: 3;
@@ -172,68 +433,144 @@
     /* Main 3D transform rig */
     .rig3d {
       position: relative;
-      width: min(92vw, 1260px);
+      width: min(90vw, 1220px);
       aspect-ratio: 1280 / 540;
       transform-style: preserve-3d;
       will-change: transform;
       z-index: 10;
     }
 
-    /* Floating glass/ink video screen */
+    /* Floating cinema frame with delicate gold hairline rim */
     .screen {
       position: absolute;
       inset: 0;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
-      background: #0b0a0e;
+      background: #141210;
       box-shadow:
-        0 40px 120px rgba(0, 0, 0, 0.85),
-        0 0 0 1px rgba(253, 248, 238, 0.14);
+        0 44px 128px rgba(0, 0, 0, 0.86),
+        0 0 0 1px rgba(var(--accent-rgb), 0.24),
+        inset 0 0 0 1px rgba(250, 245, 236, 0.08);
       transform: translateZ(0px);
+    }
+    .screen.is-loading::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(110deg, transparent 30%, rgba(var(--accent-rgb), 0.1) 50%, transparent 70%);
+      animation: shimmer 1.6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
     #film {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      background: #0b0a0e;
+      background: #141210;
     }
 
-    /* Specular glass reflection sweeping subtly with mouse & scroll */
     .glare {
       position: absolute;
       inset: 0;
-      background: linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 30%, transparent 55%);
+      background: linear-gradient(118deg, rgba(255, 250, 238, 0.11) 0%, rgba(255, 250, 238, 0.02) 30%, transparent 55%);
       pointer-events: none;
       mix-blend-mode: screen;
-      opacity: 0.65;
+      opacity: 0.6;
     }
 
-    /* Thin glowing ink rim hovering slightly behind the screen for 3D thickness */
     .screen-depth-back {
       position: absolute;
       inset: -1px;
-      border-radius: 24px;
-      border: 1px solid rgba(253, 248, 238, 0.09);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(20, 16, 26, 0.55));
-      transform: translateZ(-28px) scale(0.99);
+      border-radius: 22px;
+      border: 1px solid rgba(var(--accent-rgb), 0.12);
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), rgba(14, 12, 10, 0.62));
+      transform: translateZ(-30px) scale(0.99);
       pointer-events: none;
     }
 
-    /* 3D Comic Thought Cloud floating IN FRONT of the video plane (translateZ) */
+    /* Delicate opening curtain label (fades out gently as soon as user scrolls) */
+    .opening-cue {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 38;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .opening-cue.gone {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+    }
+    .cue-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: rgba(12, 10, 9, 0.56);
+      border: 1px solid rgba(var(--accent-rgb), 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .cue-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), #b9821f);
+      color: #161109;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .cue-play:hover { transform: scale(1.04); filter: brightness(1.08); }
+    .cue-scroll-txt {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(250, 245, 236, 0.78);
+    }
+    .cue-stem {
+      width: 1px;
+      height: 22px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: breath 1.8s ease-in-out infinite;
+    }
+    @keyframes breath {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.45; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    /* Elevated 3D Thought Cloud floating IN FRONT of the video slab */
     .cloud-3d {
       position: absolute;
-      width: min(76vw, 370px);
+      width: min(76vw, 376px);
       transform-style: preserve-3d;
       pointer-events: none;
       z-index: 25;
       transition:
-        opacity 0.35s ease,
-        left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        right 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: translateZ(85px);
+        opacity 0.38s ease,
+        left 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        right 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        bottom 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateZ(88px);
     }
     .cloud-3d.hidden { opacity: 0; }
     .cloud-3d.pos-tl { top: -38px; left: -24px; }
@@ -243,48 +580,71 @@
 
     .cloud {
       position: relative;
-      background: var(--paper);
+      background: linear-gradient(165deg, #fffcf6 0%, var(--paper) 100%);
       color: var(--ink);
-      border: 3px solid var(--ink);
-      border-radius: 34px 40px 32px 38px / 30px 28px 34px 28px;
+      border: 2.2px solid #231e19;
+      border-radius: 30px 36px 28px 34px / 26px 24px 30px 26px;
       padding: 15px 20px 14px;
       box-shadow:
-        6px 8px 0 rgba(12, 10, 14, 0.9),
-        0 26px 60px rgba(0, 0, 0, 0.55);
+        5px 7px 0 rgba(12, 10, 8, 0.85),
+        0 26px 64px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      overflow: hidden;
     }
     .cloud::before,
     .cloud::after {
       content: "";
       position: absolute;
       background: var(--paper);
-      border: 3px solid var(--ink);
+      border: 2.2px solid #231e19;
       border-radius: 50%;
       z-index: -1;
     }
-    .cloud::before { width: 58px; height: 58px; top: -18px; left: 26px; }
-    .cloud::after { width: 46px; height: 46px; top: -14px; right: 34px; }
+    .cloud::before { width: 54px; height: 54px; top: -18px; left: 26px; }
+    .cloud::after { width: 42px; height: 42px; top: -14px; right: 34px; }
+
+    .cloud-bar {
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--progress-grad);
+      transition: width 0.08s linear;
+    }
 
     .puff {
       position: absolute;
       background: var(--paper);
-      border: 2.5px solid var(--ink);
+      border: 2px solid #231e19;
       border-radius: 50%;
-      box-shadow: 3px 4px 0 rgba(12, 10, 14, 0.85);
+      box-shadow: 2.5px 3.5px 0 rgba(12, 10, 8, 0.82);
     }
-    .puff-1 { width: 15px; height: 15px; bottom: -17px; left: 46px; }
-    .puff-2 { width: 9px; height: 9px; bottom: -29px; left: 34px; }
+    .puff-1 { width: 14px; height: 14px; bottom: -16px; left: 46px; }
+    .puff-2 { width: 9px; height: 9px; bottom: -27px; left: 34px; }
 
+    .cloud-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
     .cloud-chapter {
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 4px;
-      display: block;
+      color: var(--seal);
+    }
+    .cloud-idx {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #8c6a2b;
+      font-variant-numeric: tabular-nums;
     }
     .cloud-words {
-      font-size: clamp(1.02rem, 1.8vw, 1.24rem);
+      font-size: clamp(1.02rem, 1.75vw, 1.22rem);
       line-height: 1.32;
       color: var(--ink);
       min-height: 2.5em;
@@ -292,8 +652,8 @@
     .cursor {
       display: inline-block;
       width: 2px;
-      height: 0.95em;
-      background: var(--red);
+      height: 0.92em;
+      background: var(--seal);
       vertical-align: -2px;
       margin-left: 2px;
       animation: blink 0.65s steps(2, start) infinite;
@@ -301,105 +661,125 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     .cloud-zh {
-      margin-top: 5px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(35, 30, 25, 0.16);
       font-size: 11.5px;
-      color: #6b564b;
+      color: #5b4936;
     }
 
-    /* Subtle floating scroll prompt (auto-fades on first scroll) */
-    .scroll-hint {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%);
-      z-index: 32;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(253, 248, 238, 0.72);
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    .scroll-hint.gone { opacity: 0; }
-    .scroll-hint .stem {
-      width: 1px;
-      height: 28px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: breath 1.7s ease-in-out infinite;
-    }
-    @keyframes breath {
-      0%, 100% { transform: scaleY(0.6); opacity: 0.45; }
-      50% { transform: scaleY(1.1); opacity: 1; }
-    }
-
-    /* Delicate bottom-left chapter readout (tiny, non-intrusive) */
-    .chapter-tag {
-      position: fixed;
-      left: 24px;
-      bottom: 24px;
-      z-index: 32;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      pointer-events: none;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Razor-thin bottom scroll progress hairline */
+    /* Bottom razor progress hairline */
     .progress {
       position: fixed;
       left: 0; bottom: 0;
       height: 2.5px;
       width: 0%;
       z-index: 45;
-      background: linear-gradient(90deg, #c9332b, #e6b85c, #8c52c9, #6ad0da);
+      background: var(--progress-grad);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.55);
     }
 
-    /* Premium editorial Reference & Credits Colophon below scroll track */
+    /* Editorial Gallery Colophon */
     footer {
       position: relative;
       z-index: 30;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(201, 51, 43, 0.08), transparent 55%),
-        #060508;
-      border-top: 1px solid rgba(253, 248, 238, 0.12);
-      padding: 72px 24px 68px;
+        radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.09), transparent 55%),
+        var(--bg);
+      border-top: 1px solid rgba(var(--accent-rgb), 0.18);
+      padding: 76px 24px 72px;
       color: var(--muted);
     }
     .colophon {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
     .colophon-head {
       text-align: center;
-      margin-bottom: 42px;
+      margin-bottom: 44px;
     }
     .colophon-eyebrow {
       font-size: 10.5px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 10px;
     }
     .colophon-title {
       margin: 0;
-      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 500;
       color: var(--paper);
       letter-spacing: 0.04em;
     }
     .colophon-sub {
-      margin: 8px auto 0;
-      max-width: 600px;
+      margin: 10px auto 0;
+      max-width: 620px;
       font-size: 14px;
       line-height: 1.65;
-      color: rgba(253, 248, 238, 0.65);
+      color: rgba(250, 245, 236, 0.65);
     }
+
+    /* Interactive chapter strip gallery */
+    .chapter-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+    .ch-card {
+      text-align: left;
+      background: rgba(250, 245, 236, 0.03);
+      border: 1px solid rgba(250, 245, 236, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .ch-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(var(--accent-rgb), 0.55);
+      background: rgba(var(--accent-rgb), 0.06);
+    }
+    .ch-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1280 / 540;
+      object-fit: cover;
+      background: #141210;
+    }
+    .ch-meta {
+      padding: 10px 12px 11px;
+    }
+    .ch-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ch-meta strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--paper);
+      margin-bottom: 2px;
+    }
+    .ch-meta span {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(250, 245, 236, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .ref-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -407,8 +787,8 @@
       margin-bottom: 36px;
     }
     .ref-card {
-      background: rgba(253, 248, 238, 0.03);
-      border: 1px solid rgba(253, 248, 238, 0.11);
+      background: rgba(250, 245, 236, 0.025);
+      border: 1px solid rgba(250, 245, 236, 0.11);
       border-radius: 14px;
       padding: 20px 22px;
       line-height: 1.65;
@@ -418,7 +798,7 @@
       font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 8px;
     }
     .ref-card strong {
@@ -430,7 +810,7 @@
     .ref-card p {
       margin: 0 0 10px;
       font-size: 13px;
-      color: rgba(253, 248, 238, 0.66);
+      color: rgba(250, 245, 236, 0.66);
     }
     .ref-links {
       display: flex;
@@ -440,27 +820,29 @@
     }
     .colophon-base {
       padding-top: 22px;
-      border-top: 1px solid rgba(253, 248, 238, 0.09);
+      border-top: 1px solid rgba(250, 245, 236, 0.09);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
       font-size: 12px;
-      color: rgba(253, 248, 238, 0.48);
+      color: rgba(250, 245, 236, 0.48);
     }
     footer a {
-      color: var(--gold);
+      color: var(--accent-light);
       text-decoration: none;
     }
     footer a:hover { text-decoration: underline; }
 
-    /* True edge-to-edge fullscreen: ZERO blank black bars, still 100% scrollable */
+    /* True edge-to-edge scrollable fullscreen: ZERO black bars */
     html.is-fs .stage,
     :fullscreen .stage {
       perspective: none;
       background: #000;
     }
+    html.is-fs .stage::after,
+    :fullscreen .stage::after,
     html.is-fs .halo,
     :fullscreen .halo,
     html.is-fs .screen-depth-back,
@@ -481,61 +863,112 @@
       box-shadow: none;
     }
     html.is-fs .cloud-3d.pos-tl,
-    :fullscreen .cloud-3d.pos-tl { top: 76px; left: 36px; }
+    :fullscreen .cloud-3d.pos-tl { top: 80px; left: 32px; }
     html.is-fs .cloud-3d.pos-tr,
-    :fullscreen .cloud-3d.pos-tr { top: 76px; right: 36px; }
+    :fullscreen .cloud-3d.pos-tr { top: 80px; right: 56px; }
     html.is-fs .cloud-3d.pos-bl,
-    :fullscreen .cloud-3d.pos-bl { bottom: 68px; left: 36px; }
+    :fullscreen .cloud-3d.pos-bl { bottom: 72px; left: 32px; }
     html.is-fs .cloud-3d.pos-br,
-    :fullscreen .cloud-3d.pos-br { bottom: 68px; right: 36px; }
+    :fullscreen .cloud-3d.pos-br { bottom: 72px; right: 56px; }
     html.is-fs #depthParticles,
     :fullscreen #depthParticles {
-      opacity: 0.45;
+      opacity: 0.35;
       z-index: 15;
     }
 
-    @media (max-width: 720px) {
-      .rig3d {
-        width: 96vw;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      .cue-stem, .cursor { animation: none; }
+      .screen.is-loading::before { animation: none; }
+    }
+
+    @media (max-width: 780px) {
+      .topbar { padding: 14px 16px; }
+      .chapter-rail { display: none; }
+      .chapter-tag { display: none; }
+      .rig3d { width: 95vw; }
       .cloud-3d {
-        width: 86vw;
+        width: 88vw;
         transform: translateZ(45px);
       }
-      .cloud-3d.pos-tl, .cloud-3d.pos-tr { top: -120px; left: 50%; right: auto; transform: translateX(-50%) translateZ(45px); }
-      .cloud-3d.pos-bl, .cloud-3d.pos-br { bottom: -120px; left: 50%; right: auto; transform: translateX(-50%) translateZ(45px); }
-      .chapter-tag { display: none; }
+      .cloud-3d.pos-tl, .cloud-3d.pos-tr { top: -124px; left: 50%; right: auto; transform: translateX(-50%) translateZ(45px); }
+      .cloud-3d.pos-bl, .cloud-3d.pos-br { bottom: -124px; left: 50%; right: auto; transform: translateX(-50%) translateZ(45px); }
+      .dock { right: 50%; transform: translateX(50%); bottom: 16px; }
+      .opening-cue { bottom: 68px; }
     }
   </style>
 </head>
 <body>
-  <a class="mark" href="#top" aria-label="Scroll to start">
-    <div class="seal zh" aria-hidden="true">த</div>
-    <span>Dhanushkodi 1964</span>
-  </a>
+  <header class="topbar">
+    <a class="mark" href="#top" aria-label="Scroll to start">
+      <div class="seal zh" aria-hidden="true">கா</div>
+      <div class="mark-text">
+        <span class="mark-title">Kanchipuram</span>
+        <span class="mark-sub zh">காஞ்சிபுரம் · One Gold Thread</span>
+      </div>
+    </a>
 
-  <div class="corner-actions">
-    <button class="icon-btn is-hidden" id="topBtn" title="Back to top" aria-label="Back to top">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+    <div class="hud-pill" aria-live="polite">
+      <span class="hud-dot" aria-hidden="true"></span>
+      <span id="hudIndex">01 / 10</span>
+      <span class="sep">·</span>
+      <span id="hudTime">00:00 / 01:06</span>
+      <button class="hud-help" id="helpBtn" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-expanded="false">?</button>
+    </div>
+  </header>
+
+  <div class="shortcuts-pop" id="shortcutsPop" role="dialog" aria-label="Keyboard Shortcuts">
+    <div class="shortcuts-title">
+      <span>Controls &amp; Shortcuts</span>
+      <kbd>Esc</kbd>
+    </div>
+    <div class="shortcut-row"><span>Scrub film timeline</span><kbd>Scroll</kbd></div>
+    <div class="shortcut-row"><span>Play / pause with score</span><kbd>Space</kbd></div>
+    <div class="shortcut-row"><span>Prev / next chapter</span><kbd>← / →</kbd></div>
+    <div class="shortcut-row"><span>Edge-to-edge fullscreen</span><kbd>F</kbd></div>
+    <div class="shortcut-row"><span>Toggle music</span><kbd>M</kbd></div>
+    <div class="shortcut-row"><span>Jump to start / end</span><kbd>Home / End</kbd></div>
+  </div>
+
+  <nav class="chapter-rail" id="chapterRail" aria-label="Story chapters"></nav>
+
+  <div class="dock" role="toolbar" aria-label="Cinema controls">
+    <button class="icon-btn" id="prevBtn" type="button" title="Previous chapter (←)" aria-label="Previous chapter">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
     </button>
-    <button class="icon-btn" id="fsBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen (F)" aria-pressed="false">
-      <svg id="fsIcon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" />
-      </svg>
+    <button class="icon-btn" id="playBtn" type="button" title="Play / Pause (Space)" aria-label="Play or pause film" aria-pressed="false">
+      <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
     </button>
-    <button class="icon-btn" id="soundBtn" title="Toggle music (M)" aria-label="Toggle music (M)" aria-pressed="false">
+    <button class="icon-btn" id="nextBtn" type="button" title="Next chapter (→)" aria-label="Next chapter">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+    <div class="dock-sep" aria-hidden="true"></div>
+    <button class="icon-btn" id="soundBtn" type="button" title="Toggle music (M)" aria-label="Toggle music (M)" aria-pressed="false">
       <svg id="soundIcon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M11 5 6 9H3v6h3l5 4V5Z" />
         <path d="m16 9 5 6" />
         <path d="m21 9-5 6" />
       </svg>
     </button>
+    <button class="icon-btn" id="fsBtn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen (F)" aria-pressed="false">
+      <svg id="fsIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" />
+      </svg>
+    </button>
+    <button class="icon-btn is-hidden" id="topBtn" type="button" title="Back to top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+    </button>
   </div>
-  <div class="chapter-tag" id="chapterTag">D01 · December 22, 1964</div>
-  <div class="scroll-hint" id="scrollHint">
-    <span>Scroll</span>
-    <span class="stem"></span>
+
+  <div class="chapter-tag" id="chapterTag"><strong>K01</strong><span>The Cocoon</span></div>
+
+  <div class="opening-cue" id="openingCue">
+    <div class="cue-actions">
+      <button class="cue-play" id="cuePlayBtn" type="button">▶ Play Film</button>
+      <span class="cue-scroll-txt">or scroll</span>
+    </div>
+    <span class="cue-stem" aria-hidden="true"></span>
   </div>
+
   <div class="progress" id="progress"></div>
 
   <main id="top" class="scroll-track">
@@ -545,16 +978,20 @@
 
       <div class="rig3d" id="rig3d">
         <div class="screen-depth-back"></div>
-        <div class="screen">
-          <video id="film" muted playsinline preload="auto" poster="dhanushkodi/frames/D03_pamban_bridge.webp">
-            <source src="dhanushkodi/Dhanushkodi-1964-Flow.mp4" type="video/mp4" />
+        <div class="screen is-loading" id="screenFrame">
+          <video id="film" muted playsinline preload="auto" poster="kanchipuram/frames/K01_cocoon.webp">
+            <source src="kanchipuram/Kanchipuram-Gold-Thread-Flow.mp4" type="video/mp4" />
           </video>
           <div class="glare" id="glare"></div>
         </div>
 
-        <aside class="cloud-3d pos-tl hidden" id="cloud3d" aria-live="polite">
+        <aside class="cloud-3d pos-tr hidden" id="cloud3d" aria-live="polite">
           <div class="cloud">
-            <span class="cloud-chapter" id="cloudChapter">D01 · December 22, 1964</span>
+            <div class="cloud-bar" id="cloudBar"></div>
+            <div class="cloud-head">
+              <span class="cloud-chapter" id="cloudChapter">K01 · The Cocoon</span>
+              <span class="cloud-idx" id="cloudIdx">01 / 10</span>
+            </div>
             <div class="cloud-words comic" id="cloudWords"></div>
             <div class="cloud-zh zh" id="cloudZh"></div>
           </div>
@@ -568,39 +1005,121 @@
   <footer>
     <div class="colophon">
       <div class="colophon-head">
-        <div class="colophon-eyebrow">References &amp; Provenance</div>
-        <h2 class="colophon-title">Dhanushkodi 1964 &nbsp;<span class="zh">தனுஷ்கோடி</span></h2>
-        <p class="colophon-sub">
-          A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm &amp; train soundscape, and scroll-tied comic clouds.
-        </p>
+        <div class="colophon-eyebrow">Chapters · References &amp; Provenance</div>
+        <h2 class="colophon-title display">Kanchipuram &nbsp;<span class="zh">காஞ்சிபுரம்</span></h2>
+        <p class="colophon-sub">A 3D scroll-driven sumi-e &amp; molten zari silk cinema celebrating Kanchipuram&#x27;s handloom craft — from a single cocoon and flying wooden shuttle to temple borders, lotus buttis, and cloth unfurling in the wind.</p>
+      </div>
+
+            <div class="chapter-strip">
+        <button class="ch-card" type="button" data-jump-chapter="0">
+          <img src="kanchipuram/frames/K01_cocoon.webp" alt="K01 The Cocoon" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K01</span><span>00:00</span></div>
+            <strong>The Cocoon</strong>
+            <span class="zh">பட்டுக் கூட்டில் இருந்து ஒரு தங்க நூல் விரிகிறது</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="1">
+          <img src="kanchipuram/frames/K02_calligraphy_line.webp" alt="K02 The Calligraphy Line" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K02</span><span>00:06</span></div>
+            <strong>The Calligraphy Line</strong>
+            <span class="zh">காற்றில் எழுதும் பொன் கோடு போல</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="2">
+          <img src="kanchipuram/frames/K03_warp_threads.webp" alt="K03 Warping the Silk" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K03</span><span>00:13</span></div>
+            <strong>Warping the Silk</strong>
+            <span class="zh">நூற்றுக்கணக்கான பாவு நூல்கள் நேராக இழுக்கப்படுகின்றன</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="3">
+          <img src="kanchipuram/frames/K04_flying_shuttle.webp" alt="K04 The Flying Shuttle" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K04</span><span>00:20</span></div>
+            <strong>The Flying Shuttle</strong>
+            <span class="zh">தறியில் பறக்கும் நாடாவின் தாள ஓசை</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="4">
+          <img src="kanchipuram/frames/K05_korvai.webp" alt="K05 Korvai — The Interlock" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K05</span><span>00:28</span></div>
+            <strong>Korvai — The Interlock</strong>
+            <span class="zh">இரு துணிகள் ஒன்றாகப் பின்னும் கொர்வை இணைப்பு</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="5">
+          <img src="kanchipuram/frames/K06_temple_border.webp" alt="K06 Temple Border" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K06</span><span>00:36</span></div>
+            <strong>Temple Border</strong>
+            <span class="zh">கரையில் எழும் காஞ்சி கோபுரத்தின் நிழல்</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="6">
+          <img src="kanchipuram/frames/K07_lotus_buttis.webp" alt="K07 Lotus &amp; Vine Buttis" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K07</span><span>00:44</span></div>
+            <strong>Lotus &amp; Vine Buttis</strong>
+            <span class="zh">பட்டு நெய்யும் தாமரை மலர்களும் கொடிகளும்</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="7">
+          <img src="kanchipuram/frames/K08_loom_rhythm.webp" alt="K08 The Loom&#x27;s Rhythm" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K08</span><span>00:51</span></div>
+            <strong>The Loom&#x27;s Rhythm</strong>
+            <span class="zh">ஊசலாடும் நூல் கோல்களின் இசை</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="8">
+          <img src="kanchipuram/frames/K09_unfurl.webp" alt="K09 Unfurling in the Wind" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K09</span><span>00:57</span></div>
+            <strong>Unfurling in the Wind</strong>
+            <span class="zh">காற்றில் மிதந்து விரியும் காஞ்சி பட்டு</span>
+          </div>
+        </button>
+        <button class="ch-card" type="button" data-jump-chapter="9">
+          <img src="kanchipuram/frames/K10_finale.webp" alt="K10 One Gold Thread" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>K10</span><span>01:02</span></div>
+            <strong>One Gold Thread</strong>
+            <span class="zh">காஞ்சிபுரம் — ஒரு தங்கக் கோடு</span>
+          </div>
+        </button>
       </div>
 
       <div class="ref-grid">
         <div class="ref-card">
-          <small>01 · Historical Event</small>
-          <strong>1964 Rameswaram Cyclone (Dec 22–23)</strong>
-          <p>Pamban–Dhanushkodi Passenger #653 crossed the Pamban Bridge into a severe cyclonic storm surge that reshaped the tip of Rameswaram Island. Today its ruined church arch and buried rails remain a quiet coastal memorial.</p>
+          <small>01 · Heritage Craft</small>
+          <strong>Kanchipuram Handloom Silk &amp; Korvai</strong>
+          <p>Woven in Tamil Nadu with pure mulberry silk and silver-gilt zari threads. Traditional Kanchipuram looms interlock the body and contrasting temple border through the seamless three-shuttle korvai weave.</p>
           <div class="ref-links">
-            <a href="https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone" target="_blank" rel="noopener">Read Historical Overview →</a>
+            <a href="https://en.wikipedia.org/wiki/Kanchipuram_silk_sari" target="_blank" rel="noopener">Explore Kanchipuram Silk →</a>
           </div>
         </div>
 
         <div class="ref-card">
           <small>02 · Procedural Ink Engine</small>
           <strong>Built on XCM Ink Engine (MIT)</strong>
-          <p>Rendered 100% in Python using a headless PySide6 CPU canvas (2× supersampled 2560×1080 → 1280×540), oblique nib brush simulation, stationary absorbent paper grain, and a pure NumPy/SciPy synthesized train &amp; storm soundscape.</p>
+          <p>Rendered 100% in Python using a headless PySide6 CPU canvas (2× supersampled 2560×1080 → 1280×540), oblique nib strokes, reed.py split-bristle ribbons, stationary rice paper grain, and a pure NumPy/SciPy synthesized loom &amp; zari score.</p>
           <div class="ref-links">
             <a href="https://github.com/earthwalker17/xcm-ink" target="_blank" rel="noopener">Original Engine: xcm-ink →</a>
-            <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha" target="_blank" rel="noopener">Previous Story: Nian &amp; Sha (v1.3.0) →</a>
+            <a href="https://github.com/kaushalboii/tink/tree/story/dhanushkodi-1964" target="_blank" rel="noopener">Dhanushkodi 1964 (v2.1.0) →</a>
+            <a href="https://github.com/kaushalboii/tink/tree/story/nian-and-sha" target="_blank" rel="noopener">Nian &amp; Sha (v1.3.0) →</a>
           </div>
         </div>
 
         <div class="ref-card">
           <small>03 · Controls &amp; Source</small>
-          <strong>Keyboard Shortcuts · <code>story/dhanushkodi-1964</code></strong>
+          <strong>Keyboard Shortcuts · <code>story/kanchipuram-gold-thread</code></strong>
           <p>Press <strong>F</strong> (or double-click the stage) for edge-to-edge scrollable fullscreen, <strong>Esc</strong> to exit, and <strong>M</strong> to toggle the synthesized orchestral score.</p>
           <div class="ref-links">
-            <a href="https://github.com/kaushalboii/tink/tree/story/dhanushkodi-1964" target="_blank" rel="noopener">Source Branch →</a>
+            <a href="https://github.com/kaushalboii/tink/tree/story/kanchipuram-gold-thread" target="_blank" rel="noopener">Source Branch →</a>
             <a href="https://github.com/kaushalboii/tink/releases" target="_blank" rel="noopener">Releases →</a>
             <a href="?debug=1">Pacing Inspector →</a>
           </div>
@@ -615,130 +1134,156 @@
   </footer>
 
   <script>
-    const PACING = {"scrollTrackVh": 3200, "lerp": 0.048, "maxStep": 0.0022, "wordRevealFraction": 0.78, "tiltWaveX": 1.3, "tiltWaveY": 2.0, "mouseTiltX": 4.0, "mouseTiltY": 5.0};
+    const PACING = {"scrollTrackVh": 3400, "lerp": 0.048, "maxStep": 0.0022, "wordRevealFraction": 0.78, "tiltWaveX": 1.15, "tiltWaveY": 1.85, "mouseTiltX": 3.6, "mouseTiltY": 4.6};
     const CHAPTERS = [
       {
-            "id": "D01",
-            "title": "December 22, 1964",
+            "id": "K01",
+            "title": "The Cocoon",
             "start": 0.0,
             "end": 6.0,
-            "pos": "pos-tl",
-            "glow": "rgba(184, 50, 40, 0.24)",
-            "zh": "பாம்பன் முதல் தனுஷ்கோடி வரை ஒரு மெல்லிய இருப்புப்பாதை",
-            "text": "December 22, 1964. A single narrow railway runs out between two restless seas toward Dhanushkodi."
+            "pos": "pos-tr",
+            "glow": "rgba(229, 182, 78, 0.24)",
+            "zh": "பட்டுக் கூட்டில் இருந்து ஒரு தங்க நூல் விரிகிறது",
+            "text": "From a quiet mulberry twig, one silk cocoon loosens a single shimmering gold thread into open space.",
+            "thumb": "kanchipuram/frames/K01_cocoon.webp"
       },
       {
-            "id": "D02",
-            "title": "The Evening Town",
+            "id": "K02",
+            "title": "The Calligraphy Line",
             "start": 6.0,
             "end": 13.0,
-            "pos": "pos-tr",
-            "glow": "rgba(232, 162, 72, 0.30)",
-            "zh": "கடைசி மாலை — துறைமுக விளக்குகள் எரிந்தன",
-            "text": "At dusk the busy port town glows amber — coral-stone homes, a quiet church spire, and warm pier lamps."
+            "pos": "pos-tl",
+            "glow": "rgba(200, 146, 40, 0.28)",
+            "zh": "காற்றில் எழுதும் பொன் கோடு போல",
+            "text": "The lone filament lifts and sweeps across the paper like a bold sumi-e brushstroke trailing gold dust.",
+            "thumb": "kanchipuram/frames/K02_calligraphy_line.webp"
       },
       {
-            "id": "D03",
-            "title": "The Pamban Crossing",
+            "id": "K03",
+            "title": "Warping the Silk",
             "start": 13.0,
-            "end": 21.0,
-            "pos": "pos-tl",
-            "glow": "rgba(218, 152, 76, 0.28)",
-            "zh": "ரயில் #653 பாம்பன் பாலத்தைக் கடந்து செல்கிறது",
-            "text": "Train #653 steams across the long iron girders of Pamban Bridge, trailing smoke under a pale moon."
-      },
-      {
-            "id": "D04",
-            "title": "Carriage No. 3",
-            "start": 21.0,
-            "end": 28.0,
-            "pos": "pos-tr",
-            "glow": "rgba(232, 172, 82, 0.26)",
-            "zh": "மழைத் துளிகளுக்கு இடையே ஊசலாடும் விளக்கு",
-            "text": "Inside Carriage No. 3, a brass kerosene lamp sways softly while rain streaks past quiet faces."
-      },
-      {
-            "id": "D05",
-            "title": "The Barometer Falls",
-            "start": 28.0,
-            "end": 35.0,
-            "pos": "pos-tl",
-            "glow": "rgba(148, 62, 58, 0.30)",
-            "zh": "புயல் நெருங்குகிறது — சிவப்பு சமிக்ஞை இறங்குகிறது",
-            "text": "The wind turns fierce. Coastal palms whip sideways as the red railway signal drops into warning."
-      },
-      {
-            "id": "D06",
-            "title": "Eye of the Cyclone",
-            "start": 35.0,
-            "end": 43.0,
-            "pos": "pos-tr",
-            "glow": "rgba(116, 154, 196, 0.32)",
-            "zh": "மின்னலும் இடியும் இரவைக் கிழித்தன",
-            "text": "Forked lightning tears open the storm sky. One golden headlight beam presses blindly into howling rain."
-      },
-      {
-            "id": "D07",
-            "title": "The Wall of Water",
-            "start": 43.0,
-            "end": 50.0,
-            "pos": "pos-tl",
-            "glow": "rgba(58, 118, 146, 0.34)",
-            "zh": "வானளாவிய கடல் சுவர் ரயிலைச் சூழ்ந்தது",
-            "text": "Out of the black strait rises a towering curling wave, its white foam crest arching high over the rails."
-      },
-      {
-            "id": "D08",
-            "title": "Silence & Sea-Foam",
-            "start": 50.0,
-            "end": 56.0,
+            "end": 20.0,
             "pos": "pos-br",
-            "glow": "rgba(78, 146, 162, 0.28)",
-            "zh": "புயலுக்குப் பின் அமைதியான நீல ஆழம்",
-            "text": "Then — sudden hush. Only soft sunbeams and a single fading lantern drift down through turquoise calm."
+            "glow": "rgba(214, 168, 66, 0.24)",
+            "zh": "நூற்றுக்கணக்கான பாவு நூல்கள் நேராக இழுக்கப்படுகின்றன",
+            "text": "Hundreds of fine silk warp threads fall tautly into place, combed straight by the bamboo reed frame.",
+            "thumb": "kanchipuram/frames/K03_warp_threads.webp"
       },
       {
-            "id": "D09",
-            "title": "Ghost Town at Dawn",
-            "start": 56.0,
-            "end": 62.0,
+            "id": "K04",
+            "title": "The Flying Shuttle",
+            "start": 20.0,
+            "end": 28.0,
+            "pos": "pos-tl",
+            "glow": "rgba(229, 182, 78, 0.32)",
+            "zh": "தறியில் பறக்கும் நாடாவின் தாள ஓசை",
+            "text": "Left to right, right to left — the wooden shuttle darts through the shed, locking molten zari weft into silk.",
+            "thumb": "kanchipuram/frames/K04_flying_shuttle.webp"
+      },
+      {
+            "id": "K05",
+            "title": "Korvai — The Interlock",
+            "start": 28.0,
+            "end": 36.0,
             "pos": "pos-tr",
-            "glow": "rgba(124, 188, 198, 0.28)",
-            "zh": "விடியலில் எஞ்சிய தேவாலயமும் கடலுக்குள் செல்லும் தண்டவாளமும்",
-            "text": "Morning reveals the quiet coral-stone church arch and half-buried tracks curving peacefully into the sea."
+            "glow": "rgba(250, 226, 154, 0.30)",
+            "zh": "இரு துணிகள் ஒன்றாகப் பின்னும் கொர்வை இணைப்பு",
+            "text": "Two contrasting fields meet at the sacred korvai join, braided tight by a burning seam of gold.",
+            "thumb": "kanchipuram/frames/K05_korvai.webp"
       },
       {
-            "id": "D10",
-            "title": "Remembering 1964",
+            "id": "K06",
+            "title": "Temple Border",
+            "start": 36.0,
+            "end": 44.0,
+            "pos": "pos-tl",
+            "glow": "rgba(229, 182, 78, 0.34)",
+            "zh": "கரையில் எழும் காஞ்சி கோபுரத்தின் நிழல்",
+            "text": "Serrated temple teeth march across the woven hem, rising into the tiered silhouette of a Kanchipuram gopuram.",
+            "thumb": "kanchipuram/frames/K06_temple_border.webp"
+      },
+      {
+            "id": "K07",
+            "title": "Lotus & Vine Buttis",
+            "start": 44.0,
+            "end": 51.0,
+            "pos": "pos-br",
+            "glow": "rgba(244, 206, 108, 0.30)",
+            "zh": "பட்டு நெய்யும் தாமரை மலர்களும் கொடிகளும்",
+            "text": "A fine diamond lattice blooms with gilded sumi-e lotuses and winding silk vines spun from single threads.",
+            "thumb": "kanchipuram/frames/K07_lotus_buttis.webp"
+      },
+      {
+            "id": "K08",
+            "title": "The Loom's Rhythm",
+            "start": 51.0,
+            "end": 57.0,
+            "pos": "pos-tr",
+            "glow": "rgba(200, 146, 40, 0.28)",
+            "zh": "ஊசலாடும் நூல் கோல்களின் இசை",
+            "text": "Harnesses rise and fall in quiet counterpoint as suspended gold bobbins sway like metronomes.",
+            "thumb": "kanchipuram/frames/K08_loom_rhythm.webp"
+      },
+      {
+            "id": "K09",
+            "title": "Unfurling in the Wind",
+            "start": 57.0,
+            "end": 62.0,
+            "pos": "pos-tl",
+            "glow": "rgba(229, 182, 78, 0.32)",
+            "zh": "காற்றில் மிதந்து விரியும் காஞ்சி பட்டு",
+            "text": "Lifted off the loom, the finished silk billows freely across bare paper, catching wind and light.",
+            "thumb": "kanchipuram/frames/K09_unfurl.webp"
+      },
+      {
+            "id": "K10",
+            "title": "One Gold Thread",
             "start": 62.0,
             "end": 66.0,
             "pos": "pos-bl",
-            "glow": "rgba(176, 198, 204, 0.22)",
-            "zh": "டிசம்பர் 22, 1964 — நினைவில் தனுஷ்கோடி",
-            "text": "Remembering those lost on the night of December 22, 1964 — rendered procedurally in ink and sound."
+            "glow": "rgba(250, 226, 154, 0.22)",
+            "zh": "காஞ்சிபுரம் — ஒரு தங்கக் கோடு",
+            "text": "All grandeur begins and ends as one gold thread — rendered procedurally in ink, zari, and sound.",
+            "thumb": "kanchipuram/frames/K10_finale.webp"
       }
 ];
+    const ACCENT_RGB = '229, 182, 78';
 
     const track = document.querySelector('.scroll-track');
     const rig3d = document.getElementById('rig3d');
+    const screenFrame = document.getElementById('screenFrame');
     const glare = document.getElementById('glare');
     const halo = document.getElementById('halo');
     const film = document.getElementById('film');
     const cloud3d = document.getElementById('cloud3d');
+    const cloudBar = document.getElementById('cloudBar');
     const cloudChapter = document.getElementById('cloudChapter');
+    const cloudIdx = document.getElementById('cloudIdx');
     const cloudWords = document.getElementById('cloudWords');
     const cloudZh = document.getElementById('cloudZh');
     const chapterTag = document.getElementById('chapterTag');
-    const scrollHint = document.getElementById('scrollHint');
+    const hudIndex = document.getElementById('hudIndex');
+    const hudTime = document.getElementById('hudTime');
+    const openingCue = document.getElementById('openingCue');
+    const cuePlayBtn = document.getElementById('cuePlayBtn');
     const progress = document.getElementById('progress');
+    const chapterRail = document.getElementById('chapterRail');
+    const prevBtn = document.getElementById('prevBtn');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const nextBtn = document.getElementById('nextBtn');
     const soundBtn = document.getElementById('soundBtn');
     const soundIcon = document.getElementById('soundIcon');
     const fsBtn = document.getElementById('fsBtn');
     const fsIcon = document.getElementById('fsIcon');
+    const helpBtn = document.getElementById('helpBtn');
+    const shortcutsPop = document.getElementById('shortcutsPop');
     const stage = document.getElementById('stage');
     const topBtn = document.getElementById('topBtn');
     const pCanvas = document.getElementById('depthParticles');
     const pCtx = pCanvas.getContext('2d');
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let duration = 66.0;
     let targetFrac = 0;
@@ -748,23 +1293,59 @@
     let activeIdx = -1;
     let lastWordCount = -1;
     let userScrollAt = 0;
+    let autoPlaying = false;
     let debugHud = null;
 
     const DEBUG = new URLSearchParams(window.location.search).has('debug');
     if (DEBUG) {
       debugHud = document.createElement('div');
-      debugHud.style.cssText = 'position:fixed;top:20px;right:20px;z-index:60;font:11px/1.5 ui-monospace,monospace;background:rgba(0,0,0,0.72);color:#e6b85c;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;white-space:pre;';
+      debugHud.style.cssText = `position:fixed;top:68px;left:24px;z-index:60;font:11px/1.5 ui-monospace,monospace;background:rgba(0,0,0,0.78);color:rgb(${ACCENT_RGB});padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;white-space:pre;`;
       document.body.appendChild(debugHud);
     }
 
-    // 3D Parallax Ink Particles drifting behind & around the floating cinema slab
-    const particles = Array.from({ length: 64 }, () => ({
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    // Build vertical chapter rail ticks
+    const railButtons = CHAPTERS.map((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rail-tick';
+      btn.setAttribute('aria-label', `Jump to ${ch.id}: ${ch.title}`);
+      const lbl = document.createElement('span');
+      lbl.className = 'rail-label';
+      lbl.innerHTML = `<em>${ch.id}</em>${ch.title}`;
+      btn.appendChild(lbl);
+      btn.addEventListener('click', () => jumpToChapter(idx));
+      chapterRail.appendChild(btn);
+      return btn;
+    });
+
+    function jumpToChapter(idx) {
+      const safe = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+      const ch = CHAPTERS[safe];
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const frac = Math.min(0.995, (ch.start + 0.15) / Math.max(0.1, duration));
+      window.scrollTo({ top: frac * maxScroll, behavior: prefersReduced ? 'auto' : 'smooth' });
+      userScrollAt = performance.now();
+    }
+
+    // Wire clickable chapter gallery cards in footer
+    document.querySelectorAll('[data-jump-chapter]').forEach(el => {
+      el.addEventListener('click', () => jumpToChapter(Number(el.dataset.jumpChapter)));
+    });
+
+    // Parallax floating ink & zari dust particles
+    const particles = Array.from({ length: prefersReduced ? 18 : 68 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      z: 0.25 + Math.random() * 1.4, // depth speed factor
-      r: 0.8 + Math.random() * 2.6,
+      z: 0.25 + Math.random() * 1.45,
+      r: 0.7 + Math.random() * 2.4,
       alpha: 0.08 + Math.random() * 0.28,
-      drift: (Math.random() - 0.5) * 0.00025,
+      drift: (Math.random() - 0.5) * 0.00022,
     }));
 
     function resizeParticles() {
@@ -781,12 +1362,13 @@
       const h = window.innerHeight;
       pCtx.clearRect(0, 0, w, h);
       for (const p of particles) {
-        p.x = (p.x + p.drift + 1) % 1;
-        // Shift particles dramatically with scroll & subtly with mouse tilt for real 3D depth
+        if (!prefersReduced) p.x = (p.x + p.drift + 1) % 1;
         const py = ((p.y - frac * 0.85 * p.z) % 1 + 1) % 1;
-        const px = p.x * w + tiltY * 26 * p.z;
-        const y = py * h + tiltX * 18 * p.z;
-        pCtx.fillStyle = p.z > 1.1 ? `rgba(230, 184, 92, ${p.alpha * 0.7})` : `rgba(253, 248, 238, ${p.alpha})`;
+        const px = p.x * w + tiltY * 24 * p.z;
+        const y = py * h + tiltX * 16 * p.z;
+        pCtx.fillStyle = p.z > 1.05
+          ? `rgba(${ACCENT_RGB}, ${(p.alpha * 0.85).toFixed(3)})`
+          : `rgba(250, 245, 236, ${(p.alpha * 0.72).toFixed(3)})`;
         pCtx.beginPath();
         pCtx.arc(px, y, p.r * p.z, 0, Math.PI * 2);
         pCtx.fill();
@@ -795,8 +1377,8 @@
 
     function renderCloudWords(ch, chProgress) {
       const words = ch.text.split(' ');
-      // Reveal words smoothly across the first 78% of each chapter's scroll span
       const revealFrac = Math.max(0, Math.min(1, chProgress / PACING.wordRevealFraction));
+      cloudBar.style.width = `${(chProgress * 100).toFixed(1)}%`;
       const count = Math.max(1, Math.min(words.length, Math.ceil(revealFrac * words.length)));
       if (count === lastWordCount) return;
       lastWordCount = count;
@@ -812,12 +1394,16 @@
       if (idx !== activeIdx) {
         activeIdx = idx;
         lastWordCount = -1;
-        chapterTag.textContent = `${ch.id} · ${ch.title}`;
-        halo.style.background = `radial-gradient(circle, ${ch.glow}, rgba(20, 14, 26, 0.08) 60%, transparent 76%)`;
+        const num = `${String(idx + 1).padStart(2, '0')} / ${String(CHAPTERS.length).padStart(2, '0')}`;
+        chapterTag.innerHTML = `<strong>${ch.id}</strong><span>${ch.title}</span>`;
+        hudIndex.textContent = num;
+        cloudIdx.textContent = num;
+        halo.style.background = `radial-gradient(circle, ${ch.glow}, rgba(14, 12, 10, 0.08) 60%, transparent 76%)`;
         cloud3d.classList.remove('pos-tl', 'pos-tr', 'pos-bl', 'pos-br');
         cloud3d.classList.add(ch.pos);
         cloudChapter.textContent = `${ch.id} · ${ch.title}`;
         cloudZh.textContent = ch.zh;
+        railButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
       }
       if (showCloud) {
         cloud3d.classList.remove('hidden');
@@ -836,28 +1422,66 @@
 
     film.addEventListener('loadedmetadata', () => {
       duration = film.duration || 66.0;
+      hudTime.textContent = `${fmtTime(0)} / ${fmtTime(duration)}`;
     });
+    film.addEventListener('loadeddata', () => screenFrame.classList.remove('is-loading'));
+    film.addEventListener('canplay', () => screenFrame.classList.remove('is-loading'));
 
+    const ICON_PLAY = '<path d="m8 5 11 7-11 7V5Z" />';
+    const ICON_PAUSE = '<path d="M8 5v14" /><path d="M16 5v14" />';
     const ICON_MUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="m16 9 5 6" /><path d="m21 9-5 6" />';
     const ICON_UNMUTED = '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />';
     const ICON_FS_ENTER = '<path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" />';
     const ICON_FS_EXIT = '<path d="M9 4v5H4" /><path d="M15 4v5h5" /><path d="M9 20v-5H4" /><path d="M15 20v-5h5" />';
 
-    // Sound toggle cleanly switches between silent scroll-scrub and live unmuted playback
-    soundBtn.addEventListener('click', () => {
-      film.muted = !film.muted;
+    function syncAudioUI() {
       const unmuted = !film.muted;
       soundBtn.classList.toggle('is-on', unmuted);
       soundBtn.setAttribute('aria-pressed', String(unmuted));
       soundIcon.innerHTML = unmuted ? ICON_UNMUTED : ICON_MUTED;
-      if (unmuted) {
+    }
+
+    function syncPlayUI() {
+      playBtn.classList.toggle('is-on', autoPlaying);
+      playBtn.setAttribute('aria-pressed', String(autoPlaying));
+      playIcon.innerHTML = autoPlaying ? ICON_PAUSE : ICON_PLAY;
+    }
+
+    function togglePlay(unmuteToo = false) {
+      autoPlaying = !autoPlaying;
+      if (autoPlaying) {
+        if (unmuteToo) film.muted = false;
         film.play().catch(() => {});
+        openingCue.classList.add('gone');
       } else {
         film.pause();
       }
+      syncPlayUI();
+      syncAudioUI();
+    }
+
+    film.addEventListener('ended', () => {
+      autoPlaying = false;
+      syncPlayUI();
     });
 
-    // Fullscreen on the ENTIRE document keeps scrolling, clouds & video edge-to-edge (no black bars!)
+    cuePlayBtn.addEventListener('click', () => {
+      if (!autoPlaying) togglePlay(true);
+    });
+    playBtn.addEventListener('click', () => togglePlay(false));
+    prevBtn.addEventListener('click', () => jumpToChapter(activeIdx - 1));
+    nextBtn.addEventListener('click', () => jumpToChapter(activeIdx + 1));
+
+    soundBtn.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (!film.muted) {
+        autoPlaying = true;
+        film.play().catch(() => {});
+      }
+      syncAudioUI();
+      syncPlayUI();
+    });
+
     function syncFullscreenUI() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       document.documentElement.classList.toggle('is-fs', isFs);
@@ -883,8 +1507,30 @@
     document.addEventListener('fullscreenchange', syncFullscreenUI);
     document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
 
+    function toggleShortcuts(force) {
+      const next = typeof force === 'boolean' ? force : !shortcutsPop.classList.contains('open');
+      shortcutsPop.classList.toggle('open', next);
+      helpBtn.setAttribute('aria-expanded', String(next));
+    }
+    helpBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleShortcuts();
+    });
+    document.addEventListener('click', e => {
+      if (!shortcutsPop.contains(e.target) && e.target !== helpBtn) toggleShortcuts(false);
+    });
+
     window.addEventListener('keydown', e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape') {
+        toggleShortcuts(false);
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        toggleShortcuts();
+        return;
+      }
       const k = e.key.toLowerCase();
       if (k === 'f') {
         e.preventDefault();
@@ -892,6 +1538,21 @@
       } else if (k === 'm') {
         e.preventDefault();
         soundBtn.click();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay(false);
+      } else if (e.key === 'ArrowRight' || k === 'j') {
+        e.preventDefault();
+        jumpToChapter(activeIdx + 1);
+      } else if (e.key === 'ArrowLeft' || k === 'k') {
+        e.preventDefault();
+        jumpToChapter(activeIdx - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        window.scrollTo({ top: Math.max(0, track.offsetHeight - window.innerHeight), behavior: 'smooth' });
       }
     });
 
@@ -910,24 +1571,22 @@
       targetFrac = Math.max(0, Math.min(1, y / maxScroll));
       userScrollAt = performance.now();
 
-      if (y > 40) {
-        scrollHint.classList.add('gone');
+      if (y > 36 || autoPlaying) {
+        openingCue.classList.add('gone');
       } else {
-        scrollHint.classList.remove('gone');
+        openingCue.classList.remove('gone');
       }
-      topBtn.classList.toggle('is-hidden', y < window.innerHeight * 0.8);
+      topBtn.classList.toggle('is-hidden', y < window.innerHeight * 0.75);
     }, { passive: true });
 
     function frameLoop(now) {
       const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      const audioDriving = !film.muted && !film.paused && (now - userScrollAt > 320);
+      const mediaDriving = autoPlaying && !film.paused && (now - userScrollAt > 360);
 
-      if (audioDriving) {
-        // When sound is playing & user isn't actively scrolling, let audio lead smoothly with zero tug-of-war
+      if (mediaDriving) {
         smoothFrac = Math.max(0, Math.min(1, film.currentTime / Math.max(0.1, duration - 0.05)));
         targetFrac = smoothFrac;
       } else {
-        // Slow, weighty spring damping + hard max step per frame so trackpad flicks glide like silk
         const rawStep = (targetFrac - smoothFrac) * PACING.lerp;
         const maxStep = PACING.maxStep;
         smoothFrac += Math.max(-maxStep, Math.min(maxStep, rawStep));
@@ -939,31 +1598,30 @@
 
       const targetTime = smoothFrac * Math.max(0.1, duration - 0.05);
 
-      // Gated video scrub (only when scroll leads, or user actively drags scroll with audio on)
-      if (!audioDriving && film.readyState >= 2 && !film.seeking) {
+      if (!mediaDriving && film.readyState >= 2 && !film.seeking) {
         const diff = targetTime - film.currentTime;
         if (Math.abs(diff) > 0.035) {
           film.currentTime = targetTime;
         }
       }
 
-      // Calm, weighty 3D choreography (in fullscreen keep full edge-to-edge coverage with zero black gaps)
       const isFs = document.documentElement.classList.contains('is-fs');
-      const wave1 = Math.sin(smoothFrac * Math.PI * 4);
-      const wave2 = Math.cos(smoothFrac * Math.PI * 3);
+      const wave1 = prefersReduced ? 0 : Math.sin(smoothFrac * Math.PI * 4);
+      const wave2 = prefersReduced ? 0 : Math.cos(smoothFrac * Math.PI * 3);
       if (isFs) {
-        const fx = -mouseY * 1.1 + wave2 * 0.45;
-        const fy = mouseX * 1.3 + wave1 * 0.55;
+        const fx = -mouseY * 1.0 + wave2 * 0.35;
+        const fy = mouseX * 1.2 + wave1 * 0.45;
         rig3d.style.transform = `scale(1.03) rotateX(${fx.toFixed(2)}deg) rotateY(${fy.toFixed(2)}deg)`;
       } else {
         const rx = -mouseY * PACING.mouseTiltX + wave2 * PACING.tiltWaveX;
         const ry = mouseX * PACING.mouseTiltY + wave1 * PACING.tiltWaveY;
-        const tz = Math.sin(smoothFrac * Math.PI) * 28 - 10;
-        const sc = 0.96 + Math.sin(smoothFrac * Math.PI) * 0.055;
+        const tz = Math.sin(smoothFrac * Math.PI) * 26 - 8;
+        const sc = 0.96 + Math.sin(smoothFrac * Math.PI) * 0.05;
         rig3d.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       }
-      glare.style.background = `linear-gradient(${(115 + mouseX * 22 + wave1 * 8).toFixed(1)}deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 32%, transparent 58%)`;
+      glare.style.background = `linear-gradient(${(115 + mouseX * 22 + wave1 * 8).toFixed(1)}deg, rgba(255,250,238,0.11) 0%, rgba(255,250,238,0.02) 32%, transparent 58%)`;
       progress.style.width = `${(smoothFrac * 100).toFixed(2)}%`;
+      hudTime.textContent = `${fmtTime(targetTime)} / ${fmtTime(duration)}`;
 
       drawParticles(smoothFrac, mouseY, mouseX);
 
@@ -981,13 +1639,12 @@
           `targetTime : ${targetTime.toFixed(2)}s\n` +
           `videoTime  : ${film.currentTime.toFixed(2)}s\n` +
           `chapter    : ${ch.id} (${(chProg * 100).toFixed(0)}%)\n` +
-          `driver     : ${audioDriving ? 'audio' : 'scroll'}`;
+          `driver     : ${mediaDriving ? 'playback' : 'scroll'}`;
       }
 
       requestAnimationFrame(frameLoop);
     }
 
-    // Boot cleanly paused at frame 0 (scroll drives the live video forward & back!)
     updateChapter(0, 0, false);
     requestAnimationFrame(frameLoop);
   </script>

@@ -1,11 +1,11 @@
 {
-  "name": "Dhanushkodi 1964 (தனுஷ்கோடி) — The Last Train to the Sea",
-  "short_name": "Dhanushkodi",
-  "description": "A 3D scroll-driven ink-wash memorial to the 1964 Rameswaram Cyclone and Pamban–Dhanushkodi Passenger #653 — 10 continuous 30 fps scenes, synthesized storm & train soundscape, and scroll-tied comic clouds.",
+  "name": "Kanchipuram (காஞ்சிபுரம்) — One Gold Thread",
+  "short_name": "Kanchipuram",
+  "description": "A 3D scroll-driven sumi-e & molten zari silk cinema celebrating Kanchipuram's handloom craft — from a single cocoon and flying wooden shuttle to temple borders, lotus buttis, and cloth unfurling in the wind.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#070609",
-  "theme_color": "#070609",
+  "background_color": "#080706",
+  "theme_color": "#080706",
   "icons": [
     {
       "src": "favicon.svg",

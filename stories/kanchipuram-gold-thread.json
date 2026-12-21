@@ -1,0 +1,71 @@
+{
+  "slug": "kanchipuram-gold-thread",
+  "title": "Kanchipuram",
+  "nativeTitle": "காஞ்சிபுரம்",
+  "subtitle": "One Gold Thread",
+  "shortName": "Kanchipuram",
+  "sealChar": "கா",
+  "description": "A 3D scroll-driven sumi-e & molten zari silk cinema celebrating Kanchipuram's handloom craft — from a single cocoon and flying wooden shuttle to temple borders, lotus buttis, and cloth unfurling in the wind.",
+  "ogSubtitle": "One Gold Thread  ·  Handloom Sumi-e & Molten Zari  ·  3D Ink Scroll Cinema",
+  "heroFrame": "docs/kanchipuram/frames/K06_temple_border.webp",
+  "posterFrame": "kanchipuram/frames/K01_cocoon.webp",
+  "videoFile": "kanchipuram/Kanchipuram-Gold-Thread-Flow.mp4",
+  "videoDuration": 66.0,
+  "branch": "story/kanchipuram-gold-thread",
+  "repoUrl": "https://github.com/kaushalboii/tink",
+  "theme": {
+    "bg": "#080706",
+    "bgMid": "#1a1612",
+    "paper": "#faf5ec",
+    "ink": "#161210",
+    "accent": "#e5b64e",
+    "accentLight": "#fae29a",
+    "accentRgb": "229, 182, 78",
+    "seal": "#b63b27",
+    "sealDark": "#852315",
+    "progressGradient": "linear-gradient(90deg, #8c5e14, #e5b64e, #fae29a, #c89228)"
+  },
+  "pacing": {
+    "scrollTrackVh": 3400,
+    "lerp": 0.048,
+    "maxStep": 0.0022,
+    "wordRevealFraction": 0.78,
+    "tiltWaveX": 1.15,
+    "tiltWaveY": 1.85,
+    "mouseTiltX": 3.6,
+    "mouseTiltY": 4.6
+  },
+  "references": [
+    {
+      "eyebrow": "01 · Heritage Craft",
+      "title": "Kanchipuram Handloom Silk & Korvai",
+      "body": "Woven in Tamil Nadu with pure mulberry silk and silver-gilt zari threads. Traditional Kanchipuram looms interlock the body and contrasting temple border through the seamless three-shuttle korvai weave.",
+      "links": [
+        { "label": "Explore Kanchipuram Silk →", "href": "https://en.wikipedia.org/wiki/Kanchipuram_silk_sari" }
+      ]
+    },
+    {
+      "eyebrow": "02 · Procedural Ink Engine",
+      "title": "Built on XCM Ink Engine (MIT)",
+      "body": "Rendered 100% in Python using a headless PySide6 CPU canvas (2× supersampled 2560×1080 → 1280×540), oblique nib strokes, reed.py split-bristle ribbons, stationary rice paper grain, and a pure NumPy/SciPy synthesized loom & zari score.",
+      "links": [
+        { "label": "Original Engine: xcm-ink →", "href": "https://github.com/earthwalker17/xcm-ink" },
+        { "label": "Dhanushkodi 1964 (v2.1.0) →", "href": "https://github.com/kaushalboii/tink/tree/story/dhanushkodi-1964" },
+        { "label": "Nian & Sha (v1.3.0) →", "href": "https://github.com/kaushalboii/tink/tree/story/nian-and-sha" }
+      ]
+    }
+  ],
+  "chapters": [
+    { "id": "K01", "title": "The Cocoon", "start": 0.0, "end": 6.0, "pos": "pos-tr", "glow": "rgba(229, 182, 78, 0.24)", "zh": "பட்டுக் கூட்டில் இருந்து ஒரு தங்க நூல் விரிகிறது", "text": "From a quiet mulberry twig, one silk cocoon loosens a single shimmering gold thread into open space.", "thumb": "kanchipuram/frames/K01_cocoon.webp" },
+    { "id": "K02", "title": "The Calligraphy Line", "start": 6.0, "end": 13.0, "pos": "pos-tl", "glow": "rgba(200, 146, 40, 0.28)", "zh": "காற்றில் எழுதும் பொன் கோடு போல", "text": "The lone filament lifts and sweeps across the paper like a bold sumi-e brushstroke trailing gold dust.", "thumb": "kanchipuram/frames/K02_calligraphy_line.webp" },
+    { "id": "K03", "title": "Warping the Silk", "start": 13.0, "end": 20.0, "pos": "pos-br", "glow": "rgba(214, 168, 66, 0.24)", "zh": "நூற்றுக்கணக்கான பாவு நூல்கள் நேராக இழுக்கப்படுகின்றன", "text": "Hundreds of fine silk warp threads fall tautly into place, combed straight by the bamboo reed frame.", "thumb": "kanchipuram/frames/K03_warp_threads.webp" },
+    { "id": "K04", "title": "The Flying Shuttle", "start": 20.0, "end": 28.0, "pos": "pos-tl", "glow": "rgba(229, 182, 78, 0.32)", "zh": "தறியில் பறக்கும் நாடாவின் தாள ஓசை", "text": "Left to right, right to left — the wooden shuttle darts through the shed, locking molten zari weft into silk.", "thumb": "kanchipuram/frames/K04_flying_shuttle.webp" },
+    { "id": "K05", "title": "Korvai — The Interlock", "start": 28.0, "end": 36.0, "pos": "pos-tr", "glow": "rgba(250, 226, 154, 0.30)", "zh": "இரு துணிகள் ஒன்றாகப் பின்னும் கொர்வை இணைப்பு", "text": "Two contrasting fields meet at the sacred korvai join, braided tight by a burning seam of gold.", "thumb": "kanchipuram/frames/K05_korvai.webp" },
+    { "id": "K06", "title": "Temple Border", "start": 36.0, "end": 44.0, "pos": "pos-tl", "glow": "rgba(229, 182, 78, 0.34)", "zh": "கரையில் எழும் காஞ்சி கோபுரத்தின் நிழல்", "text": "Serrated temple teeth march across the woven hem, rising into the tiered silhouette of a Kanchipuram gopuram.", "thumb": "kanchipuram/frames/K06_temple_border.webp" },
+    { "id": "K07", "title": "Lotus & Vine Buttis", "start": 44.0, "end": 51.0, "pos": "pos-br", "glow": "rgba(244, 206, 108, 0.30)", "zh": "பட்டு நெய்யும் தாமரை மலர்களும் கொடிகளும்", "text": "A fine diamond lattice blooms with gilded sumi-e lotuses and winding silk vines spun from single threads.", "thumb": "kanchipuram/frames/K07_lotus_buttis.webp" },
+    { "id": "K08", "title": "The Loom's Rhythm", "start": 51.0, "end": 57.0, "pos": "pos-tr", "glow": "rgba(200, 146, 40, 0.28)", "zh": "ஊசலாடும் நூல் கோல்களின் இசை", "text": "Harnesses rise and fall in quiet counterpoint as suspended gold bobbins sway like metronomes.", "thumb": "kanchipuram/frames/K08_loom_rhythm.webp" },
+    { "id": "K09", "title": "Unfurling in the Wind", "start": 57.0, "end": 62.0, "pos": "pos-tl", "glow": "rgba(229, 182, 78, 0.32)", "zh": "காற்றில் மிதந்து விரியும் காஞ்சி பட்டு", "text": "Lifted off the loom, the finished silk billows freely across bare paper, catching wind and light.", "thumb": "kanchipuram/frames/K09_unfurl.webp" },
+    { "id": "K10", "title": "One Gold Thread", "start": 62.0, "end": 66.0, "pos": "pos-bl", "glow": "rgba(250, 226, 154, 0.22)", "zh": "காஞ்சிபுரம் — ஒரு தங்கக் கோடு", "text": "All grandeur begins and ends as one gold thread — rendered procedurally in ink, zari, and sound.", "thumb": "kanchipuram/frames/K10_finale.webp" }
+  ],
+  "previewFrames": [118, 292, 506, 718, 1018, 1218, 1440, 1625, 1796, 1938]
+}

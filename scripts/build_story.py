@@ -66,10 +66,35 @@ def build_ref_cards(story: dict) -> str:
     return "\n\n".join(blocks)
 
 
+def build_chapter_strip(story: dict) -> str:
+    thumbs = [ch for ch in story.get("chapters", []) if ch.get("thumb")]
+    if not thumbs:
+        return ""
+    cards = []
+    for idx, ch in enumerate(story["chapters"]):
+        if not ch.get("thumb"):
+            continue
+        mm = int(ch["start"] // 60)
+        ss = int(ch["start"] % 60)
+        ts = f"{mm:02d}:{ss:02d}"
+        cards.append(
+            f"""        <button class="ch-card" type="button" data-jump-chapter="{idx}">
+          <img src="{html.escape(ch['thumb'])}" alt="{html.escape(ch['id'])} {html.escape(ch['title'])}" loading="lazy" />
+          <div class="ch-meta">
+            <div class="ch-meta-top"><span>{html.escape(ch['id'])}</span><span>{ts}</span></div>
+            <strong>{html.escape(ch['title'])}</strong>
+            <span class="zh">{html.escape(ch.get('zh', ''))}</span>
+          </div>
+        </button>"""
+        )
+    return '      <div class="chapter-strip">\n' + "\n".join(cards) + "\n      </div>"
+
+
 def write_web_files(story: dict) -> None:
     DOCS.mkdir(parents=True, exist_ok=True)
     tmpl = TEMPLATE.read_text(encoding="utf8")
     p = story["pacing"]
+    theme = story.get("theme", {})
     replacements = {
         "__TITLE__": html.escape(story["title"]),
         "__NATIVE_TITLE__": html.escape(story["nativeTitle"]),
@@ -80,10 +105,24 @@ def write_web_files(story: dict) -> None:
         "__VIDEO_FILE__": html.escape(story["videoFile"]),
         "__SCROLL_TRACK_VH__": str(p["scrollTrackVh"]),
         "__FIRST_CHAPTER__": html.escape(f"{story['chapters'][0]['id']} · {story['chapters'][0]['title']}"),
+        "__FIRST_CHAPTER_TITLE__": html.escape(story["chapters"][0]["title"]),
+        "__CHAPTER_STRIP__": build_chapter_strip(story),
         "__REF_CARDS__": build_ref_cards(story),
         "__CHAPTERS_JSON__": json.dumps(story["chapters"], ensure_ascii=False, indent=6),
         "__PACING_JSON__": json.dumps(p),
         "__DEFAULT_DURATION__": str(story["videoDuration"]),
+        "__THEME_BG__": theme.get("bg", "#070609"),
+        "__THEME_BG_MID__": theme.get("bgMid", "#1d1824"),
+        "__THEME_PAPER__": theme.get("paper", "#fdf8ee"),
+        "__THEME_INK__": theme.get("ink", "#161318"),
+        "__THEME_ACCENT__": theme.get("accent", "#e6b85c"),
+        "__THEME_ACCENT_LIGHT__": theme.get("accentLight", "#f7dc92"),
+        "__THEME_ACCENT_RGB__": theme.get("accentRgb", "230, 184, 92"),
+        "__THEME_SEAL__": theme.get("seal", "#d94034"),
+        "__THEME_SEAL_DARK__": theme.get("sealDark", "#9e221b"),
+        "__THEME_PROGRESS_GRAD__": theme.get(
+            "progressGradient", "linear-gradient(90deg, #c9332b, #e6b85c, #8c52c9, #6ad0da)"
+        ),
     }
     out_html = tmpl
     for key, val in replacements.items():
@@ -91,16 +130,19 @@ def write_web_files(story: dict) -> None:
     (DOCS / "index.html").write_text(out_html, encoding="utf8")
     print(f"Wrote {DOCS / 'index.html'}")
 
+    seal_hi = theme.get("seal", "#d94034")
+    seal_lo = theme.get("sealDark", "#9e221b")
+    bg_col = theme.get("bg", "#070609")
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="{html.escape(story['title'])} Seal">
   <defs>
     <linearGradient id="sealGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d94034" />
-      <stop offset="100%" stop-color="#9e221b" />
+      <stop offset="0%" stop-color="{seal_hi}" />
+      <stop offset="100%" stop-color="{seal_lo}" />
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#sealGrad)" />
   <rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#fdf8ee" stroke-opacity="0.72" stroke-width="2" />
-  <text x="32" y="42" text-anchor="middle" font-family="Noto Serif Tamil, Tamil Sangam MN, Songti SC, serif" font-size="31" font-weight="700" fill="#fdf8ee">{html.escape(story['sealChar'])}</text>
+  <text x="32" y="42" text-anchor="middle" font-family="Noto Serif Tamil, Tamil Sangam MN, Songti SC, serif" font-size="28" font-weight="700" fill="#fdf8ee">{html.escape(story['sealChar'])}</text>
 </svg>
 """
     (DOCS / "favicon.svg").write_text(svg, encoding="utf8")
@@ -110,8 +152,8 @@ def write_web_files(story: dict) -> None:
         "description": story["description"],
         "start_url": "./",
         "display": "standalone",
-        "background_color": "#070609",
-        "theme_color": "#070609",
+        "background_color": bg_col,
+        "theme_color": bg_col,
         "icons": [
             {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"},
             {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
@@ -137,9 +179,10 @@ def render_assets(story: dict) -> None:
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.TextAntialiasing)
         pad, r = size * 0.04, size * 0.19
+        theme = story.get("theme", {})
         grad = QLinearGradient(0, 0, size, size)
-        grad.setColorAt(0.0, QColor("#d94034"))
-        grad.setColorAt(1.0, QColor("#9e221b"))
+        grad.setColorAt(0.0, QColor(theme.get("seal", "#d94034")))
+        grad.setColorAt(1.0, QColor(theme.get("sealDark", "#9e221b")))
         p.setBrush(grad)
         p.setPen(Qt.NoPen)
         p.drawRoundedRect(QRectF(pad, pad, size - 2 * pad, size - 2 * pad), r, r)
@@ -152,7 +195,7 @@ def render_assets(story: dict) -> None:
             font.setFamily(fam)
             if font.exactMatch() or fam == "Serif":
                 break
-        font.setPixelSize(round(size * 0.54))
+        font.setPixelSize(round(size * (0.44 if len(story["sealChar"]) > 1 else 0.54)))
         font.setBold(True)
         p.setFont(font)
         p.setPen(QColor("#fdf8ee"))
